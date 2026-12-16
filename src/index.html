@@ -473,8 +473,8 @@ let fzRaf=0, fzStamp=0;
 function fitScale(hdH,h0,vh,vw,bw){                    /* 目标：标题栏+左栏正好一屏，留 6px 安全量 */
   const target=hdH+h0;
   if(!(target>0)||!(vh>target+2)) return 1;
-  let z=Math.min((vh-6)/target,(vw-10)/bw,FIT_MAX);
-  z=Math.floor(z*1000)/1000;
+  let z=Math.min(vh/target,(vw-10)/bw,FIT_MAX);
+  z=Math.floor(z*1000)/1000;              /* 向下取整，天然不会溢出屏底 */
   return z<1.002?1:z;
 }
 function fitView(){
@@ -505,7 +505,7 @@ function fitView(){
     de.style.setProperty('--z', String(z));
     scale=parseFloat(de.style.zoom||'1')||1;
   }
-  /* 剩下的零头交给 .colfill 补满，输入行间距不受影响 */
+  /* 零头用 .colfill 补满：宁可少补几像素，也不把内容顶出屏底 */
   if(colfill){
     const diff=(vh/scale)-(left.offsetTop+left.offsetHeight);
     if(diff>0.8) colfill.style.minHeight=Math.round(diff)+'px';
