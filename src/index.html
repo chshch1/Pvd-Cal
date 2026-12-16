@@ -27,8 +27,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 @media(min-width:961px){
   .grid>.card{margin-bottom:0;align-self:start;display:flex;flex-direction:column}
   .grid>.card>.f{flex:1 0 auto;margin:0;padding:2px 0;min-height:32px}
-.grid>.card.tall>.f{flex:0 0 auto}
-.grid>.card.tall>.grp{flex:1 1 auto;display:flex;align-items:flex-end}
   .grid>.card>h3,.grid>.card>.hr,.grid>.card>.chk,.grid>.card>.hint{flex:0 0 auto}
 }
 #out{display:flex;flex-direction:column;align-self:start}
@@ -466,31 +464,16 @@ function syncConsol(){
     : '<i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub></i>·<i>γ<sub>w</sub></i>)，<i>γ<sub>w</sub></i>=9.81 kN/m³：填入 <i>k<sub>h</sub></i>、<i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i> 后自动算出 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i>。换算式属通用土力学关系，非规范条文；规范首选负压作用下固结试验值（§4.3.3 第3款）。';
 }
 
-/* 左右两栏底端对齐：差距不大时把较矮一栏补到与另一栏同高 */
-function alignCols(){
-  const grid=document.querySelector('.grid'); if(!grid)return;
-  const left=grid.querySelector(':scope > .card'), out=document.getElementById('out');
-  if(!left||!out)return;
-  left.style.minHeight=''; left.style.height=''; left.classList.remove('tall');
-  out.style.minHeight='';
-  [...out.children].forEach(x=>{x.style.minHeight='';});
-  if(window.innerWidth<=961)return;
-  /* 两栏各按内容高度收尾，不再强行拉平底边（双向都不补齐） */
-}
-/* 整体等比缩放：窗口高度不足时按比例缩小，保证一屏看全（下限 0.5，再小就允许滚动） */
-let fzRaf=0;
-/* 只按高度放大、不缩小：倍率只由「头部+左栏」的布局高度决定，与滚动位置无关 */
+/* 等比缩放：倍率只由「头部 + 左栏」的布局高度决定，窗口高不够时只放大不缩小 */
 const FIT_MAX=2;
-let fzStamp=0;
+let fzRaf=0, fzStamp=0;
 function fitView(){
-  alignCols();
   const de=document.documentElement;
   const hd=document.querySelector('.hd');
   const wrap=document.querySelector('.wrap');
-  const grid=document.querySelector('.grid');
-  const left=grid?grid.querySelector(':scope > .card'):null;
+  const left=document.querySelector('.grid>.card');
   if(!left||!wrap) return;
-  /* offsetHeight 是布局尺寸，不受 zoom 与滚动影响，可反复测量而不触发重排 */
+  /* offsetHeight 是布局尺寸，不受 zoom 与滚动位置影响，可反复测量而不触发重排 */
   const target=(hd?hd.offsetHeight:0)+20+left.offsetHeight;
   const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
   const bw=wrap.offsetWidth||1200;
@@ -501,23 +484,22 @@ function fitView(){
     if(z<1.002) z=1;
   }
   const cur=parseFloat(de.style.zoom||'1');
-  if(Math.abs(cur-z)<=0.03) return;                 /* 滞回：3% 以内的差异忽略，避免反复微调抖动 */
+  if(Math.abs(cur-z)<=0.03) return;                 /* 滞回：3% 以内的差异忽略，避免反复微调 */
   if(performance.now()-fzStamp<180) return;         /* 节流：防止 ResizeObserver 连环回调 */
   fzStamp=performance.now();
   de.style.zoom = z>1 ? String(z) : '';
 }
 function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
-addEventListener('resize',()=>{clearTimeout(alignCols._t);alignCols._t=setTimeout(fitView,120)})
-function watchCols(){
-  const left=document.querySelector('.grid>.card'), out=document.getElementById('out');
-  if(!left||!out)return;
-  let busy=false;
-  const kick=()=>{ if(busy)return; busy=true; requestAnimationFrame(()=>{busy=false; fitView();}); };
-  if(window.ResizeObserver){ const ro=new ResizeObserver(kick); ro.observe(left); ro.observe(out); }
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(kick).catch(()=>{});
-  setTimeout(kick,120); setTimeout(kick,600);
-}
-addEventListener('load',watchCols);;
+addEventListener('resize',fitSchedule);
+addEventListener('load',()=>{
+  fitSchedule();
+  if(window.ResizeObserver){
+    const left=document.querySelector('.grid>.card');
+    if(left) new ResizeObserver(fitSchedule).observe(left);   /* 只盯左栏：行数变化才影响倍率 */
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitSchedule).catch(()=>{});
+  setTimeout(fitSchedule,120); setTimeout(fitSchedule,600);
+});
 
 function render(){ const r=renderCore(); fitView(); return r; }
 function renderCore(){
