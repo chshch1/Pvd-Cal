@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="src/assets/logo.png" width="76" height="76" alt="Pvd_Cal Logo" />
+<img src="src/assets/logo.png" width="76" height="76" alt="Pvd-Cal Logo" />
 
-# 真空预压板距计算 · Pvd_Cal
+# 真空预压板距计算 · Pvd-Cal
 
 <p align="center">
   <strong>塑料排水板间距反算工具 · Windows 桌面 + 单文件网页</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/chshch1/Pvd_Cal/releases/latest">
-    <img src="https://img.shields.io/github/v/release/chshch1/Pvd_Cal?label=Release&color=006874&logo=github&style=flat" alt="Release" />
+  <a href="https://github.com/chshch1/Pvd-Cal/releases/latest">
+    <img src="https://img.shields.io/github/v/release/chshch1/Pvd-Cal?label=Release&color=006874&logo=github&style=flat" alt="Release" />
   </a>
   <a href="https://golang.org">
     <img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat&logo=go" alt="Go" />
@@ -18,13 +18,13 @@
   <a href="https://learn.microsoft.com/microsoft-edge/webview2/">
     <img src="https://img.shields.io/badge/Windows%2010%2F11-x64-0078D4?style=flat&logo=windows" alt="Windows" />
   </a>
-  <a href="https://github.com/chshch1/Pvd_Cal/releases/latest">
+  <a href="https://github.com/chshch1/Pvd-Cal/releases/latest">
     <img src="https://img.shields.io/badge/exe%20FileVersion-0.1.0.0-0A7C86?style=flat" alt="FileVersion" />
   </a>
   <a href="https://www.chinaeae.com">
     <img src="https://img.shields.io/badge/HG%2FT%2020578-2026-E91E63?style=flat" alt="Standard" />
   </a>
-  <a href="https://github.com/chshch1/Pvd_Cal/blob/main/LICENSE">
+  <a href="https://github.com/chshch1/Pvd-Cal/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-3DA639?style=flat&logo=opensourceinitiative" alt="License" />
   </a>
 </p>
@@ -35,7 +35,7 @@
 
 ## 📖 项目简介
 
-**真空预压板距计算（Pvd_Cal）** 是面向 **真空预压软基处理** 的单用途工程工具，解决「定了工期与固结度要求，排水板间距该打多少」的反复试算问题。手算要解 Barron 轴对称方程，改一个参数就得从头推一遍；本工具三秒出结果，并直接生成规范体计算书。
+**真空预压板距计算（Pvd-Cal）** 是面向 **真空预压软基处理** 的单用途工程工具，解决「定了工期与固结度要求，排水板间距该打多少」的反复试算问题。手算要解 Barron 轴对称方程，改一个参数就得从头推一遍；本工具三秒出结果，并直接生成规范体计算书。
 
 - **Go 1.22** 纯标准库 + `go-webview2`，单文件绿色 exe，不联网、不写注册表，Win10/11 双击即用；系统缺 WebView2 时自动落回默认浏览器。
 - **一条链路算到底**：按打设深度选型（A/B/C 型）→ 涂抹效应 *F*<sub>s</sub> 与井阻 *F*<sub>r</sub> 按 §4.7.2 三条件判定 → 反算 *F·d*<sub>e</sub>² 二分迭代 → 耦合竖向固结度给出总固结度校核。
@@ -71,7 +71,7 @@
 ## 🏗️ 目录结构
 
 ```text
-Pvd_Cal/
+Pvd-Cal/
 ├── src/                           Go 源码与内嵌页面
 │   ├── main.go                    本地服务、参数文件、路由
 │   ├── ui_windows.go              WebView2 窗口、另存为对话框
