@@ -97,7 +97,7 @@ Pvd_Cal/
 | 计算 | Barron 轴对称解 + 二分迭代，双精度，输入即重算 |
 | 计算书 | 手写 WordprocessingML（OOXML），零外部库 |
 | 平台 | Windows 10/11 x64 + WebView2 运行时，DPI per-monitor v2 |
-| 版本元数据 | `go-winres` 生成 syso，文件版本 0.1.0.0 |
+| 版本元数据 | `go-winres` 生成 syso，文件版本 0.1.0.0，原始文件名 PVDCal.exe |
 | 体积 | exe 6.79 MB，zip 3.27 MB |
 
 ---
@@ -109,7 +109,7 @@ cd src
 
 # Windows 单文件 exe（图标、版本、manifest 由 syso 嵌入）
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -buildmode=exe -trimpath \
-  -ldflags "-s -w -H=windowsgui" -o PVD-Calc.exe .
+  -ldflags "-s -w -H=windowsgui" -o PVDCal.exe .
 
 # Linux / macOS：仅浏览器模式
 go build -o pvdcalc .
@@ -118,7 +118,7 @@ go build -o pvdcalc .
 ./pvdcalc -noopen -port 8080
 ```
 
-Release 附件挂 GitHub Releases，双击 exe 即用，无需安装。
+Release 附件为 `PVDCal.exe`，双击即用，无需安装。
 
 ---
 
