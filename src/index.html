@@ -479,26 +479,31 @@ function alignCols(){
 }
 /* 整体等比缩放：窗口高度不足时按比例缩小，保证一屏看全（下限 0.5，再小就允许滚动） */
 let fzRaf=0;
-/* 只按高度放大、不缩小：窗口比内容高时等比放大铺满，窗口不够高时保持 1.0 允许滚动 */
+/* 只按高度放大、不缩小：倍率只由「头部+左栏」的布局高度决定，与滚动位置无关 */
 const FIT_MAX=2;
+let fzStamp=0;
 function fitView(){
-  const de=document.documentElement;
-  de.style.zoom='1'; void de.offsetHeight;          /* 先复位再量，得到真实渲染尺寸 */
   alignCols();
+  const de=document.documentElement;
+  const hd=document.querySelector('.hd');
   const wrap=document.querySelector('.wrap');
   const grid=document.querySelector('.grid');
   const left=grid?grid.querySelector(':scope > .card'):null;
-  const out=document.getElementById('out');
-  const bw=wrap?Math.ceil(wrap.getBoundingClientRect().width):1200;
+  if(!left||!wrap) return;
+  /* offsetHeight 是布局尺寸，不受 zoom 与滚动影响，可反复测量而不触发重排 */
+  const target=(hd?hd.offsetHeight:0)+20+left.offsetHeight;
   const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
-  /* 放大基准 = 左栏底边到页面顶端的距离，使左栏底边正好落在屏幕底部 */
-  const target=left?Math.ceil(left.getBoundingClientRect().bottom+(window.scrollY||0)):0;
+  const bw=wrap.offsetWidth||1200;
   let z=1;
   if(target>0&&vh>target+2){
     z=Math.min((vh-8)/target,(vw-10)/bw,FIT_MAX);
     z=Math.floor(z*1000)/1000;
     if(z<1.002) z=1;
   }
+  const cur=parseFloat(de.style.zoom||'1');
+  if(Math.abs(cur-z)<=0.03) return;                 /* 滞回：3% 以内的差异忽略，避免反复微调抖动 */
+  if(performance.now()-fzStamp<180) return;         /* 节流：防止 ResizeObserver 连环回调 */
+  fzStamp=performance.now();
   de.style.zoom = z>1 ? String(z) : '';
 }
 function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
