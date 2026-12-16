@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真空预压塑料排水板间距计算 · HG/T 20578—2026</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#16202b; --muted:#5d6b7a; --line:#e3e8ef;
+  --brand:#0e5f8a; --brand-2:#127f9f; --ok:#18784a; --warn:#9a6415; --bad:#ad2f28;
+  --soft:#eef4f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Noto Sans SC",sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.hd{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd .logo{width:32px;height:32px;border-radius:8px;display:block;object-fit:contain;flex:0 0 auto;
+  box-shadow:0 1px 3px rgba(16,32,48,.16)}
+.hd h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
+.hd .sub{font-size:12px;color:var(--muted)}
+.hd .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:384px minmax(0,1fr);gap:20px;align-items:stretch}
+@media(min-width:961px){
+  .grid>.card{margin-bottom:0;align-self:start;display:flex;flex-direction:column}
+  .grid>.card>.f{flex:1 0 auto;margin:0;padding:2px 0;min-height:32px}
+.grid>.card.tall>.f{flex:0 0 auto}
+.grid>.card.tall>.grp{flex:1 1 auto;display:flex;align-items:flex-end}
+  .grid>.card>h3,.grid>.card>.hr,.grid>.card>.chk,.grid>.card>.hint{flex:0 0 auto}
+}
+#out{display:flex;flex-direction:column;align-self:start}
+#out>*:last-child{flex:1 1 auto;margin-bottom:0}
+#out>.card{margin-bottom:8px}
+#out>details.refcard{margin-top:0}
+.grid>*{min-width:0}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:120px minmax(0,1fr)}table.tbl{font-size:11.5px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 1px 2px rgba(16,32,48,.05);padding:16px 16px 14px;margin-bottom:16px}
+.card h2{font-size:13.5px;margin:0 0 12px;font-weight:650;color:var(--brand);display:flex;align-items:center;gap:8px}
+.card h2 .no{font-size:11px;color:var(--muted);font-weight:400}
+.card h3{font-size:15px;font-weight:650;color:#1b4f63;margin:0 0 10px}
+details.refcard>summary.refsum{font-size:13.5px;font-weight:650;color:var(--brand);display:flex;align-items:center;gap:8px;justify-content:space-between}
+details.refcard>summary.refsum>span{display:flex;align-items:center;gap:8px}
+details.refcard>summary.refsum::before{content:"▸";font-size:12px;transition:.15s}
+details.refcard[open]>summary.refsum::before{transform:rotate(90deg)}
+details.refcard>summary.refsum::after{content:"展开";font-size:11px;color:var(--muted);font-weight:400;margin-left:auto}
+details.refcard[open]>summary.refsum::after{content:"收起"}
+details.refcard[open]>summary.refsum{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #eef2f6}
+.grp{margin:14px 0 6px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;
+  border-top:1px dashed var(--line);padding-top:12px}
+.grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.f{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:8px;margin:7px 0}
+.f>label{font-size:12.5px;color:#33414f}
+.one{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:5px}
+.one b{font-size:11.5px;color:#8494a3;font-weight:400}
+.one b.kx{color:#2b3a47;font-size:12px}
+input.ro{background:#f1f5f7;color:#546878;border-color:#dfe7ec}
+select:disabled{background:#f1f5f7;color:#8494a3}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+input[type=number],input[type=text],select{width:100%;min-width:0;padding:6px 8px;border:1px solid #d2dae3;border-radius:8px;
+  font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,95,138,.12)}
+input:disabled{background:#f1f4f8;color:#5d6b7a;-webkit-text-fill-color:#5d6b7a;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--muted);margin:4px 0 2px;line-height:1.55}
+.qa{position:relative;display:inline-block;line-height:1}
+.qbtn{width:15px;height:15px;border-radius:50%;border:1px solid #b9c7d2;background:#fff;color:#6b8296;
+  font-size:10px;font-weight:700;line-height:1;padding:0;cursor:pointer;margin-left:5px;vertical-align:1px;
+  display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
+.qbtn:hover,.qbtn.on{border-color:var(--brand);color:var(--brand);background:#f2f8fb}
+.pop{position:absolute;left:-4px;top:22px;width:252px;background:#fff;border:1px solid #d7e2ea;border-radius:10px;
+  box-shadow:0 10px 24px rgba(16,32,48,.16);padding:10px 12px;font-size:11.5px;line-height:1.65;color:#4a5f6a;
+  z-index:60;display:none;font-weight:400;white-space:normal}
+.pop.open{display:block}
+.pop::before{content:"";position:absolute;left:12px;top:-5px;width:8px;height:8px;background:#fff;
+  border-left:1px solid #d7e2ea;border-top:1px solid #d7e2ea;transform:rotate(45deg)}
+.pop b{color:#33414f}
+.hint.bad{color:var(--bad);font-weight:600}
+input.bad,select.bad{border-color:#d05a52;background:#fdf4f3;-webkit-text-fill-color:#9c2b24;color:#9c2b24}
+input.bad-soft,select.bad-soft{border-color:#e5b3ac;background:#fdf9f8}
+input.bad-soft:focus{box-shadow:0 0 0 3px rgba(173,47,40,.07)}
+.chk.bad span{color:var(--bad);font-weight:600}
+.chk.bad input{outline:2px solid rgba(173,47,40,.35);outline-offset:1px}
+input.bad:focus{box-shadow:0 0 0 3px rgba(173,47,40,.14)}
+.dual{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px;color:#33414f}
+.chk input{margin:0;width:15px;height:15px;accent-color:var(--brand);flex:0 0 auto}
+.chk span small{display:inline;color:#8494a3;font-size:11px;margin-left:5px;line-height:1.4}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font-family:inherit;border-radius:9px;padding:8px 14px;font-size:13px;cursor:pointer;border:1px solid transparent;
+  background:var(--brand);color:#fff;font-weight:600;transition:.15s}
+button:hover{filter:brightness(1.08)}
+button:focus,button:focus-visible,button:active,button::-moz-focus-inner,select:focus,select:focus-visible{outline:none!important;box-shadow:none}
+button:focus-visible{-webkit-focus-ring-color:transparent}
+button::-moz-focus-inner{border:0}
+button.ghost{background:#fff;color:var(--brand);border-color:#c8d8e4}
+button.ghost:hover{background:var(--soft)}
+/* 结论 */
+.hero{border-radius:14px;padding:18px 20px;color:#fff;background:
+  linear-gradient(120deg,#0b4f74,#11708f 55%,#1590a6);box-shadow:0 8px 22px rgba(11,79,116,.22);margin-bottom:16px}
+.hero .k{font-size:12px;opacity:.82;letter-spacing:.5px}
+.hero .big{font-size:38px;font-weight:700;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.hero .big em{font-style:normal;font-size:18px;font-weight:500;opacity:.9;margin-left:4px}
+.hero .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+.hero .meta b{display:block;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.hero .meta span{opacity:.8}
+/* 表格 */
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.tbl th{background:var(--soft);color:#3d4d5c;font-weight:600;text-align:right;padding:7px 8px;
+  border-bottom:1px solid #d8e2ea}
+table.tbl th:first-child{text-align:left}
+table.tbl td{padding:6px 8px;border-bottom:1px solid #eef2f6;text-align:right;word-break:break-word}
+table.tbl td:first-child{text-align:left;color:#33414f}
+table.tbl tr.mark td{background:#f2f9f4}
+table.tbl tr.mark td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+table.tsrc td:first-child,table.tsrc th:first-child{white-space:nowrap;width:1%;padding-right:16px}
+table.tsrc td:last-child{word-break:normal}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:#e6f4ec;color:var(--ok)}
+.pill.warn{background:#fdf1dd;color:var(--warn)}
+.pill.bad{background:#fbe9e7;color:var(--bad)}
+.pill.gray{background:#eef1f5;color:#5d6b7a}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #eef2f6;font-size:12.5px;align-items:flex-start}
+ul.checks li:last-child{border-bottom:0}
+ul.checks .ic{flex:0 0 18px;font-weight:700;line-height:1.5}
+ul.checks li.bad{background:#fdf5f4;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:6px}
+ul.checks li.bad>span:last-child{color:#ad2f28}
+ul.checks li.bad>span:last-child b{color:#8d1f19}
+ul.checks li.warn>span:last-child{color:#8a5a12}
+ul.checks li.warn>span:last-child b{color:#6f4808}
+.ic.ok{color:var(--ok)}.ic.warn{color:var(--warn)}.ic.bad{color:var(--bad)}
+.txt{font-size:12.5px;color:#3d4d5c}
+.txt p{margin:6px 0}
+.muted{color:var(--muted)}
+.hl{background:#fff6e0;padding:0 3px;border-radius:3px}
+/* 公式 */
+.fml{background:#fafcfe;border:1px solid var(--line);border-left:3px solid var(--brand-2);border-radius:8px;
+  position:relative;padding:10px 76px 10px 14px;margin:8px 0;font-size:13.5px;color:#20303f;overflow-x:auto;line-height:1.9}
+.fml .id{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:11.5px;line-height:1}
+i.v{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:1.02em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;font-size:.95em;line-height:1.15}
+.frac span.n{border-bottom:1px solid currentColor;padding:0 .3em;line-height:1.35}
+.frac span.d{padding:0 .3em;line-height:1.35}
+details{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:6px}
+details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";display:inline-block;margin-right:6px;transition:.15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
+.figs{display:flex;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+.fig{flex:0 1 176px;max-width:196px;background:#fafcfe;border:1px solid var(--line);border-radius:10px;padding:8px 8px 6px;text-align:center}
+.fig svg{display:block;width:100%;height:auto}
+.fig span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.note{background:#fff8ec;border:1px solid #f3e2c4;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b4d1c}
+.note b{color:#8a5a12}
+.empty{background:#f7fafb;border:1px dashed #c8d6dc;border-radius:12px;padding:22px 24px;color:#4a5f6a}
+.empty b{display:block;font-size:15px;color:#1b4f63;margin-bottom:10px}
+.empty p{font-size:13px;line-height:1.8;margin:0 0 6px}
+.empty .miss{color:#9c2b24;font-weight:600}
+.empty .tip{font-size:12px;color:#6b8b99;margin-top:8px}
+.err{background:#fbe9e7;border:1px solid #f3cbc7;color:#9c2b24;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.mask{position:fixed;inset:0;background:rgba(16,32,48,.44);display:none;z-index:60;align-items:center;justify-content:center;padding:22px}
+.mask.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:620px;box-shadow:0 20px 56px rgba(16,32,48,.3);overflow:hidden}
+.modal h3{margin:0;padding:13px 18px;font-size:14px;font-weight:650;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));display:flex;align-items:center;gap:8px}
+.modal h3 span{margin-left:auto;font-size:11.5px;font-weight:400;opacity:.85}
+.modal .mb{padding:15px 20px 6px;font-size:12.6px;line-height:1.78;color:#2a3947;max-height:74vh;overflow:auto}
+.modal .mb h4{margin:11px 0 4px;font-size:12.6px;color:var(--brand);font-weight:650}
+.modal .mb h4:first-child{margin-top:0}
+.modal .mb p{margin:0 0 6px}
+.modal .mb .kv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 10px;margin:0 0 4px}
+.modal .mb .kv b{font-weight:400;color:var(--muted)}
+.modal .mb ul{margin:2px 0 8px;padding-left:18px}
+.modal .mb li{margin:2px 0}
+.modal .mb .fine{color:var(--muted);font-size:12px}
+.modal .mf{padding:11px 18px 14px;text-align:right;border-top:1px solid var(--line);background:#fbfcfd}
+.modal .mf button{font:inherit;font-size:12.5px;padding:6px 16px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--brand);background:var(--brand);color:#fff}
+.modal .mf button:hover{background:#0b4c6f}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);background:rgba(20,32,43,.94);color:#fff;
+  font-size:12.6px;line-height:1.5;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:80;max-width:78vw;word-break:break-all;box-shadow:0 8px 24px rgba(16,32,48,.22)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{
+  header,.btns,button{display:none!important}
+  body{background:#fff}
+  .card,.hero{box-shadow:none;break-inside:avoid}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <img class="logo" src="assets/logo.png" alt="程序图标">
+    <span>
+      <h1>真空预压塑料排水板间距计算</h1>
+      <span class="sub">依据 HG/T 20578—2026《真空预压法加固软土地基技术规范》4.3.3、4.7.1、4.7.2、7.1.2（表 7.1.2-1）、3.0.4</span>
+    </span>
+    <span class="right">
+      <button class="ghost" onclick="goHome()">首页</button>
+      <button class="ghost" onclick="openParams()">打开</button>
+      <button class="ghost" onclick="saveParams()">保存</button>
+      <button id="btnExport" class="ghost" onclick="exportResult(this)">导出</button>
+      <button class="ghost" onclick="loadDemo()">算例</button>
+      <button class="ghost" onclick="showAbout()">关于</button>
+      <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="grid">
+
+  <!-- ===== 输入 ===== -->
+  <div class="card" style="position:sticky;top:74px">
+    <h2>设计输入 <span class="no">改数即算</span></h2>
+
+    <div class="f"><label>工程名称</label><input type="text" id="proj" spellcheck="false" value="" placeholder="如××软基处理工程" autocomplete="off" title="印入计算书首部，并作为参数文件的默认文件名" style="width:100%"></div>
+    <div class="f"><label>加固面积 <i>A</i></label><span class="one"><input type="number" id="area" value="10000" step="500"><b>m²</b></span></div>
+
+    <div class="grp">塑料排水板（按打设深度选型，§7.1.2）</div>
+<div class="f"><label>打设深度 <i>L</i></label><span class="one"><input type="number" id="L" value="" step="0.5" placeholder="如 19.5"><b>m</b></span></div>
+    <div class="f"><label>排水板型号<span class="qa"><button type="button" class="qbtn" data-pop="popBoard" aria-label="型号判定说明">?</button><div class="pop" id="popBoard"></div></span></label><span><select id="boardType">
+      <option value="pending" selected>待定（填 L 后判定）</option>
+      <option value="A">A 型（L≤15 m）</option>
+      <option value="B">B 型（L≤25 m）</option>
+      <option value="C">C 型（L≤35 m）</option>
+      <option value="custom">自定义（非标）</option>
+    </select></span></div>
+    <div class="f"><label>宽度 <i>b</i></label><span class="one"><input type="number" id="b" value="100" step="1" disabled><b>mm</b></span></div>
+    <div class="f"><label>厚度 <i>δ</i></label><span class="one"><input type="number" id="delta" value="4.0" step="0.1" disabled><b>mm</b></span></div>
+    <div class="f"><label>纵向通水量 <i>q<sub>w</sub></i></label><span class="one"><input type="number" id="qw" value="25" step="1" disabled><b>cm³/s</b></span></div>
+    
+    <div class="grp">地基土</div>
+    <div class="f"><label>水平渗透系数 <i>k<sub>h</sub></i></label><span class="dual"><input type="number" id="kh" value="" step="1e-8" placeholder="勘察取值"><select id="khU"><option value="cm/s">cm/s</option><option value="m/s">m/s</option></select></span></div>
+    <div class="f" id="fKv"><label>竖向渗透系数 <i>k<sub>v</sub></i></label><span class="dual"><input type="number" id="kv" value="" step="1e-8" placeholder="勘察取值"><select id="kvU"><option value="cm/s">cm/s</option><option value="m/s">m/s</option></select></span></div>
+    <div class="f"><label>涂抹区渗透 <i>k<sub>s</sub></i></label><span class="one"><select id="ksf"><option value="3">1/3</option><option value="4" selected>1/4</option><option value="5">1/5</option></select><b class="kx">×<i>k<sub>h</sub></i></b></span></div>
+    <div class="f" id="fE0"><label>初始孔隙比 <i>e</i><sub>0</sub></label><span class="one"><input type="number" id="e0" value="" step="0.01" placeholder="如 1.05"><b>—</b></span></div>
+    <div class="f" id="fAv"><label>压缩系数 <i>a</i><sub>v</sub></label><span class="one"><input type="number" id="av" value="" step="0.05" placeholder="如 0.60"><b>1/MPa</b></span></div>
+    <div class="f"><label>固结系数取值<span class="qa"><button type="button" class="qbtn" data-pop="popC" aria-label="固结系数取值说明">?</button><div class="pop" id="popC"></div></span></label><span><select id="cMode"><option value="auto">自动换算</option><option value="manual" selected>手工填写</option></select></span></div>
+    <div class="f"><label>水平固结系数 <i>C<sub>h</sub></i></label><span class="dual"><input type="number" id="Ch" value="" step="1e-4" placeholder="试验取值"><select id="chU"><option value="cm2s">cm²/s</option><option value="m2s">m²/s</option></select></span></div>
+    <div class="f"><label>竖向固结系数 <i>C<sub>v</sub></i></label><span class="dual"><input type="number" id="Cv" value="" step="1e-4" placeholder="试验取值"><select id="cvU"><option value="cm2s">cm²/s</option><option value="m2s">m²/s</option></select></span></div>
+    <div class="f"><label>软土层厚度 <i>H</i><sub>0</sub></label><span class="one"><input type="number" id="H0" value="" step="0.1" placeholder="如 14.5"><b>m</b></span></div>
+    <div class="f"><label>排水条件<span class="qa"><button type="button" class="qbtn" data-pop="popDrain" aria-label="排水条件说明">?</button><div class="pop" id="popDrain"><b>单面排水（默认）</b>：顶面经砂垫层排水（直排式无砂垫层，由排水管与排水板直接连接排水）、底面多为不透水层，按单面取 <i>H</i>=<i>H</i><sub>0</sub>。<br><b>双面排水</b>：仅当下卧为透水（气）层、且排水板打至该层顶面（未进入）时方可取，<i>H</i>=<i>H</i><sub>0</sub>/2（§4.7.1 只给 H 的定义，单双面判别属工程判断，规范未明确）。误取双面会使竖向固结度被高估、间距偏大。</div></span></label><span><select id="drain"><option value="single" selected>单面排水 H=H₀（默认）</option><option value="double">双面排水 H=H₀/2</option></select></span></div>
+    <div class="f"><label>灵敏度 <i>S<sub>t</sub></i><span class="qa"><button type="button" class="qbtn" data-pop="popSt" aria-label="灵敏度说明">?</button><div class="pop" id="popSt"><b>取值依据</b>：原状土与重塑土的强度、灵敏度应采用十字板剪切试验确定（§3.0.4 第5款），规范不给定值，本工具不预设。<br><b>用途</b>：判定是否须计入井阻与涂抹（<i>S<sub>t</sub></i>&gt;2 时应计入），并据以内插涂抹比 <i>s</i>——故经 <i>s</i> 间接影响间距；<i>S<sub>t</sub></i> 自身不直接进入公式。<br>留空时按最不利情形计（即计入井阻与涂抹），但涂抹比 <i>s</i> 仍取区间中值 2.5，非最不利值。</div></span></label><span class="one"><input type="number" id="St" value="" step="0.1" placeholder="勘察取值"><b>—</b></span></div>
+    <div class="f"><label>涂抹比 <i>s</i><span class="qa"><button type="button" class="qbtn" data-pop="popS" aria-label="涂抹比说明">?</button><div class="pop" id="popS"><b>§4.7.2</b>：<i>s</i> 取 2.0~3.0，对中等灵敏度土取低值、高灵敏度土取高值。<br><b>本工具取值</b>：按 <i>S<sub>t</sub></i> 内插——<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（属工程内插，非规范原文）；<i>S<sub>t</sub></i> 未填时取区间中值 2.5，此时右侧按「手动」计（该值系工具默认，非规范定值）。<br>也可直接改写 <i>s</i>，改后同样标「手动」，填入或改动灵敏度即恢复「内插」。</div></span></label><span class="one"><input type="number" id="s" value="2.5" step="0.05"><b id="sMode">内插</b></span></div>
+    <p class="hint" id="sHint"></p>
+
+    <div class="grp">设计条件</div>
+    <div class="f"><label>预压工期 <i>t</i></label><span class="one"><input type="number" id="t" value="" step="5" placeholder="设计工期"><b>d</b></span></div>
+    <div class="f"><label>要求总固结度 <i>Ū</i><sub>rz</sub></label><span class="one"><input type="number" id="U" value="" step="1" placeholder="如 85"><b>%</b></span></div>
+    <div class="f"><label>布置形式</label><span><select id="layout"><option value="sq">正方形 α₁=1.128</option><option value="tri">正三角形 α₁=1.05</option></select></span></div>
+    <div class="f"><label>换算系数 <i>α</i><span class="qa"><button type="button" class="qbtn" data-pop="popA" aria-label="换算系数说明">?</button><div class="pop" id="popA"><b>式（4.3.3-3）</b>：<i>α</i> 取 0.75~1.0（§4.3.3 第3款式中说明），用于把板断面折算成当量直径 <i>d<sub>w</sub></i>=2<i>α</i>(<i>b</i>+<i>δ</i>)/π。取 1.0 时 <i>d<sub>w</sub></i> 最大、间距算得偏大；工程经验上砂井类常取 0.75~0.85（非规范规定）。</div></span></label><span class="one"><input type="number" id="alpha" value="1.0" step="0.05"><b>0.75~1</b></span></div>
+    <p class="hint" id="aHint"></p>
+
+    <div class="chk"><input type="checkbox" id="useSmear" checked><span>计入涂抹效应 <i>F<sub>s</sub></i><small>§4.7.2，S_t&gt;2、d&lt;1.0 m 或 L&gt;20 m 时应计入</small></span></div>
+    <div class="chk"><input type="checkbox" id="useWell" checked><span>计入井阻 <i>F<sub>r</sub></i><small>§4.7.2，同上条件，须与 F_s 一并计入</small></span></div>
+    <div class="chk"><input type="checkbox" id="radialOnly"><span>直排式（仅计径向固结）<small>§4.7.1，不设砂垫层时</small></span></div>
+  </div>
+
+  <!-- ===== 结果 ===== -->
+  <div id="out"></div>
+</div>
+</div>
+
+<!-- ===== 关于 ===== -->
+<div class="mask" id="aboutMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h3 id="aboutTitle">关于本程序</h3>
+    <div class="mb">
+      <div class="kv">
+        <b>程序名称</b><span>真空预压塑料排水板间距计算</span>
+        <b>适用范围</b><span>真空预压（含直排式）加固软土，塑料排水板正方形 / 正三角形布置的间距估算与复核</span>
+        <b>计算依据</b><span>HG/T 20578—2026 §4.3.3、§4.7.1、§4.7.2、§7.1.2（表 7.1.2-1）、§3.0.4、§5.8.2</span>
+        <b>软件作者</b><span>化学工业第一勘察设计院有限公司 · 程书昌</span>
+        <b>运行环境</b><span>Windows 10/11 64 位；不联网、不写注册表</span>
+      </div>
+
+      <h4>计算口径</h4>
+      <ul>
+        <li>径向 Barron 轴对称解（式 4.7.2-1），<i>F</i> = <i>F<sub>n</sub></i>+<i>F<sub>s</sub></i>+<i>F<sub>r</sub></i>（式 4.7.2-2～4），按勾选项计入涂抹与井阻；竖向按式（4.7.1-2）。</li>
+        <li>总固结度 <i>Ū<sub>rz</sub></i> = 1−(1−<i>Ū<sub>z</sub></i>)(1−<i>Ū<sub>r</sub></i>)，直排式仅计径向；<i>H</i> 按单、双面排水取 <i>H</i><sub>0</sub> 或 <i>H</i><sub>0</sub>/2。</li>
+        <li>反算解 <i>F</i>·<i>d<sub>e</sub></i>² 后对 <i>d<sub>e</sub></i> 二分迭代（<i>F</i> 随 <i>d<sub>e</sub></i> 单调增，解唯一），<i>d</i> = <i>d<sub>e</sub></i>/α₁；打设深度按表 7.1.2-1 选型，间距超出 0.7～1.3 m 时按 §4.3.3 第 3 款提示。</li>
+      </ul>
+
+      <h4>输入与输出</h4>
+      <ul>
+        <li>「工程名称」印入计算书首部，并作为参数文件的默认文件名（存桌面）。</li>
+        <li>「保存」把全部输入存为 .json；「打开」一次还原并重算（文件带保存时间）；「导出」生成 Word 计算书（.docx，变量斜体、公式带式号、三线表）。</li>
+      </ul>
+
+      <h4>使用与免责</h4>
+      <ul>
+        <li>本程序为设计阶段辅助工具，不代替勘察报告、现场试验与注册岩土工程师的判断；对留空项不做任何隐式假设，缺参不出结果。</li>
+        <li>结果须与地区经验、试插工艺、密封系统、真空度沿深度衰减（约 4～7 kPa/m）一并复核，重要工程按 §4.1.6 先做现场试验区；因输入数据或使用方式导致的后果由使用者承担。</li>
+      </ul>
+
+    </div>
+    <div class="mf"><button type="button" onclick="hideAbout()">关闭</button></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   计算内核（依据 HG/T 20578—2026）
+   ========================================================= */
+const PI = Math.PI;
+const A1 = { tri: 1.05, sq: 1.128 };
+const BMAX={A:15,B:25,C:35};
+const BMAXof=bt=>BMAX[bt]||null;
+const deOf=(d,L)=>A1[L]*d;
+const dOf =(de,L)=>de/A1[L];
+const dwOf=(b,dl,a)=>2*a*(b+dl)/PI;
+const FnOf=n=>Math.log(n)-0.75;
+const FsOf=(kh,ks,s)=>(kh/ks-1)*Math.log(s);
+const FrOf=(L,qw,kh)=>PI*PI*L*L*kh/(4*qw);
+
+function Fof(de,p){
+  let F=FnOf(de/p.dw);
+  if(p.useSmear)F+=p.Fs;
+  if(p.useWell)F+=p.Fr;
+  return F;
+}
+const UzOf=(t,p)=>{const Tv=p.Cv*t/(p.H*p.H);return 1-(8/(PI*PI))*Math.exp(-(PI*PI/4)*Tv);};
+const UrOf=(de,t,p)=>1-Math.exp(-8*p.Ch*t/(Fof(de,p)*de*de));
+function UOf(de,t,p){
+  const Ur=UrOf(de,t,p);
+  if(p.radialOnly)return Ur;
+  return 1-(1-UzOf(t,p))*(1-Ur);
+}
+function bisect(f,lo,hi,iterMax){
+  iterMax=iterMax||400;
+  let flo=f(lo),fhi=f(hi);
+  if(!(flo*fhi<=0))return null;
+  let mid=lo;
+  for(let i=0;i<iterMax;i++){
+    mid=Math.sqrt(lo*hi);
+    const fm=f(mid);
+    if(Math.abs(hi-lo)<1e-9*Math.max(1,mid))break;
+    if(flo*fm<=0){hi=mid;fhi=fm;}else{lo=mid;flo=fm;}
+  }
+  return mid;
+}
+function solveDe(p,U){
+  const t=p.t*86400;
+  let Uz=null,UrNeed;
+  if(p.radialOnly){UrNeed=U;}
+  else{
+    Uz=UzOf(t,p);
+    if(Uz>=U){return{ok:false,reason:'vertical',Uz:Uz};}
+    UrNeed=1-(1-U)/(1-Uz);
+  }
+  if(!(UrNeed>0&&UrNeed<1))return{ok:false,reason:'target',Uz:Uz,UrNeed:UrNeed};
+  const K=8*p.Ch*t/Math.log(1/(1-UrNeed));
+  const de=bisect(x=>Fof(x,p)*x*x-K,p.dw*1.001,2e5);
+  if(de===null)return{ok:false,reason:'nosolve',Uz:Uz,UrNeed:UrNeed};
+  return{ok:true,de:de,UrNeed:UrNeed,Uz:Uz,K:K};
+}
+function deSimplified(p,U){
+  const t=p.t*86400;
+  const den=Math.log(0.81/(1-U));
+  if(!isFinite(den)||den<=0)return null;
+  const A=6.5*p.Ch*t/den;
+  return bisect(x=>p.dw*Math.exp(A/(x*x))-x,p.dw*1.001,2e5);
+}
+function timeForTarget(d,p,U){
+  const de=deOf(d,p.layout);
+  const f=t=>UOf(de,t,p)-U;
+  if(f(1)>=0)return 0;
+  const tMax=365*86400*60;
+  if(f(tMax)<0)return Infinity;
+  const t=bisect(f,1,tMax);
+  return t===null?Infinity:t/86400;
+}
+function buildParams(i){
+  const p={
+    b:i.b,delta:i.delta,qw:i.qw,L:i.L,kh:i.kh,ks:i.ks,s:i.s,Ch:i.Ch,Cv:i.Cv,
+    H:i.doubleDrain?i.H0/2:i.H0,t:i.t,layout:i.layout,alpha:i.alpha,
+    useSmear:i.useSmear,useWell:i.useWell,radialOnly:i.radialOnly,St:i.St
+  };
+  p.dw=dwOf(p.b,p.delta,p.alpha);
+  p.Fs=FsOf(p.kh,p.ks,p.s);
+  p.Fr=FrOf(p.L,p.qw,p.kh);
+  return p;
+}
+
+/* =========================================================
+   输入读取
+   ========================================================= */
+const $=id=>document.getElementById(id);
+const v=id=>parseFloat($(id).value);
+const GAMMA_W=9.81;                 /* 水的重度 kN/m³ */
+const CV_K=1e5/GAMMA_W;             /* C(cm²/s) = CV_K·k(cm/s)·(1+e₀)/a_v(MPa⁻¹) */
+function consolOf(kcm,e0,av){       /* 固结系数换算：C=k(1+e₀)/(a_v·γ_w) */
+  if(!(kcm>0)||!isFinite(e0)||e0<0||!(av>0))return NaN;
+  return CV_K*kcm*(1+e0)/av;
+}
+function readInputs(){
+  const chU=$('chU').value==='m2s'?1e4:1;
+  const cvU=$('cvU').value==='m2s'?1e4:1;
+  const khU=$('khU').value==='m/s'?100:1;   // m/s → cm/s
+  const kvU=$('kvU').value==='m/s'?100:1;
+  const ksf=parseFloat($('ksf').value);
+  const kh=v('kh')*khU, kv=v('kv')*kvU;
+  const auto=$('cMode').value==='auto';
+  const Ch=auto?consolOf(kh,v('e0'),v('av')):v('Ch')*chU;
+  const Cv=auto?consolOf(kv,v('e0'),v('av')):v('Cv')*cvU;
+  return{
+    b:v('b')/10, delta:v('delta')/10, qw:v('qw'), L:v('L')*100,
+    kh:kh, kv:kv, ks:kh/ksf, s:v('s'),
+    Ch:Ch, Cv:Cv, cAuto:auto, e0:v('e0'), av:v('av'),
+    H0:v('H0')*100, doubleDrain:$('drain').value==='double',
+    t:v('t'), U:v('U')/100, layout:$('layout').value, alpha:v('alpha'),
+    St:v('St'), area:v('area'),
+    useSmear:$('useSmear').checked, useWell:$('useWell').checked,
+    radialOnly:$('radialOnly').checked
+  };
+}
+
+/* =========================================================
+   格式化
+   ========================================================= */
+const nf=(x,n)=>Number.isFinite(x)?x.toFixed(n===undefined?2:n):'—';
+const sci=x=>{
+  if(!Number.isFinite(x)||x===0)return '0';
+  const e=Math.floor(Math.log10(Math.abs(x)));
+  if(e>-3&&e<=3){return x.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');}
+  return (x/Math.pow(10,e)).toFixed(2)+'×10'+sup(e);
+};
+const sup=e=>String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+
+/* =========================================================
+   渲染
+   ========================================================= */
+let LAST=null;
+
+function syncConsol(){
+  const auto=$('cMode').value==='auto';
+  const ec=$('Ch'), ev=$('Cv'), h=$('popC'), eu=$('chU'), evu=$('cvU');
+  ec.readOnly=auto; ev.readOnly=auto;
+  ec.placeholder=auto?'自动换算':'试验取值';
+  ev.placeholder=auto?'自动换算':'试验取值';
+  ec.classList.toggle('ro',auto); ev.classList.toggle('ro',auto);
+  eu.disabled=auto; evu.disabled=auto;
+  ['fKv','fE0','fAv'].forEach(id=>{const r=$(id); if(r)r.style.display=auto?'':'none';});
+  if(!auto){
+    h.innerHTML='<b>手工填写</b>：直接输入 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i>，应取负压作用下固结试验值；无试验条件时可取正压值的 1.5~2.0 倍（§4.3.3 第3款、§4.7.1），注意单位 cm²/s 与 m²/s。';
+    return;
+  }
+  eu.value='cm2s'; evu.value='cm2s';
+  const kh=v('kh')*($('khU').value==='m/s'?100:1);
+  const kv=v('kv')*($('kvU').value==='m/s'?100:1);
+  const Ch=consolOf(kh,v('e0'),v('av')), Cv=consolOf(kv,v('e0'),v('av'));
+  ec.value=isFinite(Ch)?Ch.toExponential(2):'';
+  ev.value=isFinite(Cv)?Cv.toExponential(2):'';
+  h.innerHTML=(isFinite(Ch)||isFinite(Cv))
+    ? `按 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub></i>·<i>γ<sub>w</sub></i>)、<i>γ<sub>w</sub></i>=9.81 kN/m³ 算得 <i>C<sub>h</sub></i>=${isFinite(Ch)?sci(Ch):'—'}、<i>C<sub>v</sub></i>=${isFinite(Cv)?sci(Cv):'—'} cm²/s（灰底为算得值，不可直接改）。换算式为通用土力学关系，非规范条文；规范首选负压作用下固结试验值，无试验条件时才按正压值 1.5~2.0 倍取用（§4.3.3 第3款）`
+    : '<i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub></i>·<i>γ<sub>w</sub></i>)，<i>γ<sub>w</sub></i>=9.81 kN/m³：填入 <i>k<sub>h</sub></i>、<i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i> 后自动算出 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i>。换算式属通用土力学关系，非规范条文；规范首选负压作用下固结试验值（§4.3.3 第3款）。';
+}
+
+/* 左右两栏底端对齐：差距不大时把较矮一栏补到与另一栏同高 */
+function alignCols(){
+  const grid=document.querySelector('.grid'); if(!grid)return;
+  const left=grid.querySelector(':scope > .card'), out=document.getElementById('out');
+  if(!left||!out)return;
+  left.style.minHeight=''; left.style.height=''; left.classList.remove('tall');
+  out.style.minHeight='';
+  [...out.children].forEach(x=>{x.style.minHeight='';});
+  if(window.innerWidth<=961)return;
+  const lh=left.getBoundingClientRect().height;
+  const O=out.getBoundingClientRect();
+  const oh=(out.lastElementChild?out.lastElementChild.getBoundingClientRect().bottom:O.bottom)-O.top;
+  const d=oh-lh;
+  if(Math.abs(d)<=1)return;
+  if(d>0){
+    if(d>400)return;
+    left.classList.toggle('tall',d>130);
+    left.style.height=Math.round(oh)+'px';
+    const got=left.getBoundingClientRect().height;
+    if(got>oh+1){
+      left.style.height=''; left.classList.remove('tall');
+      left.style.minHeight=Math.round(oh)+'px';
+      const g2=left.getBoundingClientRect().height;
+      if(Math.abs(g2-oh)>0.6) left.style.minHeight=Math.round(oh+(oh-g2))+'px';
+    }
+  }else{
+    if(-d>320)return;
+    out.style.minHeight=Math.round(lh)+'px';
+    const last=out.lastElementChild;
+    const gap=O.top+lh-last.getBoundingClientRect().bottom;
+    if(gap>0.5&&last.classList.contains('card'))
+      last.style.minHeight=Math.round(last.getBoundingClientRect().height+gap)+'px';
+  }
+}
+addEventListener('resize',()=>{clearTimeout(alignCols._t);alignCols._t=setTimeout(alignCols,150)})
+function watchCols(){
+  const left=document.querySelector('.grid>.card'), out=document.getElementById('out');
+  if(!left||!out)return;
+  let busy=false;
+  const kick=()=>{ if(busy)return; busy=true; requestAnimationFrame(()=>{busy=false; alignCols();}); };
+  if(window.ResizeObserver){ const ro=new ResizeObserver(kick); ro.observe(left); ro.observe(out); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(kick).catch(()=>{});
+  setTimeout(kick,120); setTimeout(kick,600);
+}
+addEventListener('load',watchCols);;
+
+function render(){ const r=renderCore(); alignCols(); return r; }
+function renderCore(){
+  syncConsol();
+  const i=readInputs();
+  const bad=[];
+  if(!(i.b>0))bad.push('排水板宽度 <i>b</i>');
+  const pend=$('boardType').value==='pending';
+  if(!(i.delta>0)&&!pend)bad.push('排水板厚度 <i>δ</i>');
+  if(!(i.qw>0)&&!pend)bad.push('纵向通水量 <i>q<sub>w</sub></i>');
+  if(!(i.L>0))bad.push('打设深度 <i>L</i>');
+  if(!(i.kh>0))bad.push('水平渗透系数 <i>k<sub>h</sub></i>');
+  if(!(i.s>=1))bad.push('涂抹比 <i>s</i>');
+  if(i.cAuto){
+    if(!(i.kv>0))bad.push('竖向渗透系数 <i>k<sub>v</sub></i>');
+    if(!(i.e0>0))bad.push('初始孔隙比 <i>e</i><sub>0</sub>');
+    if(!(i.av>0))bad.push('压缩系数 <i>a<sub>v</sub></i>');
+  }else{
+    if(!(i.Ch>0))bad.push('水平固结系数 <i>C<sub>h</sub></i>');
+    if(!(i.Cv>0))bad.push('竖向固结系数 <i>C<sub>v</sub></i>');
+  }
+  if(!(i.H0>0))bad.push('软土层厚度 <i>H</i><sub>0</sub>');
+  if(!(i.t>0))bad.push('预压工期 <i>t</i>');
+  if(!(i.U>0&&i.U<1))bad.push('要求固结度 <i>Ū</i>（应在 0~100% 之间）');
+  if(bad.length){
+    const hintC=i.cAuto
+      ? '如已有水平固结系数 <i>C<sub>h</sub></i>、竖向固结系数 <i>C<sub>v</sub></i> 试验数据，可将“固结系数取值”改为“手工填写”，无需输入 <i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i> 等参数。'
+      : '如缺少 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i> 参数，可将“固结系数取值”改为“自动换算”（<i>C<sub>h</sub></i> 由 <i>k<sub>h</sub></i>、<i>C<sub>v</sub></i> 由 <i>k<sub>v</sub></i> 换算），并输入竖向渗透系数 <i>k<sub>v</sub></i>、初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i> 等参数。';
+    $('out').innerHTML=`<div class="empty" style="padding-bottom:14px"><b>待输入计算参数</b>
+      <p>还需填写：<span class="miss">${bad.join('、')}</span></p>
+      <p class="tip" style="margin-top:2px;color:#2f6b84">${hintC}</p>
+      <p class="tip">参数填齐后自动出结果，全部结果随输入即时重算。想先看演示，点右上角「算例」载入一组模拟参数。</p></div>
+      <div class="card" style="margin-top:8px">
+        <h3>这些参数从哪来</h3>
+        <table class="tbl tsrc">
+          <tr><th>参数</th><th>取值来源</th></tr>
+          <tr><td>排水板型号与断面 <i>b</i>×<i>δ</i>、<i>q<sub>w</sub></i></td><td style="text-align:left">按打设深度 <i>L</i> 由表 7.1.2-1 选型（A 型 ≤15 m、B 型 ≤25 m、C 型 ≤35 m）并自动带出该型下限；也可按设计文件手动指定或自定义</td></tr>
+          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">设计确定：宜穿透软土层，但不应进入下卧透水（气）层；深度不宜大于 25 m，末端距透水（气）层顶不宜小于 0.5 m（§4.3.3 第5款）。按 <i>L</i> 选型号见表 7.1.2-1</td></tr>
+          <tr><td>加固面积 <i>A</i></td><td style="text-align:left">设计文件给定的加固区面积；仅用于折算排水板数量与总延米，不参与间距计算</td></tr>
+          <tr><td>软土层厚度 <i>H</i><sub>0</sub></td><td style="text-align:left">勘察报告地层剖面（钻探＋十字板/静探综合判定）</td></tr>
+          <tr><td>水平渗透系数 <i>k<sub>h</sub></i></td><td style="text-align:left">应由水平渗透试验确定（§4.7.2），或现场抽水/注水试验；水平向与竖向应分别取值</td></tr>
+          <tr><td>竖向渗透系数 <i>k<sub>v</sub></i></td><td style="text-align:left">仅“固结系数取值”选“自动换算”时出现且必填；竖向渗透试验（§3.0.5 第1款，成果含水平向与垂直向渗透系数），只用于换算 <i>C<sub>v</sub></i>，不进入间距公式（§4.7.1、§4.7.2 均不含 <i>k<sub>v</sub></i>）</td></tr>
+          <tr><td>初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i></td><td style="text-align:left">仅“自动换算”时出现且必填；取自常规固结试验 e-p 曲线（孔隙比见 §3.0.5 第1款、压缩系数见第2款），压缩系数单位 1/MPa；用于 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub>γ<sub>w</sub></i>) 换算</td></tr>
+          <tr><td>固结系数 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i></td><td style="text-align:left">应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款、§4.7.1）；水平向宜用 CPTU 测定、竖向宜用室内固结试验（§3.0.4 第4款）；注意单位 cm²/s 与 m²/s</td></tr>
+          <tr><td>排水条件</td><td style="text-align:left">按勘察报告下卧层透水性判定：底面为不透水层按单面（<i>H</i>=<i>H</i><sub>0</sub>）；下卧为透水（气）层、且排水板打至该层顶面未进入时方可按双面（<i>H</i>=<i>H</i><sub>0</sub>/2）（§4.7.1）</td></tr>
+          <tr><td>预压工期 <i>t</i></td><td style="text-align:left">设计要求；规范要求满载抽真空时间不宜少于 90 d（§5.8.2 第4款，浅层加固 §5.8.1 为 45 d）</td></tr>
+          <tr><td>要求固结度 <i>Ū<sub>rz</sub></i></td><td style="text-align:left">设计要求；规范以「实测沉降曲线推算的固结度不小于 85%」作为卸载判据（§5.8.2 第1款）</td></tr>
+          <tr><td>灵敏度 <i>S<sub>t</sub></i></td><td style="text-align:left">勘察报告十字板剪切试验（§3.0.4 第5款）；用于判定是否计井阻与涂抹，并据以内插涂抹比 <i>s</i>（<i>S<sub>t</sub></i> 自身不直接进入公式）</td></tr>
+          <tr><td>涂抹比 <i>s</i></td><td style="text-align:left">§4.7.2 取 2.0~3.0，按 <i>S<sub>t</sub></i> 内插；涂抹区渗透系数 <i>k<sub>s</sub></i> 取 (1/5~1/3)<i>k<sub>h</sub></i></td></tr>
+        </table>
+        <p class="hint" style="padding-left:8px">表中未给出的数值（如某工程实测 <i>k<sub>s</sub></i>、反演 <i>C<sub>h</sub></i>）以勘察报告与试验报告为准，本工具不预设勘探成果。</p>
+      </div>`+refsCard();
+    return;
+  }
+  const p=buildParams(i);
+  const sol=solveDe(p,i.U);
+  const deS=deSimplified(p,i.U);
+  const dS=deS?dOf(deS,p.layout):null;
+  const p2=Object.assign({},p,{useSmear:false,useWell:false});
+  const sol2=solveDe(p2,i.U);
+  const dNo=sol2.ok?dOf(sol2.de,p.layout):null;
+
+  LAST={i:i,p:p,sol:sol,dS:dS,dNo:dNo};
+
+  /* ---------- 结论 ---------- */
+  let hero='',checks='',detail='',compare='';
+
+  if(!sol.ok){
+    const msg = sol.reason==='vertical'
+      ? '按现行参数，仅竖向排水固结 '+nf(sol.Uz*100,1)+'% 的固结度就已达到要求的 '+nf(i.U*100,1)+'%，间距不再由固结度控制。'
+      : '目标固结度与当前条件不匹配，无法反算间距，请核对固结度、工期与土层参数。';
+    $('out').innerHTML='<div class="card"><h2>计算结果</h2><div class="note">'+msg+
+      '<br>此时宜按 §4.3.3 第3款的区间取下限控制：规范区间 0.7~1.3 m，高灵敏度黏性土宜取小值（工程上常控制 0.7~1.0 m，属经验做法）。</div></div>'+
+      sensTable(i,p)+refsCard();
+    return;
+  }
+
+  const d=sol.de && dOf(sol.de,p.layout);
+  const n=sol.de/p.dw;
+  const nBad=!(n>=15&&n<=22);
+  const F=Fof(sol.de,p);
+  let dSug=Math.floor(d/5)*5;
+  if(dSug<70)dSug=70;
+  const deSug=deOf(dSug,p.layout);
+  const nSug=deSug/p.dw;
+  const USug=UOf(deSug,p.t*86400,p);
+  const tSug=timeForTarget(dSug,p,i.U);
+  const dpct=Math.abs(d*10); // cm→mm
+  const aPer=i.layout==='tri'?Math.sqrt(3)/2*Math.pow(dSug/100,2):Math.pow(dSug/100,2);
+  const cnt=Math.round(i.area/aPer);
+  const meters=cnt*(i.L/100);
+
+  hero=`
+  <div class="hero">
+    <div class="k">所需排水板中心间距（${i.layout==='tri'?'正三角形':'正方形'}布置，反算值）</div>
+    <div class="big">${nf(d/100,2)}<em>m</em> <span style="font-size:15px;opacity:.8">/ ${nf(d,1)} cm</span></div>
+    <div class="meta">
+      <span><b${nBad?' style="color:#ffcf6b"':''}>${nf(n,1)}</b><span>井径比 <i>n</i>${nBad?'（超出 15~22）':''}</span></span>
+      <span><b>${nf(sol.UrNeed*100,1)}%</b><span>所需径向固结度</span></span>
+      <span><b>${p.radialOnly?'—':nf(sol.Uz*100,1)+'%'}</b><span>竖向固结度</span></span>
+      <span><b>${nf(F,2)}</b><span>综合参数 <i>F</i></span></span>
+      <span><b>${nf(p.dw,2)}</b><span>当量直径 <i>d<sub>w</sub></i> (cm)</span></span>
+    </div>
+  </div>`;
+
+  /* ---------- 校核 ---------- */
+  const items=[];
+  const inRange=d>=70&&d<=130;
+  const alphaBad=!(i.alpha>=0.75&&i.alpha<=1.0), smBad=!(i.s>=2.0&&i.s<=3.0);
+  const ah=$('aHint');
+  ah.className=alphaBad?'hint bad':'hint';
+  ah.style.display=alphaBad?'':'none';
+  ah.innerHTML=alphaBad
+    ? `α=${nf(i.alpha,2)} 超出 0.75~1.0（式 4.3.3-3），当量直径 <i>d<sub>w</sub></i>=2α(b+δ)/π 随之变化，请复核取值依据。`
+    : `式（4.3.3-3）：<i>α</i> 取 0.75~1.0（§4.3.3 第3款式中说明），用于折算当量直径 <i>d<sub>w</sub></i>。`;
+  items.push({
+    s:inRange?'ok':'warn', f:['t','U'], soft:true,
+    t:`间距 ${nf(d/100,2)} m ${inRange?'落在规范区间 0.7~1.3 m 内':'<b>超出</b>规范区间 0.7~1.3 m'}（§4.3.3 第3款；条文说明 4.3.3 给出井径比 15~22 对应 0.7~1.3 m）`
+  });
+  const aBad=!(i.alpha>=0.75&&i.alpha<=1.0);
+  const sBad=!(i.s>=2.0&&i.s<=3.0);
+  items.push({
+    s:aBad?'bad':'ok', f:['alpha'],
+    t:`换算系数 <i>α</i>=${nf(i.alpha,2)} ${aBad?'<b>超出</b>式（4.3.3-3）规定的 0.75~1.0，<i>d<sub>w</sub></i> 与间距将随之改变':'在 0.75~1.0 范围内（式 4.3.3-3）'}`
+  });
+  items.push({
+    s:sBad?'bad':'ok', f:['s'],
+    t:`涂抹比 <i>s</i>=${nf(i.s,2)} ${sBad?'<b>超出</b> §4.7.2 规定的 2.0~3.0':'在 2.0~3.0 范围内（§4.7.2）'}`
+  });
+  const nIn=n>=15&&n<=22;
+  items.push({
+    s:nIn?'ok':'bad', f:['t','U'], soft:true,
+    t:`井径比 <i>n</i>=${nf(n,1)} ${nIn?'在 15~22 的常用区间':'<b>超出 15~22</b>，宜调整工期或固结度要求（§4.3.3 第3款；条文说明 4.3.3）'}`
+  });
+  const stKnown=isFinite(i.St);
+  const needFR=!stKnown||i.St>2||(d/100<1.0)||(i.L/100>20);
+  const cond=[];
+  cond.push(stKnown?(i.St>2?`<i>S<sub>t</sub></i>=${nf(i.St,1)}＞2`:`<i>S<sub>t</sub></i>=${nf(i.St,1)}`):'<i>S<sub>t</sub></i> 未填（按最不利计）');
+  if(d/100<1.0)cond.push('间距&lt;1.0 m');
+  if(i.L/100>20)cond.push('深度&gt;20 m');
+  items.push({
+    s:(needFR&&!i.useWell)?'bad':(i.useWell&&i.useSmear?'ok':'warn'), f:['useWell','useSmear'],
+    t: needFR
+      ? (i.useWell&&i.useSmear
+          ? `${cond.join('、')}，已按 §4.7.2 计入井阻与涂抹效应`
+          : `${cond.join('、')}，按 §4.7.2 应计入井阻与涂抹效应，当前未计入，结果偏不安全`)
+      : `未触发 §4.7.2 的强制条件（<i>S<sub>t</sub></i>≤2、间距≥1.0 m、深度≤20 m）${(i.useWell&&i.useSmear)?'；当前仍计入井阻与涂抹，结果偏保守，可按 §4.7.1 取消勾选':''}`
+  });
+  items.push({
+    s:i.L/100<=25?'ok':'warn', f:['L'], soft:true,
+    t:`打设深度 ${nf(i.L/100,1)} m ${i.L/100<=25?'满足「不宜大于 25 m」（§4.3.3 第5款）；穿透软土层、不进入下卧透水（气）层两条须按地层剖面核对':'<b>超过</b> 25 m，真空度沿深度衰减显著（§4.3.3 第5款及条文说明）'}`
+  });
+  const bt=$('boardType').value;
+  if(BMAX[bt]){
+    const lim=BMAX[bt];
+    items.push({
+      s:i.L/100<=lim?'ok':'bad', f:['boardType'],
+      t:`${bt} 型允许打设深度 ≤${lim} m（表 7.1.2-1），本工程 <i>L</i>=${nf(i.L/100,1)} m ${i.L/100<=lim?'满足':'超出，应按深度改选更大型号'}`
+    });
+  }else{
+    items.push({
+      s:'warn',
+      t:`型号为自定义：非标板须专项论证，宽度宜 100±2 mm，厚度与纵向通水量不应低于同深度型号的下限（表 7.1.2-1）`
+    });
+  }
+  items.push(i.doubleDrain
+    ? {s:'warn',t:'竖向排水按双面排水（<i>H</i>=<i>H</i><sub>0</sub>/2）计：须有下卧透水（气）层的勘察依据；底面若为不透水层应按单面取 <i>H</i>=<i>H</i><sub>0</sub>，否则竖向固结度被高估、间距偏大'}
+    : {s:'ok',t:i.radialOnly
+        ? '竖向排水按单面排水（<i>H</i>=<i>H</i><sub>0</sub>）计；直排式不设砂垫层，顶面由排水管与排水板直接连接排水（§4.3.1、§4.7.1）'
+        : '竖向排水按单面排水（<i>H</i>=<i>H</i><sub>0</sub>）计，与真空预压顶面排水的条件一致（§4.7.1）'});
+  items.push({
+    s:'gray',
+    t:`设计取值建议：取 <b>${nf(dSug/100,2)} m</b>（按 5 cm 向下取整），该间距下 ${nf(i.t,0)} d 的总固结度 ${nf(USug*100,1)}%、达到 ${nf(i.U*100,0)}% 需 ${Number.isFinite(tSug)?nf(tSug,0)+' d':'—'}`
+  });
+
+  /* 校核不通过 → 对应输入字段标红（bad 实红；warn 浅红，表示结果受影响） */
+  const FLDS=['L','boardType','b','delta','qw','kh','ks','Ch','Cv','H0','St','s','t','U','alpha','area'];
+  FLDS.forEach(k=>{const e=$(k);if(e){e.classList.remove('bad','bad-soft');e.removeAttribute('title');}});
+  document.querySelectorAll('.chk').forEach(c=>c.classList.remove('bad'));
+  const tipOf=x=>x.t.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').slice(0,110);
+  for(const x of items){
+    if(x.s!=='bad'&&x.s!=='warn')continue;
+    for(const k of (x.f||[])){
+      const e=$(k);
+      if(!e)continue;
+      if(k==='useWell'||k==='useSmear'){
+        if(e.checked)continue;              /* 已勾选的不算问题项 */
+        const w=e.closest('.chk');
+        if(w){w.classList.add('bad'); if(!w.title)w.title=tipOf(x);}
+        continue;
+      }
+      if(x.s==='bad'&&!x.soft){e.classList.remove('bad-soft');e.classList.add('bad');}
+      else if(!e.classList.contains('bad'))e.classList.add('bad-soft');
+      if(!e.title)e.title=tipOf(x);
+    }
+  }
+
+  checks=`<div class="card"><h2>规范校核与取值建议</h2><ul class="checks">${
+    items.map(x=>`<li class="${x.s}"><span class="ic ${x.s==='gray'?'warn':x.s}">${
+      x.s==='ok'?'✓':(x.s==='bad'?'!':(x.s==='gray'?'→':'△'))}</span><span>${x.t}</span></li>`).join('')
+  }</ul><p class="txt muted" style="margin-top:10px">标记含义：<b style="color:#ad2f28">红框</b>＝该输入超出规范取值区间，须改正；<b style="color:#c98a83">浅红框</b>＝该输入导致下列校核不通过，可调整；鼠标悬停输入框可看原因。</p></div>`;
+
+  /* ---------- 中间过程 ---------- */
+  const Hused=p.H;
+  const Tv=p.Cv*i.t*86400/(Hused*Hused);
+  detail=`
+  <details class="card refcard">
+    <summary class="refsum"><span>中间过程 <span class="no">§4.7.1 / §4.7.2</span></span></summary>
+    <table class="tbl">
+      <tr><th>项目</th><th>计算式</th><th>结果</th></tr>
+      <tr><td><span>排水板当量直径 <i>d<sub>w</sub></i></span></td><td><span>2<i>α</i>(<i>b</i>+<i>δ</i>)/π</span></td><td><span>${nf(p.dw,2)} cm</span></td></tr>
+      <tr><td><span>计算用土层厚度 <i>H</i></span></td><td><span>${i.doubleDrain?'<i>H</i><sub>0</sub>/2':'<i>H</i><sub>0</sub>'}</span></td><td><span>${nf(Hused,0)} cm</span></td></tr>
+      <tr><td><span>竖向时间因数 <i>T<sub>v</sub></i></span></td><td><span><i>C<sub>v</sub></i>t/H²</span></td><td><span>${nf(Tv,4)}</span></td></tr>
+      <tr><td><span>竖向固结度 <i>Ū<sub>z</sub></i></span></td><td><span>1−8/π²·exp(−π²<i>T<sub>v</sub></i>/4)</span></td><td><span>${p.radialOnly?'不计':nf(sol.Uz*100,2)+'%'}</span></td></tr>
+      <tr><td><span>需由径向完成的固结度</span></td><td><span>1−(1−<i>Ū</i>)/(1−<i>Ū<sub>z</sub></i>)</span></td><td><span>${nf(sol.UrNeed*100,2)}%</span></td></tr>
+      <tr><td><span><i>F</i>·<i>d<sub>e</sub></i>²</span></td><td><span>8<i>C<sub>h</sub></i>t / ln[1/(1−<i>Ū<sub>r</sub></i>)]</span></td><td><span>${nf(sol.K,0)} cm²</span></td></tr>
+      <tr><td><span>井径比因子 <i>F<sub>n</sub></i></span></td><td><span>ln <i>n</i>−3/4</span></td><td><span>${nf(FnOf(sol.de/p.dw),4)}</span></td></tr>
+      <tr><td><span>涂抹因子 <i>F<sub>s</sub></i></span></td><td><span>(<i>k<sub>h</sub></i>/<i>k<sub>s</sub></i>−1)·ln <i>s</i></span></td><td><span>${i.useSmear?nf(p.Fs,4):'不计'}</span></td></tr>
+      <tr><td><span>井阻因子 <i>F<sub>r</sub></i></span></td><td><span>π²<i>L</i>²<i>k<sub>h</sub></i>/(4<i>q<sub>w</sub></i>)</span></td><td><span>${i.useWell?nf(p.Fr,4):'不计'}</span></td></tr>
+      <tr style="font-weight:600"><td><span>综合参数 <i>F</i></span></td><td><span><i>F<sub>n</sub></i>+<i>F<sub>s</sub></i>+<i>F<sub>r</sub></i></span></td><td><span>${nf(F,4)}</span></td></tr>
+      <tr><td><span>径向排水等效直径 <i>d<sub>e</sub></i></span></td><td><span>解 <i>F</i>·<i>d<sub>e</sub></i>² = 8<i>C<sub>h</sub></i>t/ln[1/(1−<i>Ū<sub>r</sub></i>)]</span></td><td><span>${nf(sol.de,1)} cm</span></td></tr>
+      <tr><td><span>中心间距 <i>d</i></span></td><td><span><i>d<sub>e</sub></i>/<i>α</i><sub>1</sub>（<i>α</i><sub>1</sub>=${A1[i.layout]}）</span></td><td><span>${nf(d,1)} cm</span></td></tr>
+    </table>
+  </details>
+  `;
+
+  /* ---------- 方案对比 ---------- */
+  compare=`
+  <div class="card">
+    <h2>方案对比与简化式复核</h2>
+    <table class="tbl">
+      <tr><th>计算口径</th><th>间距 <i>d</i></th><th>井径比 <i>n</i></th><th>说明</th></tr>
+      <tr><td><span>F=<i>F<sub>n</sub></i>+<i>F<sub>s</sub></i>+<i>F<sub>r</sub></i>（本次，推荐）</span></td><td><span><b>${nf(d,1)} cm</b></span></td><td><span>${nf(n,2)}</span></td><td><span>§4.7.2 完整式</span></td></tr>
+      <tr><td><span>F=<i>F<sub>n</sub></i>（不计涂抹、井阻）</span></td><td><span>${dNo?nf(dNo,1)+' cm':'—'}</span></td><td><span>${dNo?nf(deOf(dNo,p.layout)/p.dw,2):'—'}</span></td><td><span>偏不安全，仅作对照</span></td></tr>
+      <tr><td><span>简化估算式（4.3.3-4）</span></td><td><span>${dS?nf(dS,1)+' cm':'—'}</span></td><td><span>${dS?nf(deOf(dS,p.layout)/p.dw,2):'—'}</span></td><td><span>初步估算，需按 4.7 复核</span></td></tr>
+    </table>
+    <p class="txt" style="margin-top:10px">
+      简化式的偏差：以当前参数为例，简化式得 ${dS?nf(dS/100,2):'—'} m，比完整式大 ${dS?nf((dS/d-1)*100,0):'—'}%。
+      该式把涂抹与井阻的影响折减进 6.5 这个系数里，未区分 <i>k<sub>h</sub></i>/<i>k<sub>s</sub></i>、s、<i>q<sub>w</sub></i>、L 的差异，
+      因此在灵敏度高、打设深、通水量低的场地会明显偏大（间距偏大 = 固结度不足）。
+    </p>
+    <p class="txt muted">工程数量（按建议间距 ${nf(dSug/100,2)} m、加固面积 ${nf(i.area,0)} m²）：约 ${cnt.toLocaleString()} 根，折算 ${nf(aPer,3)} m²/根，总延米约 ${nf(meters,0)} m。</p>
+  </div>`;
+
+  $('out').innerHTML = hero + checks + detail + sensTable(i,p,dSug) + compare + refsCard();
+}
+
+/* 间距对照表 */
+function sensTable(i,p,mark){
+  const rows=[];
+  let html='<div class="card"><h2>不同间距的固结效果对照</h2><table class="tbl"><tr>'+
+    '<th>间距 <i>d</i> (m)</th><th>n=<i>d<sub>e</sub></i>/<i>d<sub>w</sub></i></th><th>'+nf(i.t,0)+' d 时总固结度</th><th>达到 '+nf(i.U*100,0)+'% 所需工期</th><th>区间</th></tr>';
+  const list=[];
+  for(let x=60;x<=150;x+=10)list.push(x);
+  if(mark&&!list.includes(mark))list.push(mark);
+  list.sort((a,b)=>a-b);
+  for(const dcm of list){
+    const de=deOf(dcm,p.layout);
+    const n=de/p.dw;
+    const U=UOf(de,p.t*86400,p);
+    const tt=timeForTarget(dcm,p,i.U);
+    const flag=(dcm>=70&&dcm<=130)?'<span class="pill ok">常用</span>':'<span class="pill gray">—</span>';
+    const okU=U>=i.U?'ok':'warn';
+    html+=`<tr class="${mark&&dcm===mark?'mark':''}">
+      <td><span>${(dcm%10===0?(dcm/100).toFixed(1):(dcm/100).toFixed(2))}${mark&&dcm===mark?' ← 建议':''}</span></td>
+      <td><span${(n<15||n>22)?' style="color:var(--bad);font-weight:600"':''}>${nf(n,1)}</span></td>
+      <td><span class="pill ${okU}">${nf(U*100,1)}%</span></td>
+      <td><span>${Number.isFinite(tt)?nf(tt,0)+' d':'>60 a'}</span></td>
+      <td><span>${flag}</span></td></tr>`;
+  }
+  html+='</table><p class="txt muted" style="margin-top:8px">工期与间距近似成平方关系：间距缩小 20%，固结时间约缩短 36%。表中各点按 5 cm 网格独立计算：反算值 1.196 m 对应正好达到要求的固结度，四舍五入后显示为 1.20 m，故 1.20 m 一行略低于目标值，这也是建议值取 1.15 m 的原因。表中“—”以外的间距均落在 §4.3.3 第3款的 0.7~1.3 m 区间内，但只有固结度达到要求的才可用。</p></div>';
+  return html;
+}
+
+/* 条文与说明 */
+function refsCard(){
+  return `
+<details class="card refcard">
+  <summary class="refsum"><span>计算依据与公式 <span class="no">HG/T 20578—2026</span></span></summary>
+
+  <div class="figs">
+    <div class="fig">
+      <svg viewBox="0 0 150 138" role="img" aria-label="正方形布置示意">
+        <path d="M38 40 H100 M38 40 V102 M100 40 V102 M38 102 H100" fill="none" stroke="#a8b8c6" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="38" cy="40" r="35" fill="rgba(18,127,159,.07)" stroke="#127f9f" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <g fill="#0e5f8a"><circle cx="38" cy="40" r="3.2"/><circle cx="100" cy="40" r="3.2"/><circle cx="38" cy="102" r="3.2"/><circle cx="100" cy="102" r="3.2"/></g>
+        <path d="M38 116 H100" stroke="#5d6b7a" stroke-width="1"/>
+        <path d="M38 113 V119 M100 113 V119" stroke="#5d6b7a" stroke-width="1"/>
+        <text x="69" y="130" font-size="9.5" text-anchor="middle" fill="#5d6b7a">d</text>
+      </svg>
+      <span>正方形布置　<i>α</i><sub>1</sub>=1.128<br><i>d<sub>e</sub></i> = 1.128 <i>d</i></span>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 150 138" role="img" aria-label="正三角形布置示意">
+        <path d="M34 102 H96 M34 102 L65 48.3 M96 102 L65 48.3" fill="none" stroke="#a8b8c6" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="65" cy="48.3" r="32.6" fill="rgba(18,127,159,.07)" stroke="#127f9f" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <g fill="#0e5f8a"><circle cx="34" cy="102" r="3.2"/><circle cx="96" cy="102" r="3.2"/><circle cx="65" cy="48.3" r="3.2"/>
+          <circle cx="34" cy="19" r="3.2" opacity=".3"/><circle cx="96" cy="19" r="3.2" opacity=".3"/></g>
+        <path d="M34 116 H96" stroke="#5d6b7a" stroke-width="1"/>
+        <path d="M34 113 V119 M96 113 V119" stroke="#5d6b7a" stroke-width="1"/>
+        <text x="65" y="130" font-size="9.5" text-anchor="middle" fill="#5d6b7a">d</text>
+      </svg>
+      <span>正三角形布置　<i>α</i><sub>1</sub>=1.05<br><i>d<sub>e</sub></i> = 1.05 <i>d</i></span>
+    </div>
+  </div>
+
+  <details>
+    <summary>间距与等效直径（§4.3.3）</summary>
+    <div class="body">
+      <div class="fml"><span class="id">（4.3.3-1）</span><i>d</i> = <i>d<sub>e</sub></i> / <i>α</i><sub>1</sub></div>
+      <div class="fml"><span class="id">（4.3.3-2）</span><i>d<sub>e</sub></i> = <i>n</i>·<i>d<sub>w</sub></i>，<i>n</i> 取 15~22</div>
+      <div class="fml"><span class="id">（4.3.3-3）</span><i>d<sub>w</sub></i> = <i>α</i>·<span class="frac"><span class="n">2(b+δ)</span><span class="d">π</span></span>，<i>α</i> 取 0.75~1.0</div>
+      <div class="fml"><span class="id">（4.3.3-4）</span><i>d</i> = exp[ <span class="frac"><span class="n">6.5<i>C<sub>h</sub></i>t</span><span class="d"><i>d<sub>e</sub></i>²·ln(0.81/(1−<i>Ū<sub>rz</sub></i>))</span></span> + ln <i>d<sub>w</sub></i> ] × <span class="frac"><span class="n">1</span><span class="d"><i>α</i><sub>1</sub></span></span></div>
+      <p><i>α</i><sub>1</sub>：正三角形取 1.05，正方形取 1.128。式（4.3.3-4）中 <i>d<sub>e</sub></i> 同时出现在方程两侧，须迭代求解；本工具已按简化不动点 + 二分法求出稳定解。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>固结度计算（§4.7.1）</summary>
+    <div class="body">
+      <div class="fml"><span class="id">（4.7.1-1）</span><i>Ū<sub>rz</sub></i> = 1 − (1−<i>Ū<sub>z</sub></i>)(1−<i>Ū<sub>r</sub></i>)</div>
+      <div class="fml"><span class="id">（4.7.1-2）</span><i>Ū<sub>z</sub></i> = 1 − <span class="frac"><span class="n">8</span><span class="d">π²</span></span>·exp(−<span class="frac"><span class="n">π²</span><span class="d">4</span></span><i>T<sub>v</sub></i>)，<i>T<sub>v</sub></i> = <i>C<sub>v</sub></i>t/H²</div>
+      <div class="fml"><span class="id">（4.7.1-3）</span><i>Ū<sub>r</sub></i> = 1 − exp(−8<i>T<sub>h</sub></i>/<i>F<sub>n</sub></i>)，<i>T<sub>h</sub></i> = <i>C<sub>h</sub></i>t/<i>d<sub>e</sub></i>²，<i>F<sub>n</sub></i> = ln <i>n</i> − 3/4</div>
+      <p>直排式真空预压仅有径向排水，总固结度按 <i>Ū<sub>rz</sub></i>=<i>Ū<sub>r</sub></i> 取用。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>井阻与涂抹效应（§4.7.2）</summary>
+    <div class="body">
+      <p>当软土灵敏度大于 2、间距小于 1.0 m 或打设深度大于 20 m 时，径向固结度须考虑井阻与涂抹：</p>
+      <div class="fml"><span class="id">（4.7.2-1）</span><i>Ū<sub>r</sub></i> = 1 − exp(−<span class="frac"><span class="n">8<i>C<sub>h</sub></i>t</span><span class="d"><i>F</i>·<i>d<sub>e</sub></i>²</span></span>)</div>
+      <div class="fml"><span class="id">（4.7.2-2）</span><i>F</i> = <i>F<sub>n</sub></i> + <i>F<sub>r</sub></i> + <i>F<sub>s</sub></i></div>
+      <div class="fml"><span class="id">（4.7.2-3）</span><i>F<sub>s</sub></i> = (<i>k<sub>h</sub></i>/<i>k<sub>s</sub></i> − 1)·ln s，<i>k<sub>s</sub></i> = (1/5~1/3)<i>k<sub>h</sub></i>，<i>s</i> 取 2.0~3.0</div>
+      <div class="fml"><span class="id">（4.7.2-4）</span><i>F<sub>r</sub></i> = <span class="frac"><span class="n">π²<i>L</i>²<i>k<sub>h</sub></i></span><span class="d">4<i>q<sub>w</sub></i></span></span></div>
+      <p>反算间距时由 <i>Ū<sub>r</sub></i> 得 <i>F</i>·<i>d<sub>e</sub></i>² = −8<i>C<sub>h</sub></i>t/ln(1−<i>Ū<sub>r</sub></i>)，再对 <i>F</i> 与 <i>d<sub>e</sub></i> 迭代求解；由于 <i>F</i> 随 <i>d<sub>e</sub></i> 单调增，解唯一，本工具用二分法求解。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>排水板型号与检验指标（§7.1.2 表 7.1.2-1）</summary>
+    <div class="body">
+      <table class="tbl" style="margin:4px 0 8px">
+        <tr><th>项目</th><th>A 型</th><th>B 型</th><th>C 型</th></tr>
+        <tr><td><span>打设深度 (m)</span></td><td><span>≤15</span></td><td><span>≤25</span></td><td><span>≤35</span></td></tr>
+        <tr><td><span>宽度 (mm)</span></td><td colspan="3"><span>100±2（不含特殊型号窄板）</span></td></tr>
+        <tr><td><span>厚度 (mm)</span></td><td><span>≥3.5</span></td><td><span>≥4.0</span></td><td><span>≥4.5</span></td></tr>
+        <tr><td><span>纵向通水量 (cm³/s)</span></td><td><span>≥15</span></td><td><span>≥25</span></td><td><span>≥40</span></td></tr>
+        <tr><td><span>抗拉强度 (kN/10cm)</span></td><td><span>≥1.0</span></td><td><span>≥1.3</span></td><td><span>≥1.5</span></td></tr>
+      </table>
+      <p>纵向通水量为侧压力 350 kPa 下的指标；滤膜渗透系数应 ≥5×10⁻⁴ cm/s（浸泡 24 h），等效孔径（O95）应 &lt;0.075 mm；滤膜抗拉强度干态 ≥15/25/30 N/cm、湿态 ≥10/20/25 N/cm。</p>
+      <p>选型原则：<b>按打设深度选型</b>，再由型号确定宽度、厚度与通水量的下限；本工具按型号下限取值参与计算——厚度取下限使 <i>d<sub>w</sub></i> 偏小、通水量取下限使 <i>F<sub>r</sub></i> 偏大，两者都使算出的间距偏保守。</p>
+      <p class="muted">注意：§4.3.3 第5款另有“竖向排水体深度不宜大于 25 m”的工艺建议，与 C 型的 ≤35 m 并不冲突——前者是真空度衰减经验，后者是材料能力上限，取用时宜同时满足。</p>
+    </div>
+  </details>
+
+  
+
+  <details>
+    <summary>参数取值来源（默认 / 算例 / 依据）</summary>
+    <div class="body">
+      <table class="tbl" style="margin:2px 0 8px">
+        <tr><th>参数</th><th>打开页面时</th><th>点「算例」时</th><th>取值依据</th></tr>
+        <tr><td><span>工程名称</span></td><td><span>空</span></td><td><span>空</span></td><td><span>占位提示“如××软基处理工程”；仅用于计算书首部与「保存」的默认文件名，不参与计算</span></td></tr>
+        <tr><td><span>型号与断面 <i>b</i>×<i>δ</i>、<i>q<sub>w</sub></i></span></td><td><span>待定（填 L 后判定）</span></td><td><span>B 型 100×4.0，25</span></td><td><span>按 <i>L</i>=19.5 m 判为 B 型（打设深度 ≤25 m），取该型下限：宽 100、厚 4.0、<i>q<sub>w</sub></i> 25（表 7.1.2-1）</span></td></tr>
+        <tr><td><span>打设深度 <i>L</i></span></td><td><span>空</span></td><td><span>19.5 m</span></td><td><span>设计确定：宜穿透软土层、不应进入下卧透水（气）层，不宜大于 25 m（§4.3.3 第5款）</span></td></tr>
+        <tr><td><span>软土层厚度 <i>H</i><sub>0</sub></span></td><td><span>空</span></td><td><span>14.52 m</span></td><td><span>勘察报告地层剖面</span></td></tr>
+        <tr><td><span>水平渗透系数 <i>k<sub>h</sub></i></span></td><td><span>空</span></td><td><span>6.54×10⁻⁷ cm/s</span></td><td><span>应由水平渗透试验确定（§4.7.2），或现场抽水/注水试验</span></td></tr>
+        <tr><td><span>竖向渗透系数 <i>k<sub>v</sub></i></span></td><td><span>隐藏</span></td><td><span>隐藏</span></td><td><span>仅“自动换算”时出现且必填；竖向渗透试验（§3.0.5 第1款），只用于换算 <i>C<sub>v</sub></i>，不进间距公式（§4.7.1、§4.7.2 均不含 <i>k<sub>v</sub></i>）</span></td></tr>
+        <tr><td><span>初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i></span></td><td><span>隐藏</span></td><td><span>隐藏</span></td><td><span>仅“自动换算”时出现且必填；常规固结试验 e-p 曲线（§3.0.5 第2款），用于 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub>γ<sub>w</sub></i>) 换算，属通用土力学关系，非本规范条文</span></td></tr>
+        <tr><td><span>固结系数取值方式</span></td><td><span>手工填写</span></td><td><span>手工填写</span></td><td><span>手工：直接取负压作用下固结试验值（§4.3.3 第3款、§4.7.1；无试验条件取正压值 1.5~2.0 倍）；自动：按 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub>γ<sub>w</sub></i>) 由 <i>k</i> 换算，需另填 <i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i></span></td></tr>
+        <tr><td><span>水平固结系数 <i>C<sub>h</sub></i></span></td><td><span>空（手工填）</span></td><td><span>1.8×10⁻³ cm²/s</span></td><td><span>水平向宜用 CPTU 测定（§3.0.4 第4款）；应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款）</span></td></tr>
+        <tr><td><span>竖向固结系数 <i>C<sub>v</sub></i></span></td><td><span>空（手工填）</span></td><td><span>2.3×10⁻³ cm²/s</span></td><td><span>宜用室内固结试验（§3.0.4 第4款）；取值口径同 <i>C<sub>h</sub></i>（负压试验值，或正压值的 1.5~2.0 倍）</span></td></tr>
+        <tr><td><span>预压工期 <i>t</i></span></td><td><span>空</span></td><td><span>120 d</span></td><td><span>设计要求</span></td></tr>
+        <tr><td><span>要求总固结度 <i>Ū<sub>rz</sub></i></span></td><td><span>空</span></td><td><span>85%</span></td><td><span>设计要求；规范卸载判据为推算固结度不小于 85%（§5.8.2 第1款），算例取该值</span></td></tr>
+        <tr><td><span>灵敏度 <i>S<sub>t</sub></i></span></td><td><span>空</span></td><td><span>3.5（模拟勘察值）</span></td><td><span>十字板剪切试验（§3.0.4 第5款），规范不给定值；判定是否计井阻涂抹并内插 <i>s</i>，自身不直接进公式</span></td></tr>
+        <tr><td><span>涂抹比 <i>s</i></span></td><td><span>2.50（手动）</span></td><td><span>2.25（内插）</span></td><td><span>§4.7.2 区间 2.0~3.0；<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（工程内插，非规范原文）</span></td></tr>
+        <tr><td><span>涂抹区渗透 <i>k<sub>s</sub></i></span></td><td><span><i>k<sub>h</sub></i>/4</span></td><td><span><i>k<sub>h</sub></i>/4</span></td><td><span>§4.7.2 规定 <i>k<sub>s</sub></i>=(1/5~1/3)<i>k<sub>h</sub></i>；下拉可 1/3、1/4、1/5，默认取 1/4（落在区间内，供试算对比）</span></td></tr>
+        <tr><td><span>换算系数 <i>α</i></span></td><td><span>1.0</span></td><td><span>1.0</span></td><td><span>式（4.3.3-3）中 <i>α</i> 取 0.75~1.0，此处取上限（<i>d<sub>w</sub></i> 偏大，算得的间距也偏大，属偏不安全方向；有试验依据时宜取低值）</span></td></tr>
+        <tr><td><span>排水条件</span></td><td><span>单面排水</span></td><td><span>单面排水</span></td><td><span>§4.7.1，顶面经砂垫层排水、底面不透水</span></td></tr>
+        <tr><td><span>布置形式（<i>α</i><sub>1</sub>）</span></td><td><span>正方形</span></td><td><span>正方形</span></td><td><span>§4.3.3 第2款平面布置宜采用等边三角形或正方形；<i>α</i><sub>1</sub> 正三角形 1.05、正方形 1.128（式 4.3.3-1、4.3.3-2 换算系数），用于井距 <i>d</i> 与等效直径 <i>d<sub>e</sub></i> 互换</span></td></tr>
+        <tr><td><span>计入涂抹效应 <i>F<sub>s</sub></i></span></td><td><span>勾选</span></td><td><span>勾选</span></td><td><span>§4.7.2：<i>S<sub>t</sub></i>&gt;2、间距 &lt;1.0 m 或 <i>L</i>&gt;20 m 任一成立即应计入；勾掉则不累加 <i>F<sub>s</sub></i>，算得间距偏大、偏不安全</span></td></tr>
+        <tr><td><span>计入井阻 <i>F<sub>r</sub></i></span></td><td><span>勾选</span></td><td><span>勾选</span></td><td><span>§4.7.2：与 <i>F<sub>s</sub></i> 同条件，须一并计入（<i>F</i>=<i>F<sub>n</sub></i>+<i>F<sub>r</sub></i>+<i>F<sub>s</sub></i>，式 4.7.2-2）</span></td></tr>
+        <tr><td><span>直排式（仅计径向固结）</span></td><td><span>不勾选</span></td><td><span>不勾选</span></td><td><span>§4.7.1：不设砂垫层、只经排水管与排水板直接排水时勾选，此时总固结度按 <i>Ū<sub>rz</sub></i>=<i>Ū<sub>r</sub></i> 取（竖向排水可不计）</span></td></tr>
+        <tr><td><span>加固面积 <i>A</i></span></td><td><span>10 000 m²</span></td><td><span>10 000 m²</span></td><td><span>工具自设，仅折算工程数量，不参与间距计算</span></td></tr>
+      </table>
+      <p class="muted">「打开页面时」一列即初始状态：除型号判定、s 的中值、α、排水条件、加固面积外，其余均需按勘察与设计填写。第三列是点「算例」载入的一整组演示参数，其中 <i>S<sub>t</sub></i>=3.5 为模拟勘察值。除此之外界面不留任何隐式假定量。</p>
+    </div>
+  </details>
+
+  <div class="note" style="margin-top:12px">
+    <b>使用提示：</b>本工具为设计阶段的间距估算与复核工具，输出结果需与地区经验、试插工艺、密封系统、
+    真空度沿深度衰减约 4~7 kPa/m（条文说明 4.3.3）；卸载还须同时满足沉降速率与残余沉降判据（§5.8.2）一并判断；重要工程或缺乏地区经验的工程应按 §4.1.6 先做现场试验区。
+  </div>
+</details>`;
+}
+
+/* =========================================================
+   交互
+   ========================================================= */
+const DEMO={b:'100',delta:'4.0',qw:'25',L:'19.5',kh:'6.54e-7',kv:'',e0:'',av:'',s:'2.0',Ch:'1.8e-3',Cv:'2.3e-3',
+  H0:'14.52',t:'120',U:'85',alpha:'1.0',St:'3.5',area:'10000'};
+
+const BOARD={A:{t:3.5,q:15,lim:15},B:{t:4.0,q:25,lim:25},C:{t:4.5,q:40,lim:35}};
+let btManual=false;
+function btFromL(Lm){
+  if(!isFinite(Lm))return null;
+  if(Lm<=15)return 'A';
+  if(Lm<=25)return 'B';
+  return 'C';
+}
+function applyLtoType(){
+  const bt=btFromL(v('L'));
+  if(bt){ btManual=false; $('boardType').value=bt; }
+  else if(!btManual){ $('boardType').value='pending'; }
+  applyBoardType();
+}
+function applyBoardType(){
+  const t=$('boardType').value;
+  const eb=$('b'), ed=$('delta'), eq=$('qw'), hint=$('popBoard');
+  if(BOARD[t]){
+    const o=BOARD[t];
+    eb.value=100; ed.value=o.t; eq.value=o.q;
+    [eb,ed,eq].forEach(e=>{e.disabled=true;});
+    hint.innerHTML=`${btManual?'<b>已手动选定</b>':'<b>根据提供的 L 自动选择</b>'} ${t} 型板，计算时按选择型号的下限取值，结果偏安全。<br><br>选型依据表 7.1.2-1：A 型 ≤15 m、B 型 ≤25 m、C 型 ≤35 m；宽度均为 100±2 mm。`;
+  }else if(t==='pending'){
+    [eb,ed,eq].forEach(e=>{e.disabled=true;});
+    ed.value=''; eq.value='';
+    eb.value=100;
+    hint.innerHTML='<b>待定</b>：填入打设深度 <i>L</i> 后自动判定型号并带出断面参数（表 7.1.2-1：A 型 ≤15 m、B 型 ≤25 m、C 型 ≤35 m）。';
+  }else{
+    [eb,ed,eq].forEach(e=>{e.disabled=false;});
+    hint.innerHTML='<b>手动选定 → 非标板</b>：宽度宜 100±2 mm，厚度与通水量不应低于同深度型号的下限，须专项论证后使用。';
+  }
+  render();
+}
+let sManual=false;
+function sFromSt(St){
+  if(!isFinite(St))return 2.5;
+  if(St<=2)return 2.0;
+  if(St>=8)return 3.0;
+  return 2.0+(St-2)/6;
+}
+function sIsManual(){ return sManual || !isFinite(v('St')); }
+function updateSHint(){
+  const sv=v('s'), h=$('sHint'), m=$('sMode');
+  const bad=!(sv>=2.0&&sv<=3.0);
+  const manual=sIsManual();
+  if(m){
+    m.textContent=manual?'手动':'内插';
+    m.style.color=bad?'#ad2f28':(manual?'#2b3a47':'#8494a3');
+  }
+  h.className=bad?'hint bad':'hint';
+  h.style.display=bad?'':'none';
+  if(bad)h.innerHTML=`s=${nf(sv,2)} <b>超出</b> §4.7.2 规定的 2.0~3.0${manual?'（手动指定）':'，请据灵敏度或地区经验复核'}。`;
+}
+function applyStToS(){
+  sManual=false;
+  $('s').value=sFromSt(v('St')).toFixed(2);
+  updateSHint();
+}
+
+function loadDemo(){
+  for(const k in DEMO){ if($(k))$(k).value=DEMO[k]; }
+  $('chU').value='cm2s'; $('cvU').value='cm2s'; $('khU').value='cm/s'; $('kvU').value='cm/s';
+  $('cMode').value='manual';
+  $('drain').value='single'; $('layout').value='sq'; $('ksf').value='4';
+  applyLtoType();
+  sManual=false; applyStToS();
+  $('useSmear').checked=true; $('useWell').checked=true; $('radialOnly').checked=false;
+  render();
+}
+
+function buildSheet(){
+  if(!LAST)return '';
+  const {i,p,sol}=LAST;
+  const HR='────────────────────────────────────────────────────────────';
+  const w=str=>[...String(str)].reduce((a,c)=>a+(/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6\u3000]/.test(c)?2:1),0);
+  const kv=(k,v,ind)=>{const s2=(ind||'')+k;return '  '+s2+' '.repeat(Math.max(1,26-w(s2)))+v;};
+  const cell=(t,pad)=>String(t)+' '.repeat(Math.max(1,pad-w(t)));
+
+  if(!sol.ok){
+    const head=['真空预压塑料排水板间距计算书',HR,''];
+    if(sol.reason==='vertical'){
+      head.push('未得到有效解。','');
+      head.push('原因：仅竖向排水固结 '+nf(sol.Uz*100,1)+'% 已达到要求的 '+nf(i.U*100,0)+'%，间距不再由固结度控制。');
+      head.push('建议：按 §4.3.3 第3款区间取下限控制（0.7~1.3 m，高灵敏度黏性土宜取小值），并按 §4.1.6 做现场试验区验证。');
+    }else{
+      head.push('未得到有效解。','','原因：目标固结度与当前工期、土层参数不匹配，请核对固结度、工期与固结系数。');
+    }
+    return head.join('\n').replace(/<[^>]*>/g,'');
+  }
+
+  const d=dOf(sol.de,p.layout);
+  const n=sol.de/p.dw;
+  const K=sol.K;
+  const F=Fof(sol.de,p);
+  const Fn=FnOf(n);
+  let dSug=Math.max(70,Math.floor(d/5)*5);
+  const deSug=deOf(dSug,p.layout), nSug=deSug/p.dw;
+  const USug=UOf(deSug,p.t*86400,p), tSug=timeForTarget(dSug,p,i.U);
+  const deNo=bisect(x=>FnOf(x/p.dw)*x*x-K,p.dw*1.001,2e5);
+  const dNo=deNo?dOf(deNo,p.layout):null;
+  const deS=deSimplified(p,i.U), dS=deS?dOf(deS,p.layout):null;
+  const aPer=i.layout==='tri'?Math.sqrt(3)/2*Math.pow(dSug/100,2):Math.pow(dSug/100,2);
+  const cnt=Math.round(i.area/aPer), meters=cnt*(i.L/100);
+  const bt=$('boardType').value;
+  const btName=bt==='custom'?'自定义（非标）':bt+' 型';
+  const stTxt=isFinite(i.St)?nf(i.St,1):'未填（按最不利计入）';
+  const today=new Date();
+  const dstr=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+
+  const proj=($('proj')?($('proj').value||''):'').replace(/\s+/g,' ').trim();
+
+  const L=[];
+  L.push('真空预压塑料排水板间距计算书');
+  L.push(HR);
+  L.push(kv('工程名称', (proj||'').trim() ? (proj||'').trim() : '（　　　　　　　　　　）'));
+  L.push(kv('计算日期',dstr));
+  L.push(kv('计算依据','HG/T 20578—2026《真空预压法加固软土地基技术规范》'));
+  L.push(kv('','4.3.3、4.7.1、4.7.2、7.1.2（表 7.1.2-1）、3.0.4、5.8.2'));
+  L.push('');
+  L.push('一、设计条件');
+  L.push('1.1 塑料排水板');
+  L.push(kv('型号',btName+'（按打设深度 '+nf(i.L/100,2)+' m 判定；表 7.1.2-1：A 型≤15、B 型≤25、C 型≤35 m）'));
+  L.push(kv('断面 宽×厚',nf(i.b*10,0)+' × '+nf(i.delta*10,1)+' mm'+(bt==='custom'?'（自定义）':'（取该型下限）')));
+  L.push(kv('纵向通水量 q_w',nf(i.qw,0)+' cm³/s'));
+  L.push(kv('当量换算直径 d_w',nf(p.dw,2)+' cm　[d_w = 2α(b+δ)/π，式（4.3.3-3）]'));
+  L.push('1.2 土层与固结参数');
+  L.push(kv('软土层厚度 H0',nf(i.H0/100,2)+' m'));
+  L.push(kv('计算用排水厚度 H',(i.doubleDrain?'双面排水，H = H0/2':'单面排水，H = H0')+' = '+nf(p.H/100,2)+' m'));
+  L.push(kv('水平渗透系数 k_h',sci(i.kh)+' cm/s'));
+  L.push(kv('涂抹区渗透 k_s','k_h/'+nf(1/(i.ks/i.kh),2).replace(/0+$/,'').replace(/\.$/,'')+' = '+sci(i.ks)+' cm/s　（§4.7.2 取 (1/5~1/3)k_h）'));
+  if(i.cAuto){
+    L.push(kv('固结系数','自动换算（e0='+nf(i.e0,2)+'，a_v='+nf(i.av,2)+' MPa⁻¹，k_v='+sci(i.kv)+' cm/s）'));
+  }else{
+    L.push(kv('固结系数','手工填写（试验值）'));
+  }
+  L.push(kv('C_h',sci(i.Ch)+' cm²/s'));
+  L.push(kv('C_v',sci(i.Cv)+' cm²/s'));
+  L.push(kv('灵敏度 S_t',stTxt+'　（十字板剪切试验，§3.0.4 第5款）'));
+  L.push('1.3 设计条件');
+  L.push(kv('打设深度 L',nf(i.L/100,2)+' m　（不宜大于 25 m，§4.3.3 第5款）'));
+  L.push(kv('预压工期 t',nf(i.t,0)+' d'));
+  L.push(kv('要求总固结度 Ū_rz',nf(i.U*100,0)+' %'));
+  L.push(kv('平面布置',(i.layout==='tri'?'正三角形':'正方形')+'，换算系数 α₁ = '+A1[i.layout]));
+  L.push(kv('换算系数 α',nf(i.alpha,2)+'　（式（4.3.3-3）取 0.75~1.0）'));
+  L.push(kv('涂抹比 s',nf(i.s,2)+'　'+(sIsManual()?'（手动）':'（按 S_t 内插）')+'　（§4.7.2 取 2.0~3.0）'));
+  L.push(kv('加固面积 A',i.area.toLocaleString('en-US')+' m²'));
+  L.push(kv('计算选项','涂抹 F_s '+(i.useSmear?'计入':'不计')+'；井阻 F_r '+(i.useWell?'计入':'不计')+(i.radialOnly?'；直排式，仅计径向固结':'；非直排式，计入竖向固结')));
+  L.push('');
+
+  L.push('二、计算依据与公式');
+  L.push('  （4.3.3-1）  d = d_e / α₁');
+  L.push('  （4.3.3-2）  d_e = n · d_w');
+  L.push('  （4.3.3-3）  d_w = 2α(b + δ) / π');
+  L.push('  （4.3.3-4）  d = exp[ 6.5 C_h t /(d_e² ln(0.81/(1−Ū_rz))) + ln d_w ] × 1/α₁　（简化式）');
+  L.push('  （4.7.1-1）  Ū_rz = 1 − (1−Ū_z)(1−Ū_r)');
+  L.push('  （4.7.1-2）  Ū_z = 1 − (8/π²)·exp(−π²T_v/4)');
+  L.push('  （4.7.1-4）  T_v = C_v t / H²');
+  L.push('  （4.7.1-3）  Ū_r = 1 − exp(−8T_h/F_n)');
+  L.push('  （4.7.1-5）  T_h = C_h t / d_e²');
+  L.push('  （4.7.1-6）  F_n = ln n − 3/4');
+  L.push('  （4.7.2-1）  Ū_r = 1 − exp(−8C_h t /(F d_e²))　（计入井阻、涂抹时替代 4.7.1-3）');
+  L.push('  （4.7.2-2）  F = F_n + F_r + F_s');
+  L.push('  （4.7.2-3）  F_s = (k_h/k_s − 1)·ln s');
+  L.push('  （4.7.2-4）  F_r = π²L²k_h /(4q_w)');
+  L.push('');
+
+  L.push('三、计算过程');
+  L.push('3.1 竖向固结度（式 4.7.1-4、4.7.1-2）');
+  L.push(kv('T_v','C_v t / H² = '+sci(i.Cv)+' × '+(nf(i.t,0)+'×86400')+' / '+nf(p.H,0)+'² = '+nf(p.Cv*i.t*86400/(p.H*p.H),5),'    '));
+  L.push(kv('Ū_z',i.radialOnly?'直排式，仅计径向固结，不计算竖向固结度':('1 − (8/π²)·exp(−π²×'+nf(p.Cv*i.t*86400/(p.H*p.H),5)+'/4) = '+nf(sol.Uz*100,2)+' %'),'    '));
+  L.push('3.2 所需径向固结度（式 4.7.1-1 反解）');
+  if(i.radialOnly){
+    L.push(kv('Ū_r','= Ū_rz = '+nf(sol.UrNeed*100,2)+' %（直排式）','    '));
+  }else{
+    L.push(kv('Ū_r','1 − (1−'+nf(i.U,4)+')/(1−'+nf(sol.Uz,4)+') = '+nf(sol.UrNeed*100,2)+' %','    '));
+  }
+  L.push('3.3 反解径向排水等效直径 d_e（式 4.7.2-1 变形）');
+  L.push(kv('F·d_e²','8C_h t / ln[1/(1−Ū_r)] = 8×'+sci(i.Ch)+'×'+nf(i.t*86400,0)+' / '+nf(Math.log(1/(1-sol.UrNeed)),4)+' = '+nf(K,0)+' cm²','    '));
+  L.push(kv('说明','F 中的 F_n = ln(d_e/d_w)−3/4 随 d_e 变化，故需迭代求根','    '));
+  let x=Math.max(p.dw*1.5,100);
+  L.push('    迭代（不动点 d_e′ = √(K/F(d_e))）：');
+  for(let k=0;k<4;k++){
+    const Fk=Fof(x,p), xn=Math.sqrt(K/Fk);
+    L.push('      '+String(k+1)+') d_e = '+nf(x,1)+' cm → F = '+nf(Fk,4)+' → d_e′ = √('+nf(K,0)+'/ '+nf(Fk,4)+') = '+nf(xn,1)+' cm');
+    x=xn;
+  }
+  L.push('    收敛于 d_e = '+nf(sol.de,1)+' cm（本工具用二分法求解，等价于上式的极限值）。');
+  L.push('3.4 井径比与中心间距（式 4.3.3-2、4.3.3-1）');
+  L.push(kv('n = d_e/d_w','= '+nf(sol.de,1)+' / '+nf(p.dw,2)+' = '+nf(n,2),'    '));
+  L.push(kv('d = d_e/α₁','= '+nf(sol.de,1)+' / '+A1[i.layout]+' = '+nf(d,1)+' cm = '+nf(d/100,3)+' m','    '));
+  L.push('3.5 各影响因子（校核与复算用）');
+  L.push(kv('F_n','= ln n − 3/4 = ln '+nf(n,3)+' − 0.75 = '+nf(Fn,4),'    '));
+  L.push(kv('F_s','= (k_h/k_s − 1)·ln s = ('+nf(i.kh/i.ks,2)+' − 1) × ln '+nf(i.s,2)+' = '+nf(FsOf(i.kh,i.ks,i.s),4)+(i.useSmear?'':'　（本次不计）'),'    '));
+  L.push(kv('F_r','= π²L²k_h/(4q_w) = π² × '+nf(i.L,0)+'² × '+sci(i.kh)+' /(4×'+nf(i.qw,0)+') = '+nf(FrOf(i.L,i.qw,i.kh),4)+(i.useWell?'':'　（本次不计）'),'    '));
+  L.push(kv('F','= F_n + F_s + F_r = '+nf(F,4),'    '));
+  L.push('3.6 复核：以算得的 d_e 正算固结度');
+  L.push(kv('Ū_r','1 − exp(−8C_h t/(F d_e²)) = 1 − exp(−8×'+sci(i.Ch)+'×'+nf(i.t*86400,0)+'/('+nf(F,4)+'×'+nf(sol.de,1)+'²)) = '+nf(UrOf(sol.de,i.t*86400,p)*100,2)+' %','    '));
+  if(!i.radialOnly){
+    L.push(kv('Ū_rz','1 − (1−Ū_z)(1−Ū_r) = '+nf(UOf(sol.de,i.t*86400,p)*100,2)+' %　（目标 '+nf(i.U*100,0)+' %）','    '));
+  }
+  L.push('');
+
+  L.push('四、计算结果');
+  L.push(kv('计算间距 d',nf(d/100,3)+' m（'+nf(d,1)+' cm）'));
+  L.push(kv('建议取值',nf(dSug/100,2)+' m（'+dSug+' cm，按 5 cm 向下取整）'));
+  L.push(kv('建议值对应井径比 n',nf(nSug,2)+(nSug>=15&&nSug<=22?'（在 15~22 内）':'（超出 15~22）')));
+  L.push(kv('建议值下 '+nf(i.t,0)+' d 总固结度',nf(USug*100,1)+' %　（目标 '+nf(i.U*100,0)+' %）'));
+  L.push(kv('达到目标所需工期',Number.isFinite(tSug)?nf(tSug,0)+' d':'>60 a'));
+  L.push(kv('排水板数量','约 '+cnt.toLocaleString('en-US')+' 根（按 A = '+i.area.toLocaleString('en-US')+' m²、间距 '+nf(dSug/100,2)+' m、'+(i.layout==='tri'?'正三角形':'正方形')+'布置折算）'));
+  L.push(kv('总延米','约 '+Math.round(meters).toLocaleString('en-US')+' m'));
+  L.push('');
+
+  L.push('五、规范校核');
+  const chk=[];
+  chk.push([(d/100>=0.7&&d/100<=1.3),'间距 '+nf(d/100,2)+' m 在 §4.3.3 第3款 0.7~1.3 m 区间内']);
+  chk.push([(n>=15&&n<=22),'井径比 n = '+nf(n,2)+(n>=15&&n<=22?' 在 15~22（条文说明 4.3.3）':' 超出 15~22，宜调整工期或固结度要求')]);
+  chk.push([(i.alpha>=0.75&&i.alpha<=1.0),'换算系数 α = '+nf(i.alpha,2)+(i.alpha>=0.75&&i.alpha<=1.0?' 在 0.75~1.0（式 4.3.3-3）':' 超出式（4.3.3-3）规定的 0.75~1.0')]);
+  chk.push([(i.s>=2.0&&i.s<=3.0),'涂抹比 s = '+nf(i.s,2)+(i.s>=2.0&&i.s<=3.0?' 在 2.0~3.0（§4.7.2）':' 超出 §4.7.2 规定的 2.0~3.0')]);
+  chk.push([(i.L/100<=25),'打设深度 L = '+nf(i.L/100,2)+' m '+(i.L/100<=25?'不大于 25 m（§4.3.3 第5款）':'超过 25 m，真空度沿深度衰减显著（§4.3.3 第5款）')]);
+  chk.push([(i.L/100<=BMAXof(bt)||bt==='custom'),'排水板型号 '+btName+' 允许打设深度 '+(bt==='custom'?'—':('≤'+BMAXof(bt)+' m'))+'（表 7.1.2-1）']);
+  const stKnown2=isFinite(i.St);
+  const needFR2=!stKnown2||i.St>2||(d/100<1.0)||(i.L/100>20);
+  chk.push([(!needFR2)||(i.useWell&&i.useSmear),needFR2
+    ? '按 §4.7.2 应计入井阻与涂抹（'+[stKnown2?('S_t = '+nf(i.St,1)+(i.St>2?' > 2':'')):'S_t 未填（按最不利）',(d/100<1.0?'间距 < 1.0 m':'') ,(i.L/100>20?'深度 > 20 m':'')].filter(Boolean).join('、')+'），当前'+(i.useWell&&i.useSmear?'已计入':'未全部计入，结果偏不安全')
+    : '未触发 §4.7.2 的强制条件'+(i.useWell&&i.useSmear?'；当前仍计入井阻与涂抹，结果偏保守':'')]);
+  chk.push([true,'排水条件按'+(i.doubleDrain?'双面':'单面')+'排水计（H = H0'+(i.doubleDrain?'/2':'')+'，§4.7.1）'+(i.doubleDrain?'，须有下卧透水（气）层的勘察依据':'')]);
+  chk.forEach(c=>L.push('  '+(c[0]?'[ 符合 ] ':'[ 注意 ] ')+c[1]));
+  L.push('  [ 须核 ] 竖向排水体穿透软土层、不进入下卧透水（气）层，末端距透水（气）层顶不小于 0.5 m（§4.3.3 第5款）');
+  L.push('');
+
+  L.push('六、不同间距的固结效果对照（'+nf(i.t,0)+' d）');
+  L.push('  '+cell('间距(m)',10)+cell('井径比 n',10)+cell(nf(i.t,0)+' d 固结度',14)+cell('达'+nf(i.U*100,0)+'%所需工期',16)+'§4.3.3 区间');
+  const dlist=[];
+  for(let x2=70;x2<=130;x2+=10)dlist.push(x2);
+  if(!dlist.includes(dSug))dlist.push(dSug);
+  dlist.sort((a,b)=>a-b);
+  dlist.forEach(dcm=>{
+    const de2=deOf(dcm,p.layout), n2=de2/p.dw, U2=UOf(de2,p.t*86400,p), t2=timeForTarget(dcm,p,i.U);
+    const s1=(dcm/100).toFixed(2), s2=nf(n2,1), s3=nf(U2*100,1)+'%', s4=Number.isFinite(t2)?nf(t2,0)+' d':'>60 a';
+    const s5=(dcm>=70&&dcm<=130?'区间内':'区间外')+(dcm===dSug?'（建议取值）':'');
+    L.push('  '+cell(s1,10)+cell(s2,10)+cell(s3,14)+cell(s4,16)+s5);
+  });
+  L.push('  注：反算值 '+nf(d/100,3)+' m 对应正好达到目标固结度，四舍五入显示为 '+nf(d/100,2)+' m，故 '+nf(d/100,2)+' m 一行可能略低于目标值。');
+  L.push('');
+
+  L.push('七、方案对比');
+  L.push('  '+cell('计算口径',34)+cell('间距 d',12)+cell('井径比 n',10)+'说明');
+  L.push('  '+cell('F = F_n+F_s+F_r（本次）',34)+cell(nf(d,1)+' cm',12)+cell(nf(n,2),10)+'§4.7.2 完整式');
+  L.push('  '+cell('F = F_n（不计涂抹、井阻）',34)+cell(dNo?nf(dNo,1)+' cm':'—',12)+cell(dNo?nf(deOf(dNo,p.layout)/p.dw,2):'—',10)+'偏不安全，仅作对照');
+  L.push('  '+cell('简化估算式（4.3.3-4）',34)+cell(dS?nf(dS,1)+' cm':'—',12)+cell(dS?nf(deOf(dS,p.layout)/p.dw,2):'—',10)+'初步估算，需按 §4.7 复核');
+  if(dS)L.push('  说明：简化式较完整式'+(dS>d?'偏大 ':'偏小 ')+nf(Math.abs(dS/d-1)*100,0)+'%，该式把涂抹与井阻折减进 6.5 系数，未区分 k_h/k_s、s、q_w、L 的差异，在灵敏度高、打设深、通水量低的场地偏差更大。');
+  L.push('');
+
+  L.push('八、说明与限制');
+  L.push('  1. 本计算书由计算工具按上述输入参数即时生成，参数变动后须重新生成；全部数值可按第二、三节公式复核。');
+  L.push('  2. 涂抹比 s 按 S_t 内插（S_t≤2 取 2.0、≥8 取 3.0、其间线性内插）为工程内插，非规范原文；S_t 留空时取区间中值 2.5 并标「手动」。');
+  L.push('  3. 固结系数首选负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款、§4.7.1）；换算式 C = k(1+e0)/(a_v γ_w) 属通用土力学关系，非本规范条文。');
+  L.push('  4. 排水板按型号下限取值（宽度、厚度、纵向通水量），算得的间距偏小，结果偏安全（α 取上限则相反，偏不安全方向）。');
+  L.push('  5. 卸载尚须同时满足沉降速率与残余沉降判据（§5.8.2：推算固结度≥85%、连续 5 d 平均沉降速率<2.0 mm/d、残余沉降≤200 mm、满载抽真空不少于 90 d）。');
+  L.push('  6. 真空度沿深度衰减约 4~7 kPa/m（条文说明 4.3.3）；重要工程或缺乏地区经验的工程应按 §4.1.6 先做现场试验区。');
+  L.push('');
+  L.push(HR);
+  L.push('（计算书结束）');
+  return L.join('\n').replace(/<[^>]*>/g,'');
+}
+function stamp(){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());
+}
+
+function toast(msg,title){
+  let t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
+  t.textContent=msg;
+  t.title=title||msg;
+  t.classList.add('on');
+  clearTimeout(t._h);
+  t._h=setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+/* ---- 参数保存 / 打开 ---- */
+const PARAM_APP='HGVPSpacing';
+function dumpParams(){
+  const items={};
+  document.querySelectorAll('.card input,.card select').forEach(el=>{
+    if(!el.id) return;
+    items[el.id]= el.type==='checkbox' ? (el.checked?1:0) : el.value;
+  });
+  return {app:PARAM_APP, ver:'2.3', savedAt:new Date().toISOString(),
+          btManual:!!btManual, sManual:!!sManual, items:items};
+}
+function applyParams(o,srcName){
+  if(!o||typeof o!=='object'||!o.items){ toast('文件格式不对：不是本程序保存的参数文件'); return; }
+  if(o.app && o.app!==PARAM_APP){ toast('文件格式不对：不是本程序保存的参数文件'); return; }
+  const items=o.items;
+  Object.keys(items).forEach(k=>{
+    const el=document.getElementById(k);
+    if(!el) return;
+    if(el.tagName==='SELECT'){ el.value=items[k]; if(el.selectedIndex<0) el.selectedIndex=0; }
+    else if(el.type==='checkbox'){ el.checked=!!Number(items[k]); }
+    else { el.value=items[k]; }
+  });
+  btManual=!!o.btManual; sManual=!!o.sManual;
+  if(btManual){ applyBoardType(); } else { applyLtoType(); }
+  updateSHint();
+  render();
+  const when=o.savedAt? new Date(o.savedAt): null;
+  let tip='参数已导入';
+  if(when && !isNaN(when.getTime())){
+    const p=n=>String(n).padStart(2,'0');
+    tip+='（保存于 '+when.getFullYear()+'-'+p(when.getMonth()+1)+'-'+p(when.getDate())+' '+p(when.getHours())+':'+p(when.getMinutes())+'）';
+  }
+  toast(tip+(srcName?'：'+srcName:''));
+}
+function saveParams(){
+  const data=JSON.stringify(dumpParams(),null,2);
+  const proj=($('proj')?($('proj').value||''):'').trim();
+  const base=proj? proj.replace(/[\\/:*?"<>|\r\n\t]+/g,'_').slice(0,80).replace(/[. ]+$/,'') : ('真空预压间距参数_'+stamp());
+  const name=(base||('真空预压间距参数_'+stamp()))+'.json';
+  if(window.goSave){
+    try{
+      Promise.resolve(window.goSave(data,name)).then(r=>{
+        r=String(r||'');
+        if(r.indexOf('OK')===0){
+          const path=r.slice(2).trim();
+          toast('已保存：'+path,path);
+        }else if(r==='CANCEL'){
+          toast('已取消保存');
+        }else{ toast('保存失败：'+r.replace(/^ERR\s*/,'')); }
+      },e=>toast('保存失败：'+e));
+    }catch(e){ toast('保存失败：'+e); }
+    return;
+  }
+  try{
+    const blob=new Blob([data],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    toast('已保存：'+name);
+  }catch(e){ toast('保存失败：'+e); }
+}
+function openParams(){ $('fileIn').click(); }
+$('fileIn').addEventListener('change',ev=>{
+  const f=ev.target.files&&ev.target.files[0];
+  if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let o=null;
+    try{ o=JSON.parse(String(rd.result).replace(/^\uFEFF/,'')); }
+    catch(e){ toast('读取失败：该文件不是有效的参数文件'); }
+    if(o) applyParams(o,f.name);
+  };
+  rd.onerror=()=>toast('读取失败：无法打开该文件');
+  rd.readAsText(f,'utf-8');
+  ev.target.value='';
+});
+
+/* 首页：一键恢复打开页面时的初始状态 */
+function goHome(){
+  document.querySelectorAll('.card input,.card select').forEach(el=>{
+    if(el.tagName==='SELECT'){
+      let idx=0;
+      for(let i=0;i<el.options.length;i++){ if(el.options[i].defaultSelected){ idx=i; break; } }
+      el.selectedIndex=idx;
+    }else if(el.type==='checkbox'){
+      el.checked=el.defaultChecked;
+    }else{
+      el.value=el.defaultValue;
+    }
+  });
+  btManual=false; sManual=false;
+  $('boardType').value='pending'; $('cMode').value='manual';
+  $('drain').value='single'; $('layout').value='sq'; $('ksf').value='4';
+  $('khU').value='cm/s'; $('kvU').value='cm/s'; $('chU').value='cm2s'; $('cvU').value='cm2s';
+  applyLtoType();
+  sManual=false; applyStToS();
+  document.querySelectorAll('.pop.open').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.qbtn.on').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('details').forEach(d=>{ d.open=false; });
+  LAST=null;
+  render();
+  window.scrollTo(0,0);
+}
+
+/* 导出：桌面版生成 .docx 到桌面并打开；浏览器环境下载纯文本计算书 */
+function exportResult(btn){
+  const txt=buildSheet();
+  if(!txt){ alert('暂无可导出的结果：请先按勘察与设计填写参数。'); return; }
+  if(window.goDoc){
+    const old=btn?btn.textContent:'';
+    if(btn){ btn.disabled=true; btn.textContent='生成中…'; }
+    try{ window.goDoc(txt); }catch(e){ alert('导出失败：'+e); }
+    setTimeout(()=>{ if(btn){ btn.disabled=false; btn.textContent=old||'导出'; } },1600);
+    return;
+  }
+  try{
+    const blob=new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='真空预压间距计算书_'+stamp()+'.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }catch(e){
+    alert('导出失败：'+e);
+  }
+}
+
+function showAbout(){ $('aboutMask').classList.add('open'); }
+function hideAbout(){ $('aboutMask').classList.remove('open'); }
+
+document.addEventListener('input',e=>{
+  if(e.target.closest('.card'))render();
+});
+document.addEventListener('change',e=>{
+  if(e.target.closest('.card'))render();
+});
+document.addEventListener('click',ev=>{
+  const btn=ev.target.closest('.qbtn');
+  document.querySelectorAll('.pop.open').forEach(p=>{if(!btn||p.id!==btn.dataset.pop){p.classList.remove('open');}});
+  document.querySelectorAll('.qbtn.on').forEach(b=>{if(!btn||b!==btn)b.classList.remove('on');});
+  if(btn){
+    const t=document.getElementById(btn.dataset.pop);
+    if(t){const on=t.classList.toggle('open'); btn.classList.toggle('on',on);}
+    ev.stopPropagation();
+  }
+});
+$('boardType').addEventListener('change',()=>{btManual=true;applyBoardType();});
+$('L').addEventListener('input',applyLtoType);
+$('St').addEventListener('input',()=>{applyStToS();});
+$('s').addEventListener('input',()=>{sManual=true;updateSHint();});
+$('aboutMask').addEventListener('click',e=>{ if(e.target.id==='aboutMask') hideAbout(); });
+document.querySelectorAll('header .right button, .modal .mf button, button.qbtn').forEach(b=>{
+  b.addEventListener('click',()=>{ setTimeout(()=>{ try{ b.blur(); }catch(e){} },0); });
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'||e.keyCode===27) hideAbout(); });
+applyStToS();
+applyLtoType();
+</script>
+</body>
+</html>
