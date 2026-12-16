@@ -480,25 +480,13 @@ function alignCols(){
   const oh=(out.lastElementChild?out.lastElementChild.getBoundingClientRect().bottom:O.bottom)-O.top;
   const d=oh-lh;
   if(Math.abs(d)<=1)return;
-  if(d>0){
-    if(d>400)return;
-    left.classList.toggle('tall',d>130);
-    left.style.height=Math.round(oh)+'px';
-    const got=left.getBoundingClientRect().height;
-    if(got>oh+1){
-      left.style.height=''; left.classList.remove('tall');
-      left.style.minHeight=Math.round(oh)+'px';
-      const g2=left.getBoundingClientRect().height;
-      if(Math.abs(g2-oh)>0.6) left.style.minHeight=Math.round(oh+(oh-g2))+'px';
-    }
-  }else{
-    if(-d>320)return;
-    out.style.minHeight=Math.round(lh)+'px';
-    const last=out.lastElementChild;
-    const gap=O.top+lh-last.getBoundingClientRect().bottom;
-    if(gap>0.5&&last.classList.contains('card'))
-      last.style.minHeight=Math.round(last.getBoundingClientRect().height+gap)+'px';
-  }
+  if(d>0) return;                    /* 左栏不再跟随右栏拉伸：各按内容高度 */
+  if(-d>320)return;                  /* 右栏明显偏矮时仍补齐到左栏底边 */
+  out.style.minHeight=Math.round(lh)+'px';
+  const last=out.lastElementChild;
+  const gap=O.top+lh-last.getBoundingClientRect().bottom;
+  if(gap>0.5&&last.classList.contains('card'))
+    last.style.minHeight=Math.round(last.getBoundingClientRect().height+gap)+'px';
 }
 /* 整体等比缩放：窗口高度不足时按比例缩小，保证一屏看全（下限 0.5，再小就允许滚动） */
 let fzRaf=0;
@@ -509,23 +497,20 @@ function fitView(){
   de.style.zoom='1'; void de.offsetHeight;          /* 先复位再量，得到真实渲染尺寸 */
   alignCols();
   const wrap=document.querySelector('.wrap');
-  const bh=Math.ceil(document.body.getBoundingClientRect().height);
+  const grid=document.querySelector('.grid');
+  const left=grid?grid.querySelector(':scope > .card'):null;
+  const out=document.getElementById('out');
   const bw=wrap?Math.ceil(wrap.getBoundingClientRect().width):1200;
   const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
+  /* 放大基准 = 左栏底边到页面顶端的距离，使左栏底边正好落在屏幕底部 */
+  const target=left?Math.ceil(left.getBoundingClientRect().bottom+(window.scrollY||0)):0;
   let z=1;
-  if(vh>bh+2){
-    z=Math.min((vh-10)/bh,(vw-10)/bw,FIT_MAX);
+  if(target>0&&vh>target+2){
+    z=Math.min((vh-8)/target,(vw-10)/bw,FIT_MAX);
     z=Math.floor(z*1000)/1000;
     if(z<1.002) z=1;
   }
   de.style.zoom = z>1 ? String(z) : '';
-  /* 取整或字体度量差异导致的轻微溢出，回退两轮 */
-  for(let k=0;k<2 && z>1;k++){
-    const sh=de.scrollHeight, ch=de.clientHeight;
-    if(sh<=ch+1) break;
-    z=Math.max(1,Math.floor(z*(ch/sh)*1000)/1000);
-    de.style.zoom = z>1 ? String(z) : '';
-  }
 }
 function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
 addEventListener('resize',()=>{clearTimeout(alignCols._t);alignCols._t=setTimeout(fitView,120)})
