@@ -41,6 +41,7 @@ func runUI(url string, noopen bool) {
 			Width:  1380,
 			Height: 940,
 			Center: true,
+			IconId: 1, // RT_GROUP_ICON 资源 ID（go-winres 生成，七档尺寸）
 		},
 	})
 	if w == nil {
