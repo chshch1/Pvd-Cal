@@ -475,18 +475,7 @@ function alignCols(){
   out.style.minHeight='';
   [...out.children].forEach(x=>{x.style.minHeight='';});
   if(window.innerWidth<=961)return;
-  const lh=left.getBoundingClientRect().height;
-  const O=out.getBoundingClientRect();
-  const oh=(out.lastElementChild?out.lastElementChild.getBoundingClientRect().bottom:O.bottom)-O.top;
-  const d=oh-lh;
-  if(Math.abs(d)<=1)return;
-  if(d>0) return;                    /* 左栏不再跟随右栏拉伸：各按内容高度 */
-  if(-d>320)return;                  /* 右栏明显偏矮时仍补齐到左栏底边 */
-  out.style.minHeight=Math.round(lh)+'px';
-  const last=out.lastElementChild;
-  const gap=O.top+lh-last.getBoundingClientRect().bottom;
-  if(gap>0.5&&last.classList.contains('card'))
-    last.style.minHeight=Math.round(last.getBoundingClientRect().height+gap)+'px';
+  /* 两栏各按内容高度收尾，不再强行拉平底边（双向都不补齐） */
 }
 /* 整体等比缩放：窗口高度不足时按比例缩小，保证一屏看全（下限 0.5，再小就允许滚动） */
 let fzRaf=0;
