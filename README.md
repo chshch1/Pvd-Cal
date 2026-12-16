@@ -24,6 +24,9 @@
   <a href="https://www.chinaeae.com">
     <img src="https://img.shields.io/badge/HG%2FT%2020578-2026-E91E63?style=flat" alt="Standard" />
   </a>
+  <a href="https://github.com/chshch1/Pvd_Cal/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-3DA639?style=flat&logo=opensourceinitiative" alt="License" />
+  </a>
 </p>
 
 </div>
@@ -134,4 +137,4 @@ Release 附件挂 GitHub Releases，双击 exe 即用，无需安装。
 
 ## 📄 许可证
 
-暂未指定开源许可（No license specified）。如需对外复用，可按 MIT 补一份 `LICENSE`。
+[MIT License](LICENSE) © 2026 程书昌 (chshch1)。可自由使用、修改、再分发，保留版权与许可声明即可。
