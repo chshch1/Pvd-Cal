@@ -1,4 +1,4 @@
-# PVD-Calc
+# Pvd_Cal
 
 **真空预压塑料排水板间距计算 · Vacuum preloading PVD spacing calculator**
 
@@ -33,7 +33,7 @@ A single-purpose engineering tool: back-calculates the spacing of prefabricated 
 
 ```bash
 cd src
-# Windows（需 Go 1.22+，图标由 rsrc_windows_amd64.syso 嵌入）
+# Windows（需 Go 1.22+；图标、文件属性版本 v0.1.0.0 与 DPI manifest 均由 rsrc_windows_amd64.syso 嵌入）
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -buildmode=exe -trimpath \
   -ldflags "-s -w -H=windowsgui" -o PVD-Calc.exe .
 
@@ -58,7 +58,7 @@ docs/                使用说明、计算书示例
 
 ## 版本 | Version
 
-当前 `v0.1.0`，见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `v0.1.0`（2026.12.16），exe 文件属性版本 0.1.0.0，见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 使用与免责 | Usage & disclaimer
 
