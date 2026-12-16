@@ -14,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Noto Sans SC",sans-serif;
   font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+header{position:sticky;top:0;z-index:20;background:#fff;padding-bottom:12px;
   border-bottom:1px solid var(--line)}
 .hd{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hd .logo{width:32px;height:32px;border-radius:8px;display:block;object-fit:contain;flex:0 0 auto;
@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .hd h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
 .hd .sub{font-size:12px;color:var(--muted)}
 .hd .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 20px}
 .grid{display:grid;grid-template-columns:384px minmax(0,1fr);gap:20px;align-items:stretch}
 @media(min-width:961px){
   .grid>.card{margin-bottom:0;align-self:start;display:flex;flex-direction:column}
@@ -217,7 +217,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
 <div class="grid">
 
   <!-- ===== 输入 ===== -->
-  <div class="card" style="position:sticky;top:74px">
+  <div class="card">
     <h2>设计输入 <span class="no">改数即算</span></h2>
 
     <div class="f"><label>工程名称</label><input type="text" id="proj" spellcheck="false" value="" placeholder="如××软基处理工程" autocomplete="off" title="印入计算书首部，并作为参数文件的默认文件名" style="width:100%"></div>
@@ -473,8 +473,10 @@ function fitView(){
   const wrap=document.querySelector('.wrap');
   const left=document.querySelector('.grid>.card');
   if(!left||!wrap) return;
+  const hdr=document.querySelector('header');
+  const hdH=hdr?hdr.offsetHeight:(hd?hd.offsetHeight:0);
   /* offsetHeight 是布局尺寸，不受 zoom 与滚动位置影响，可反复测量而不触发重排 */
-  const target=(hd?hd.offsetHeight:0)+20+left.offsetHeight;
+  const target=hdH+left.offsetHeight;
   const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
   const bw=wrap.offsetWidth||1200;
   let z=1;
