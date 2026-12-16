@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;padding-bottom:12px;
 .hd h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
 .hd .sub{font-size:12px;color:var(--muted)}
 .hd .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px 20px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .card.stick{position:sticky;top:var(--sticktop,85px)}
 .grid{display:grid;grid-template-columns:384px minmax(0,1fr);gap:20px;align-items:stretch}
 @media(min-width:961px){
@@ -483,7 +483,7 @@ function fitView(){
   const bw=wrap.offsetWidth||1200;
   let z=1;
   if(target>0&&vh>target+2){
-    z=Math.min((vh-8)/target,(vw-10)/bw,FIT_MAX);
+    z=Math.min(vh/target,(vw-10)/bw,FIT_MAX);
     z=Math.floor(z*1000)/1000;
     if(z<1.002) z=1;
   }
