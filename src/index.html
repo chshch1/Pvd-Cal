@@ -502,20 +502,29 @@ function alignCols(){
 }
 /* 整体等比缩放：窗口高度不足时按比例缩小，保证一屏看全（下限 0.5，再小就允许滚动） */
 let fzRaf=0;
+/* 只按高度放大、不缩小：窗口比内容高时等比放大铺满，窗口不够高时保持 1.0 允许滚动 */
+const FIT_MAX=2;
 function fitView(){
   const de=document.documentElement;
-  de.style.zoom='1'; void de.offsetHeight;          /* 先复位再量，得到真实渲染高度 */
+  de.style.zoom='1'; void de.offsetHeight;          /* 先复位再量，得到真实渲染尺寸 */
   alignCols();
-  const bh=Math.ceil(document.body.getBoundingClientRect().height), vh=Math.ceil(window.innerHeight);
+  const wrap=document.querySelector('.wrap');
+  const bh=Math.ceil(document.body.getBoundingClientRect().height);
+  const bw=wrap?Math.ceil(wrap.getBoundingClientRect().width):1200;
+  const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
   let z=1;
-  if(bh>vh-2){ z=(vh-10)/bh; if(z<0.5)z=0.5; z=Math.floor(z*1000)/1000; }
-  de.style.zoom = z<0.999 ? String(z) : '';
-  /* 字体度量或折行差异会让实际高度略超，按溢出比例补缩两轮 */
-  for(let k=0;k<2;k++){
+  if(vh>bh+2){
+    z=Math.min((vh-10)/bh,(vw-10)/bw,FIT_MAX);
+    z=Math.floor(z*1000)/1000;
+    if(z<1.002) z=1;
+  }
+  de.style.zoom = z>1 ? String(z) : '';
+  /* 取整或字体度量差异导致的轻微溢出，回退两轮 */
+  for(let k=0;k<2 && z>1;k++){
     const sh=de.scrollHeight, ch=de.clientHeight;
     if(sh<=ch+1) break;
-    z=Math.max(0.5,Math.floor(z*(ch/sh)*1000)/1000);
-    de.style.zoom=String(z);
+    z=Math.max(1,Math.floor(z*(ch/sh)*1000)/1000);
+    de.style.zoom = z>1 ? String(z) : '';
   }
 }
 function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
