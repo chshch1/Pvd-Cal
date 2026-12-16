@@ -103,8 +103,8 @@ Pvd-Cal/
 | 计算 | Barron 轴对称解 + 二分迭代，双精度，输入即重算 |
 | 计算书 | 手写 WordprocessingML（OOXML），零外部库 |
 | 平台 | Windows 10/11 x64 + WebView2 运行时，DPI per-monitor v2 |
-| 版本元数据 | `go-winres` 生成 syso，文件版本 0.1.0.0，内部原始文件名 PVDCal.exe（发行前按命名规则重命名） |
-| 体积 | exe 约 6.5 MB，源码 zip 约 3.1 MB |
+| 版本元数据 | `go-winres` 生成 syso，文件版本 0.1.0.0，产品名 Pvd-Cal，内部原始文件名 PVDCal.exe（发行前按命名规则重命名） |
+| 体积 | exe 6,833,152 B（6.52 MB），源码 zip 约 3.1 MB |
 
 ---
 
@@ -151,6 +151,17 @@ go build -o pvdcalc .
 - 构建产物的内部原始文件名固定 `PVDCal.exe`（由 syso 版本元数据写入），**上传前重命名**为上表规范名。
 - 版本号三处必须一致：Git tag、Release 标题与资产名、exe 文件属性；关于弹窗的日期取该版本发布日。
 - `docs/使用说明.txt` 首行的版本标识同步更新（当前 `v0.1.0（2026-12-16）`）。
+
+### 为什么不加壳
+
+exe **不使用 UPX 或任何压缩壳**，6.52 MB 原样分发。实测同样功能下：
+
+| 版本 | 体积 | VirusTotal 检出 |
+| :--- | ---: | ---: |
+| 未加壳（当前发布） | 6.52 MB | 1/69 |
+| UPX `--lzma` | 2.20 MB | 6/69 |
+
+加壳省下的 4 MB 会让 SentinelOne、Elastic、Cynet、SecureAge、Arctic Wolf 这类基于 PE 结构与熵的 ML 引擎报出可疑（国内 Microsoft、火绒、腾讯、金山、瑞星、深信服、安天、江民均正常）。工程软件在企业内网被 EDR 拦住比多下 4 MB 麻烦得多，因此选择体积换省心。
 
 ---
 
