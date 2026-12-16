@@ -137,4 +137,4 @@ Release 附件挂 GitHub Releases，双击 exe 即用，无需安装。
 
 ## 📄 许可证
 
-[MIT License](LICENSE) © 2026 程书昌 (chshch1)。可自由使用、修改、再分发，保留版权与许可声明即可。
+[MIT License](LICENSE) © 2026 chshch。可自由使用、修改、再分发，保留版权与许可声明即可。
