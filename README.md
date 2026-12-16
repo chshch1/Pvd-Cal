@@ -12,6 +12,9 @@
   <a href="https://github.com/chshch1/Pvd-Cal/releases/latest">
     <img src="https://img.shields.io/github/v/release/chshch1/Pvd-Cal?label=Release&color=006874&logo=github&style=flat" alt="Release" />
   </a>
+  <a href="https://chshch1.github.io/Pvd-Cal/">
+    <img src="https://img.shields.io/badge/Web%20Demo-live-0A7C86?style=flat&logo=githubpages&logoColor=white" alt="Web" />
+  </a>
   <a href="https://golang.org">
     <img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat&logo=go" alt="Go" />
   </a>
@@ -40,6 +43,8 @@
 - **Go 1.22** 纯标准库 + `go-webview2`，单文件绿色 exe，不联网、不写注册表，Win10/11 双击即用；系统缺 WebView2 时自动落回默认浏览器。
 - **一条链路算到底**：按打设深度选型（A/B/C 型）→ 涂抹效应 *F*<sub>s</sub> 与井阻 *F*<sub>r</sub> 按 §4.7.2 三条件判定 → 反算 *F·d*<sub>e</sub>² 二分迭代 → 耦合竖向固结度给出总固结度校核。
 - **规范口径可比对**：公式、取值区间、校核条款逐条对应 **HG/T 20578—2026《真空预压法加固软土地基技术规范》**，界面「这些参数从哪来」表 13 行逐项标注条款号。
+
+> 🌐 **在线版（免安装）**：<https://chshch1.github.io/Pvd-Cal/> — 浏览器直接打开即可计算，与 exe 内嵌页面同源。
 
 ---
 
@@ -82,6 +87,7 @@ Pvd-Cal/
 │   ├── app.ico、app.manifest       图标源与清单源
 │   └── assets/                    标题图标
 ├── docs/                          使用说明、计算书示例
+├── .github/workflows/pages.yml    GitHub Pages 自动部署
 └── README.md
 ```
 
@@ -97,8 +103,8 @@ Pvd-Cal/
 | 计算 | Barron 轴对称解 + 二分迭代，双精度，输入即重算 |
 | 计算书 | 手写 WordprocessingML（OOXML），零外部库 |
 | 平台 | Windows 10/11 x64 + WebView2 运行时，DPI per-monitor v2 |
-| 版本元数据 | `go-winres` 生成 syso，文件版本 0.1.0.0，原始文件名 PVDCal.exe |
-| 体积 | exe 6.79 MB，zip 3.27 MB |
+| 版本元数据 | `go-winres` 生成 syso，文件版本 0.1.0.0，内部原始文件名 PVDCal.exe（发行前按命名规则重命名） |
+| 体积 | exe 约 6.5 MB，源码 zip 约 3.1 MB |
 
 ---
 
@@ -118,7 +124,33 @@ go build -o pvdcalc .
 ./pvdcalc -noopen -port 8080
 ```
 
-Release 附件为 `PVDCal.exe`，双击即用，无需安装。
+构建产物重命名为 `PvdCal_v0.1.0_release.exe` 后挂到 Release，双击即用，无需安装；命名规则见下节。
+
+---
+
+## 📦 在线版与发布规范
+
+### 在线版
+
+浏览器直接打开：**<https://chshch1.github.io/Pvd-Cal/>**（GitHub Pages）。
+
+站点与 exe 内嵌的 `src/index.html` 同源，由 GitHub Actions 在每次 push 到 `main` 时自动从 `src/` 组装并部署（`.github/workflows/pages.yml`），无需手工上传。网页版为只读计算与打印；桌面版另有「打开 / 保存 / 导出计算书」。
+
+### 文件命名规则
+
+| 对象 | 规则 | v0.1.0 示例 |
+| :--- | :--- | :--- |
+| Git tag | `v` + 三段式语义版本 | `v0.1.0` |
+| Release 标题 | `板距计算V` + 版本号（大写 V，紧随不留空格） | `板距计算V0.1.0` |
+| Release 资产 | `PvdCal_v` + 版本号 + `_release.exe` | `PvdCal_v0.1.0_release.exe` |
+| exe 文件属性 | 版本号补足四段 | `0.1.0.0` |
+| 关于弹窗 | `v` + 版本号（发布日期） | `v0.1.0（2026.12.16）` |
+| 源码包 | 不进 Release，用 GitHub 自动生成的 Source code | — |
+
+- 资产名固定为 `PvdCal_v{版本}_release.exe`，**不附加** `win64`、`portable`、`with-source` 等后缀；一个 Release 只挂这一个 exe。
+- 构建产物的内部原始文件名固定 `PVDCal.exe`（由 syso 版本元数据写入），**上传前重命名**为上表规范名。
+- 版本号三处必须一致：Git tag、Release 标题与资产名、exe 文件属性；关于弹窗的日期取该版本发布日。
+- `docs/使用说明.txt` 首行的版本标识同步更新（当前 `v0.1.0（2026-12-16）`）。
 
 ---
 
@@ -137,6 +169,6 @@ Release 附件为 `PVDCal.exe`，双击即用，无需安装。
 
 ## 📄 许可证
 
-[MIT License](LICENSE) © 2026 chshch。
+[MIT License](LICENSE) © 2026 CCGEC · chshch
 
-作者：CCGEC · chshch可自由使用、修改、再分发，保留版权与许可声明即可。
+可自由使用、修改、再分发，保留版权与许可声明即可。
