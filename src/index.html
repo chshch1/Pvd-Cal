@@ -25,6 +25,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;padding-bottom:12px;
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .card.stick{position:sticky;top:var(--sticktop,85px)}
 .colfill{flex:1 1 auto;min-height:0}
+.card.stick>h2{margin-bottom:calc(12px + var(--gx,0px))}
+.card.stick>.grp{margin-top:calc(14px + var(--gx,0px))}
 .grid{display:grid;grid-template-columns:384px minmax(0,1fr);gap:20px;align-items:stretch}
 @media(min-width:961px){
   .grid>.card{margin-bottom:0;align-self:start;display:flex;flex-direction:column}
@@ -494,6 +496,7 @@ function fitView(){
   /* 一律先清掉补齐高度，量到"自然高度"（布局尺寸，不受 zoom 与滚动影响） */
   if(colfill) colfill.style.minHeight='0px';
   left.style.minHeight='0px';
+  left.style.setProperty('--gx','0px');
   let z=fitScale(hdH,left.offsetHeight,vh,vw,bw);
   de.style.zoom = z>1?String(z):'';
   de.style.setProperty('--z', String(z));
@@ -505,10 +508,14 @@ function fitView(){
     de.style.setProperty('--z', String(z));
     scale=parseFloat(de.style.zoom||'1')||1;
   }
-  /* 零头用 .colfill 补满：宁可少补几像素，也不把内容顶出屏底 */
-  if(colfill){
-    const diff=(vh/scale)-(left.offsetTop+left.offsetHeight);
-    if(diff>0.8) colfill.style.minHeight=Math.round(diff)+'px';
+  /* 余量优先摊到分组间距（h2 下 + 三个分组标题上方共 4 处），每处最多 8px，看着像内容舒展 */
+  const diff=(vh/scale)-(left.offsetTop+left.offsetHeight);
+  if(diff>0.8){
+    const slots=4, cap=8;
+    const gx=Math.min(diff/slots,cap);
+    if(gx>0.05) left.style.setProperty('--gx',(Math.floor(gx*10)/10)+'px');
+    const rest=diff-gx*slots;
+    if(colfill&&rest>0.8) colfill.style.minHeight=Math.round(rest)+'px';
   }
 }
 function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
