@@ -54,6 +54,12 @@ func runUI(url string, noopen bool) {
 	}
 	defer w.Destroy()
 
+	// 打开即最大化：按屏幕工作区铺满，页面随后按高度等比放大，避免小窗滚动
+	if hwnd := w.Window(); hwnd != nil {
+		show := syscall.NewLazyDLL("user32.dll").NewProc("ShowWindow")
+		_, _, _ = show.Call(uintptr(hwnd), 3) // SW_MAXIMIZE
+	}
+
 	// 导出 Word：生成 .docx 保存到桌面并用 Word（或默认关联程序）打开
 	_ = w.Bind("goDoc", func(text string) string {
 		go func() {
