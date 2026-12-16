@@ -23,6 +23,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;padding-bottom:12px;
 .hd .sub{font-size:12px;color:var(--muted)}
 .hd .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px 20px}
+.card.stick{position:sticky;top:var(--sticktop,85px)}
 .grid{display:grid;grid-template-columns:384px minmax(0,1fr);gap:20px;align-items:stretch}
 @media(min-width:961px){
   .grid>.card{margin-bottom:0;align-self:start;display:flex;flex-direction:column}
@@ -217,7 +218,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
 <div class="grid">
 
   <!-- ===== 输入 ===== -->
-  <div class="card">
+  <div class="card stick">
     <h2>设计输入 <span class="no">改数即算</span></h2>
 
     <div class="f"><label>工程名称</label><input type="text" id="proj" spellcheck="false" value="" placeholder="如××软基处理工程" autocomplete="off" title="印入计算书首部，并作为参数文件的默认文件名" style="width:100%"></div>
@@ -475,6 +476,7 @@ function fitView(){
   if(!left||!wrap) return;
   const hdr=document.querySelector('header');
   const hdH=hdr?hdr.offsetHeight:(hd?hd.offsetHeight:0);
+  if(hdr) de.style.setProperty('--sticktop',hdH+'px');  /* 左栏吸顶位置＝标题栏总高（固定白块的一部分） */
   /* offsetHeight 是布局尺寸，不受 zoom 与滚动位置影响，可反复测量而不触发重排 */
   const target=hdH+left.offsetHeight;
   const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
