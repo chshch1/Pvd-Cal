@@ -24,10 +24,11 @@ header{position:sticky;top:0;z-index:20;background:#fff;padding-bottom:12px;
 .hd .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .card.stick{position:sticky;top:var(--sticktop,85px)}
+.colfill{flex:1 1 auto;min-height:0}
 .grid{display:grid;grid-template-columns:384px minmax(0,1fr);gap:20px;align-items:stretch}
 @media(min-width:961px){
   .grid>.card{margin-bottom:0;align-self:start;display:flex;flex-direction:column}
-  .grid>.card>.f{flex:1 0 auto;margin:0;padding:2px 0;min-height:32px}
+  .grid>.card>.f{flex:0 0 auto;margin:0;padding:2px 0;min-height:32px}
   .grid>.card>h3,.grid>.card>.hr,.grid>.card>.chk,.grid>.card>.hint{flex:0 0 auto}
 }
 #out{display:flex;flex-direction:column;align-self:start}
@@ -262,6 +263,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="chk"><input type="checkbox" id="useSmear" checked><span>计入涂抹效应 <i>F<sub>s</sub></i><small>§4.7.2，S_t&gt;2、d&lt;1.0 m 或 L&gt;20 m 时应计入</small></span></div>
     <div class="chk"><input type="checkbox" id="useWell" checked><span>计入井阻 <i>F<sub>r</sub></i><small>§4.7.2，同上条件，须与 F_s 一并计入</small></span></div>
     <div class="chk"><input type="checkbox" id="radialOnly"><span>直排式（仅计径向固结）<small>§4.7.1，不设砂垫层时</small></span></div>
+    <div class="colfill"></div>
   </div>
 
   <!-- ===== 结果 ===== -->
@@ -468,6 +470,13 @@ function syncConsol(){
 /* 等比缩放：倍率只由「头部 + 左栏」的布局高度决定，窗口高不够时只放大不缩小 */
 const FIT_MAX=2;
 let fzRaf=0, fzStamp=0;
+function fitScale(hdH,h0,vh,vw,bw){                    /* 目标：标题栏+左栏正好一屏，留 6px 安全量 */
+  const target=hdH+h0;
+  if(!(target>0)||!(vh>target+2)) return 1;
+  let z=Math.min((vh-6)/target,(vw-10)/bw,FIT_MAX);
+  z=Math.floor(z*1000)/1000;
+  return z<1.002?1:z;
+}
 function fitView(){
   const de=document.documentElement;
   const hd=document.querySelector('.hd');
@@ -476,31 +485,36 @@ function fitView(){
   if(!left||!wrap) return;
   const hdr=document.querySelector('header');
   const hdH=hdr?hdr.offsetHeight:(hd?hd.offsetHeight:0);
-  if(hdr) de.style.setProperty('--sticktop',hdH+'px');  /* 左栏吸顶位置＝标题栏总高（固定白块的一部分） */
-  /* offsetHeight 是布局尺寸，不受 zoom 与滚动位置影响，可反复测量而不触发重排 */
-  const target=hdH+left.offsetHeight;
-  const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth);
-  const bw=wrap.offsetWidth||1200;
-  let z=1;
-  if(target>0&&vh>target+2){
-    z=Math.min(vh/target,(vw-10)/bw,FIT_MAX);
-    z=Math.floor(z*1000)/1000;
-    if(z<1.002) z=1;
+  if(hdr) de.style.setProperty('--sticktop',hdH+'px');  /* 左栏吸顶位置＝标题栏总高 */
+  const colfill=left.querySelector('.colfill');
+  const vh=Math.ceil(window.innerHeight), vw=Math.ceil(window.innerWidth), bw=wrap.offsetWidth||1200;
+  const now=performance.now();
+  if(now-fzStamp<180){ setTimeout(fitSchedule,190); return; }   /* 节流：稍后重来，保证收敛 */
+  fzStamp=now;
+  /* 一律先清掉补齐高度，量到"自然高度"（布局尺寸，不受 zoom 与滚动影响） */
+  if(colfill) colfill.style.minHeight='0px';
+  left.style.minHeight='0px';
+  let z=fitScale(hdH,left.offsetHeight,vh,vw,bw);
+  de.style.zoom = z>1?String(z):'';
+  de.style.setProperty('--z', String(z));
+  /* 实测校正：套用后若底边已越过屏底，按实际高度重算一次（字行数变化会导致首轮偏低/偏高） */
+  let scale=parseFloat(de.style.zoom||'1')||1;
+  if((left.offsetTop+left.offsetHeight)*scale>vh-1){
+    z=fitScale(hdH,left.offsetHeight,vh,vw,bw);
+    de.style.zoom = z>1?String(z):'';
+    de.style.setProperty('--z', String(z));
+    scale=parseFloat(de.style.zoom||'1')||1;
   }
-  const cur=parseFloat(de.style.zoom||'1');
-  if(Math.abs(cur-z)<=0.03) return;                 /* 滞回：3% 以内的差异忽略，避免反复微调 */
-  if(performance.now()-fzStamp<180) return;         /* 节流：防止 ResizeObserver 连环回调 */
-  fzStamp=performance.now();
-  de.style.zoom = z>1 ? String(z) : '';
+  /* 剩下的零头交给 .colfill 补满，输入行间距不受影响 */
+  if(colfill){
+    const diff=(vh/scale)-(left.offsetTop+left.offsetHeight);
+    if(diff>0.8) colfill.style.minHeight=Math.round(diff)+'px';
+  }
 }
 function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
 addEventListener('resize',fitSchedule);
 addEventListener('load',()=>{
   fitSchedule();
-  if(window.ResizeObserver){
-    const left=document.querySelector('.grid>.card');
-    if(left) new ResizeObserver(fitSchedule).observe(left);   /* 只盯左栏：行数变化才影响倍率 */
-  }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitSchedule).catch(()=>{});
   setTimeout(fitSchedule,120); setTimeout(fitSchedule,600);
 });
