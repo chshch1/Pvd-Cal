@@ -500,19 +500,38 @@ function alignCols(){
       last.style.minHeight=Math.round(last.getBoundingClientRect().height+gap)+'px';
   }
 }
-addEventListener('resize',()=>{clearTimeout(alignCols._t);alignCols._t=setTimeout(alignCols,150)})
+/* 整体等比缩放：窗口高度不足时按比例缩小，保证一屏看全（下限 0.5，再小就允许滚动） */
+let fzRaf=0;
+function fitView(){
+  const de=document.documentElement;
+  de.style.zoom='1'; void de.offsetHeight;          /* 先复位再量，得到真实渲染高度 */
+  alignCols();
+  const bh=Math.ceil(document.body.getBoundingClientRect().height), vh=Math.ceil(window.innerHeight);
+  let z=1;
+  if(bh>vh-2){ z=(vh-10)/bh; if(z<0.5)z=0.5; z=Math.floor(z*1000)/1000; }
+  de.style.zoom = z<0.999 ? String(z) : '';
+  /* 字体度量或折行差异会让实际高度略超，按溢出比例补缩两轮 */
+  for(let k=0;k<2;k++){
+    const sh=de.scrollHeight, ch=de.clientHeight;
+    if(sh<=ch+1) break;
+    z=Math.max(0.5,Math.floor(z*(ch/sh)*1000)/1000);
+    de.style.zoom=String(z);
+  }
+}
+function fitSchedule(){ if(fzRaf)return; fzRaf=requestAnimationFrame(()=>{fzRaf=0; fitView();}); }
+addEventListener('resize',()=>{clearTimeout(alignCols._t);alignCols._t=setTimeout(fitView,120)})
 function watchCols(){
   const left=document.querySelector('.grid>.card'), out=document.getElementById('out');
   if(!left||!out)return;
   let busy=false;
-  const kick=()=>{ if(busy)return; busy=true; requestAnimationFrame(()=>{busy=false; alignCols();}); };
+  const kick=()=>{ if(busy)return; busy=true; requestAnimationFrame(()=>{busy=false; fitView();}); };
   if(window.ResizeObserver){ const ro=new ResizeObserver(kick); ro.observe(left); ro.observe(out); }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(kick).catch(()=>{});
   setTimeout(kick,120); setTimeout(kick,600);
 }
 addEventListener('load',watchCols);;
 
-function render(){ const r=renderCore(); alignCols(); return r; }
+function render(){ const r=renderCore(); fitView(); return r; }
 function renderCore(){
   syncConsol();
   const i=readInputs();
