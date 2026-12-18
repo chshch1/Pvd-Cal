@@ -636,6 +636,9 @@ function renderCore(){
       <span><b>${nf(F,2)}</b><span>综合参数 <i>F</i></span></span>
       <span><b>${nf(p.dw,2)}</b><span>当量直径 <i>d<sub>w</sub></i> (cm)</span></span>
     </div>
+    <div style="font-size:12.5px;opacity:.85;margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18)">
+      工程数量（按建议间距 ${nf(dSug/100,2)} m、加固面积 ${nf(i.area,0)} m²）：约 ${cnt.toLocaleString()} 根，折算 ${nf(aPer,3)} m²/根，总延米约 ${nf(meters,0)} m。
+    </div>
   </div>`;
 
   /* ---------- 校核 ---------- */
@@ -795,10 +798,9 @@ function renderCore(){
       该式把涂抹与井阻的影响折减进 6.5 这个系数里，未区分 <i>k<sub>h</sub></i>/<i>k<sub>s</sub></i>、s、<i>q<sub>w</sub></i>、L 的差异，
       因此在灵敏度高、打设深、通水量低的场地会明显偏大（间距偏大 = 固结度不足）。
     </p>
-    <p class="txt muted">工程数量（按建议间距 ${nf(dSug/100,2)} m、加固面积 ${nf(i.area,0)} m²）：约 ${cnt.toLocaleString()} 根，折算 ${nf(aPer,3)} m²/根，总延米约 ${nf(meters,0)} m。</p>
   </div>`;
 
-  $('out').innerHTML = hero + checks + curveCard(i,p,dSug,tSug) + detail + sensTable(i,p,dSug,d) + compare + refsCard();
+  $('out').innerHTML = hero + checks + curveCard(i,p,dSug,tSug) + detail + sensTable(i,p,dSug,d) + compare;
 }
 
 /* 间距对照表 */
