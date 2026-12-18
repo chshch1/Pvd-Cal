@@ -441,6 +441,7 @@ function readInputs(){
    格式化
    ========================================================= */
 const nf=(x,n)=>Number.isFinite(x)?x.toFixed(n===undefined?2:n):'—';
+const uTxt=u=>{const v=u*100;return nf(v, Math.abs(v-Math.round(v))<1e-9?0:1);};
 const sci=x=>{
   if(!Number.isFinite(x)||x===0)return '0';
   const e=Math.floor(Math.log10(Math.abs(x)));
@@ -627,7 +628,7 @@ function renderCore(){
   <div class="hero">
     <div class="k">所需排水板中心间距（${i.layout==='tri'?'正三角形':'正方形'}布置，反算）</div>
     <div class="big">${nf(d/100,3)}<em>m</em> <span style="font-size:15px;opacity:.8">/ ${nf(d,1)} cm</span></div>
-    <div style="font-size:12.5px;opacity:.92;margin-top:3px">${clamped?'受规范下限约束，只能取 ':'按 5 cm 取档建议 '}<b style="font-size:14.5px">${nf(dSug/100,2)} m</b>：该档 ${nf(i.t,0)} d 总固结度 ${nf(USug*100,1)}%，达到 ${nf(i.U*100,0)}% 需 ${Number.isFinite(tSug)?nf(tSug,0)+' d':'—'}${clamped?`<br><span style="color:#ffd9a0">反算值 ${nf(d/100,3)} m 低于 §4.3.3 第3款下限 0.7 m，该档不满足要求，须延长工期或复核 C_h／k_h</span>`:''}</div>
+    <div style="font-size:12.5px;opacity:.92;margin-top:3px">${clamped?'受规范下限约束，只能取 ':'按 5 cm 取档建议 '}<b style="font-size:14.5px">${nf(dSug/100,2)} m</b>：该档 ${nf(i.t,0)} d 总固结度 ${nf(USug*100,1)}%，达到 ${uTxt(i.U)}% 需 ${Number.isFinite(tSug)?nf(tSug,0)+' d':'—'}${clamped?`<br><span style="color:#ffd9a0">反算值 ${nf(d/100,3)} m 低于 §4.3.3 第3款下限 0.7 m，该档不满足要求，须延长工期或复核 C_h／k_h</span>`:''}</div>
     <div class="meta">
       <span><b${nBad?' style="color:#ffcf6b"':''}>${nf(n,1)}</b><span>井径比 <i>n</i>${nBad?'（超出 15~22）':''}</span></span>
       <span><b>${nf(sol.UrNeed*100,1)}%</b><span>所需径向固结度</span></span>
@@ -724,7 +725,7 @@ function renderCore(){
         : '竖向排水按单面排水（<i>H</i>=<i>H</i><sub>0</sub>）计，下卧层不透水（气），与真空预压顶面排水条件一致（§4.7.1）'});
   items.push({
     s:'gray',
-    t:`设计取值建议：取 <b>${nf(dSug/100,2)} m</b>（${clamped?'受 §4.3.3 第3款下限 0.7 m 约束':'按 5 cm 向下取整'}），该间距下 ${nf(i.t,0)} d 的总固结度 ${nf(USug*100,1)}%、达到 ${nf(i.U*100,0)}% 需 ${Number.isFinite(tSug)?nf(tSug,0)+' d':'—'}${
+    t:`设计取值建议：取 <b>${nf(dSug/100,2)} m</b>（${clamped?'受 §4.3.3 第3款下限 0.7 m 约束':'按 5 cm 向下取整'}），该间距下 ${nf(i.t,0)} d 的总固结度 ${nf(USug*100,1)}%、达到 ${uTxt(i.U)}% 需 ${Number.isFinite(tSug)?nf(tSug,0)+' d':'—'}${
       clamped?`。<b>反算值 ${nf(d/100,3)} m 低于规范下限，取 0.7 m 时该档不满足要求</b>，须延长工期或复核 <i>C<sub>h</sub></i>／<i>k<sub>h</sub></i>`:''}`
   });
 
@@ -797,14 +798,74 @@ function renderCore(){
     <p class="txt muted">工程数量（按建议间距 ${nf(dSug/100,2)} m、加固面积 ${nf(i.area,0)} m²）：约 ${cnt.toLocaleString()} 根，折算 ${nf(aPer,3)} m²/根，总延米约 ${nf(meters,0)} m。</p>
   </div>`;
 
-  $('out').innerHTML = hero + checks + detail + sensTable(i,p,dSug,d) + compare + tsrcCard() + refsCard();
+  $('out').innerHTML = hero + checks + curveCard(i,p,dSug,tSug) + detail + sensTable(i,p,dSug,d) + compare + tsrcCard() + refsCard();
 }
 
 /* 间距对照表 */
+/* 固结度随时间增长曲线（按建议取值间距） */
+function curveCard(i,p,dUse,tReq){
+  const de=deOf(dUse,p.layout);
+  const tgt=i.U*100, uNow=UOf(de,i.t*86400,p)*100;
+  const span=Math.max(i.t*1.6, isFinite(tReq)?tReq*1.25:i.t*1.6, 30);
+  const step=span<=120?15:span<=240?30:span<=600?60:120;
+  const tEnd=Math.min(1200, Math.ceil(span/step)*step);
+  const N=96, pts=[];
+  for(let k=0;k<=N;k++){const t=tEnd*k/N; pts.push([t,UOf(de,t*86400,p)*100]);}
+  const W=640,H=252,L=46,R=16,T=16,B=32;
+  const X=t=>L+(t/tEnd)*(W-L-R);
+  const Y=u=>T+(1-u/100)*(H-T-B);
+  const f1=v=>v.toFixed(1);
+  const line=pts.map((q,k)=>(k?'L':'M')+f1(X(q[0]))+' '+f1(Y(q[1]))).join(' ');
+  const area=line+' L'+f1(X(tEnd))+' '+f1(Y(0))+' L'+f1(X(0))+' '+f1(Y(0))+' Z';
+  let grid='';
+  [0,25,50,75,100].forEach(u=>{
+    grid+='<line x1="'+L+'" y1="'+f1(Y(u))+'" x2="'+(W-R)+'" y2="'+f1(Y(u))+'" stroke="#e7edf2" stroke-width="1"/>'+
+          '<text x="'+(L-8)+'" y="'+(Y(u)+3.6)+'" text-anchor="end" font-size="10" fill="#8494a3">'+u+'%</text>';
+  });
+  const tick=Math.max(step,Math.round(tEnd/4/step)*step);
+  const xt=[]; for(let t=0;t<=tEnd+0.001;t+=tick){
+    xt.push('<line x1="'+f1(X(t))+'" y1="'+(H-B)+'" x2="'+f1(X(t))+'" y2="'+(H-B+4)+'" stroke="#c2d0da" stroke-width="1"/>'+
+            '<text x="'+f1(X(t))+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="10" fill="#8494a3">'+Math.round(t)+' d</text>');}
+  const yT=f1(Y(tgt));
+  const tOk=isFinite(tReq)&&tReq<=tEnd;
+  const xOk=tOk?X(tReq):null, xNow=X(i.t);
+  const near=tOk&&Math.abs(xOk-xNow)<62;
+  let marks='';
+  if(tOk){
+    marks+='<line x1="'+f1(xOk)+'" y1="'+(T-2)+'" x2="'+f1(xOk)+'" y2="'+(H-B)+'" stroke="#98a8b5" stroke-width="1" stroke-dasharray="3 3"/>'+
+           '<text x="'+f1(near?xOk-6:xOk)+'" y="'+(T+9)+'" text-anchor="'+(near?'end':'middle')+'" font-size="10.5" fill="#6b8296">约 '+nf(tReq,0)+' d 达标</text>';
+  }
+  marks+='<line x1="'+f1(xNow)+'" y1="'+f1(Y(uNow))+'" x2="'+f1(xNow)+'" y2="'+(H-B)+'" stroke="#127f9f" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>'+
+         '<circle cx="'+f1(xNow)+'" cy="'+f1(Y(uNow))+'" r="4" fill="#127f9f" stroke="#fff" stroke-width="1.6"/>'+
+         '<text x="'+f1(xNow+8)+'" y="'+f1(Y(uNow)-9)+'" text-anchor="start" font-size="10.5" fill="#0e5f8a" font-weight="600">'+nf(i.t,0)+' d '+nf(uNow,1)+'%</text>';
+  const note = isFinite(tReq)
+    ? '按建议间距 '+nf(dUse/100,2)+' m：'+nf(i.t,0)+' d 时总固结度 <b>'+nf(uNow,1)+'%</b>，达到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'% 约需 <b>'+nf(tReq,0)+' d</b>。'
+    : '按建议间距 '+nf(dUse/100,2)+' m：'+tEnd+' d 内仍达不到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'%（'+nf(i.t,0)+' d 时 '+nf(uNow,1)+'%），须延长工期或复核间距与土层参数。';
+  return `
+  <div class="card curveCard">
+    <h2>固结度随时间的增长</h2>
+    <p class="note">${note}${i.radialOnly?'　直排式仅计径向固结。':''}</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="总固结度随时间增长曲线">
+      <defs><linearGradient id="uGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#127f9f" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#127f9f" stop-opacity="0"/>
+      </linearGradient></defs>
+      ${grid}
+      <line x1="${L}" y1="${f1(Y(tgt))}" x2="${W-R}" y2="${f1(Y(tgt))}" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5 3"/>
+      <text x="${L+6}" y="${f1(Y(tgt)-6)}" text-anchor="start" font-size="10.5" fill="#c0392b">目标 ${nf(tgt, Number.isInteger(tgt)?0:1)}%</text>
+      <path d="${area}" fill="url(#uGrad)"/>
+      <path d="${line}" fill="none" stroke="#127f9f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${marks}
+      <line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#c2d0da" stroke-width="1"/>
+      ${xt.join('')}
+    </svg>
+  </div>`;
+}
+
 function sensTable(i,p,mark,dExact){
   const rows=[];
   let html='<details class="card refcard"><summary class="refsum"><span>不同间距的固结效果对照</span></summary><table class="tbl"><tr>'+
-    '<th>间距 <i>d</i> (m)</th><th>n=<i>d<sub>e</sub></i>/<i>d<sub>w</sub></i></th><th>'+nf(i.t,0)+' d 时总固结度</th><th>达到 '+nf(i.U*100,0)+'% 所需工期</th><th>区间</th></tr>';
+    '<th>间距 <i>d</i> (m)</th><th>n=<i>d<sub>e</sub></i>/<i>d<sub>w</sub></i></th><th>'+nf(i.t,0)+' d 时总固结度</th><th>达到 '+uTxt(i.U)+'% 所需工期</th><th>区间</th></tr>';
   const list=[];
   for(let x=60;x<=150;x+=10)list.push(x);
   if(mark&&!list.includes(mark))list.push(mark);
@@ -1081,7 +1142,7 @@ function buildSheet(){
     const head=['真空预压塑料排水板间距计算书',HR,''];
     if(sol.reason==='vertical'){
       head.push('未得到有效解。','');
-      head.push('原因：仅竖向排水固结 '+nf(sol.Uz*100,1)+'% 已达到要求的 '+nf(i.U*100,0)+'%，间距不再由固结度控制。');
+      head.push('原因：仅竖向排水固结 '+nf(sol.Uz*100,1)+'% 已达到要求的 '+uTxt(i.U)+'%，间距不再由固结度控制。');
       head.push('建议：按 §4.3.3 第3款区间取下限控制（0.7~1.3 m，高灵敏度黏性土宜取小值），并按 §4.1.6 做现场试验区验证。');
     }else{
       head.push('未得到有效解。','','原因：目标固结度与当前工期、土层参数不匹配，请核对固结度、工期与固结系数。');
@@ -1142,7 +1203,7 @@ function buildSheet(){
   L.push('1.3 设计条件');
   L.push(kv('打设深度 L',nf(i.L/100,2)+' m　（按 H′+H_0'+(i.doubleDrain?'−0.5':'+0.5')+' 自动确定'+(Number.isFinite(i.Hp)?'':'，H′ 未填按 0 计')+'；±0.5 m 为本工具约定，规范要求宜穿透软土层、不应进入下卧透水（气）层、末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m，§4.3.3 第5款）'));
   L.push(kv('预压工期 t',nf(i.t,0)+' d'));
-  L.push(kv('要求总固结度 Ū_rz',nf(i.U*100,0)+' %'));
+  L.push(kv('要求总固结度 Ū_rz',uTxt(i.U)+' %'));
   L.push(kv('平面布置',(i.layout==='tri'?'正三角形':'正方形')+'，换算系数 α₁ = '+A1[i.layout]));
   L.push(kv('换算系数 α',nf(i.alpha,2)+'　（式（4.3.3-3）取 0.75~1.0）'));
   L.push(kv('涂抹比 s',nf(i.s,2)+'　'+(sIsManual()?'（手动）':'（按 S_t 内插）')+'　（§4.7.2 取 2.0~3.0）'));
@@ -1199,7 +1260,7 @@ function buildSheet(){
   L.push('3.6 复核：以算得的 d_e 正算固结度');
   L.push(kv('Ū_r','1 − exp(−8C_h t/(F d_e²)) = 1 − exp(−8×'+sci(i.Ch)+'×'+nf(i.t*86400,0)+'/('+nf(F,4)+'×'+nf(sol.de,1)+'²)) = '+nf(UrOf(sol.de,i.t*86400,p)*100,2)+' %','    '));
   if(!i.radialOnly){
-    L.push(kv('Ū_rz','1 − (1−Ū_z)(1−Ū_r) = '+nf(UOf(sol.de,i.t*86400,p)*100,2)+' %　（目标 '+nf(i.U*100,0)+' %）','    '));
+    L.push(kv('Ū_rz','1 − (1−Ū_z)(1−Ū_r) = '+nf(UOf(sol.de,i.t*86400,p)*100,2)+' %　（目标 '+uTxt(i.U)+' %）','    '));
   }
   L.push('');
 
@@ -1207,7 +1268,7 @@ function buildSheet(){
   L.push(kv('计算间距 d',nf(d/100,3)+' m（'+nf(d,1)+' cm）'));
   L.push(kv('建议取值',nf(dSug/100,2)+' m（'+dSug+' cm，按 5 cm 向下取整）'));
   L.push(kv('建议值对应井径比 n',nf(nSug,2)+(nSug>=15&&nSug<=22?'（在 15~22 内）':'（超出 15~22）')));
-  L.push(kv('建议值下 '+nf(i.t,0)+' d 总固结度',nf(USug*100,1)+' %　（目标 '+nf(i.U*100,0)+' %）'));
+  L.push(kv('建议值下 '+nf(i.t,0)+' d 总固结度',nf(USug*100,1)+' %　（目标 '+uTxt(i.U)+' %）'));
   L.push(kv('达到目标所需工期',Number.isFinite(tSug)?nf(tSug,0)+' d':'>60 a'));
   L.push(kv('排水板数量','约 '+cnt.toLocaleString('en-US')+' 根（按 A = '+i.area.toLocaleString('en-US')+' m²、间距 '+nf(dSug/100,2)+' m、'+(i.layout==='tri'?'正三角形':'正方形')+'布置折算）'));
   L.push(kv('总延米','约 '+Math.round(meters).toLocaleString('en-US')+' m'));
@@ -1232,7 +1293,7 @@ function buildSheet(){
   L.push('');
 
   L.push('六、不同间距的固结效果对照（'+nf(i.t,0)+' d）');
-  L.push('  '+cell('间距(m)',10)+cell('井径比 n',10)+cell(nf(i.t,0)+' d 固结度',14)+cell('达'+nf(i.U*100,0)+'%所需工期',16)+'§4.3.3 区间');
+  L.push('  '+cell('间距(m)',10)+cell('井径比 n',10)+cell(nf(i.t,0)+' d 固结度',14)+cell('达'+uTxt(i.U)+'%所需工期',16)+'§4.3.3 区间');
   const dlist=[];
   for(let x2=70;x2<=130;x2+=10)dlist.push(x2);
   if(!dlist.includes(dSug))dlist.push(dSug);
