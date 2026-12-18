@@ -230,7 +230,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
 
     
     <div class="grp">地基土参数</div>
-    <div class="f"><label>上覆层厚度 <i>H</i>′<span class="qa"><button type="button" class="qbtn" data-pop="popHp" aria-label="上覆层厚度说明">?</button><div class="pop" id="popHp"><b>定义</b>：软土层顶面以上的覆盖层厚度（即软土层埋深），自地面起算。<br><b>留空＝0</b>（软土层从地面起算），此时打设深度 <i>L</i>=<i>H</i><sub>0</sub>±0.5。<br><b>用途</b>：与软土层厚度 <i>H</i><sub>0</sub>、下卧层类型一起确定打设深度 <i>L</i>；不直接进入固结计算。</div></span></label><span class="one"><input type="number" id="Hp" value="" step="0.1" placeholder="留空按 0"><b>m</b></span></div>
+    <div class="f"><label>上覆层厚度 <i>H</i>′<span class="qa"><button type="button" class="qbtn" data-pop="popHp" aria-label="上覆层厚度说明">?</button><div class="pop" id="popHp"><b>定义</b>：软土层顶面以上的覆盖层（已固结）厚度（即软土层埋深），自地面起算。<br><b>留空＝0</b>（软土层从地面起算），此时打设深度 <i>L</i>=<i>H</i><sub>0</sub>±0.5。<br><b>用途</b>：与软土层厚度 <i>H</i><sub>0</sub>、下卧层类型一起确定打设深度 <i>L</i>；不直接进入固结计算。</div></span></label><span class="one"><input type="number" id="Hp" value="" step="0.1" placeholder="留空按 0"><b>m</b></span></div>
     <div class="f"><label>软土层厚度 <i>H</i><sub>0</sub></label><span class="one"><input type="number" id="H0" value="" step="0.1" placeholder="如 14.5"><b>m</b></span></div>
     <div class="f"><label>下卧层类型<span class="qa"><button type="button" class="qbtn" data-pop="popSub" aria-label="下卧层类型说明">?</button><div class="pop" id="popSub"><b>§4.3.3 第5款</b>：排水板宜穿透软土层，但不应进入下卧透水（气）层；末端距透水（气）层顶面不宜小于 0.5 m。<br><b>不透气（水）层</b>：底面不排水，按单面排水计 <i>H</i>=<i>H</i><sub>0</sub>；打设深度 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5（穿入下卧层 0.5 m 以形成封闭）。<br><b>透气（水）层</b>：底面可排水，按双面排水计 <i>H</i>=<i>H</i><sub>0</sub>/2；打设深度 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（末端留 0.5 m 不透入）。<br>类型须由勘察报告下卧层透水性判定。</div></span></label><span><select id="sub">
       <option value="imp" selected>不透气（水）层</option>
@@ -577,7 +577,7 @@ function renderCore(){
                 <table class="tbl tsrc">
           <tr><th>参数</th><th>取值来源</th></tr>
           <tr><td>加固面积 <i>A</i></td><td style="text-align:left">设计文件给定的加固区面积；仅用于折算排水板数量与总延米，不参与间距计算</td></tr>
-          <tr><td>上覆层厚度 <i>H</i>′</td><td style="text-align:left">软土层顶面以上的覆盖层厚度（软土层埋深），取勘察报告地层剖面</td></tr>
+          <tr><td>上覆层厚度 <i>H</i>′</td><td style="text-align:left">软土层顶面以上的覆盖层（已固结）厚度（软土层埋深），取勘察报告地层剖面</td></tr>
           <tr><td>软土层厚度 <i>H</i><sub>0</sub></td><td style="text-align:left">勘察报告地层剖面（钻探＋十字板/静探综合判定）；即计算用排水厚度 <i>H</i> 的来源</td></tr>
           <tr><td>下卧层类型</td><td style="text-align:left">按勘察报告下卧层透水性判定：不透气（水）层 → 单面排水 <i>H</i>=<i>H</i><sub>0</sub>、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5；透气（水）层 → 双面排水 <i>H</i>=<i>H</i><sub>0</sub>/2、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（§4.3.3 第5款）</td></tr>
           <tr><td>水平渗透系数 <i>k<sub>h</sub></i></td><td style="text-align:left">应由水平渗透试验确定（§4.7.2），或现场抽水/注水试验；水平向与竖向应分别取值</td></tr>
@@ -921,7 +921,7 @@ function refsCard(){
         <tr><th>参数</th><th>打开页面时</th><th>点「算例」时</th><th>取值依据</th></tr>
         <tr><td><span>工程名称</span></td><td><span>空</span></td><td><span>某真空预压工程</span></td><td><span>占位提示“如××软基处理工程”；仅用于计算书首部与「保存」的默认文件名，不参与计算</span></td></tr>
         <tr><td><span>加固面积 <i>A</i></span></td><td><span>10 000 m²</span></td><td><span>10 000 m²</span></td><td><span>工具自设，仅折算工程数量，不参与间距计算</span></td></tr>
-        <tr><td><span>上覆层厚度 <i>H</i>′</span></td><td><span>空</span></td><td><span>5.5 m</span></td><td><span>软土层顶面以上的覆盖层厚度（软土层埋深），取勘察报告地层剖面；<b>留空按 0 计</b></span></td></tr>
+        <tr><td><span>上覆层厚度 <i>H</i>′</span></td><td><span>空</span></td><td><span>5.5 m</span></td><td><span>软土层顶面以上的覆盖层（已固结）厚度（软土层埋深），取勘察报告地层剖面；<b>留空按 0 计</b></span></td></tr>
         <tr><td><span>软土层厚度 <i>H</i><sub>0</sub></span></td><td><span>空</span></td><td><span>14 m</span></td><td><span>勘察报告地层剖面；单面排水时即计算用排水厚度 <i>H</i>=<i>H</i><sub>0</sub>，双面时 <i>H</i>=<i>H</i><sub>0</sub>/2</span></td></tr>
         <tr><td><span>下卧层类型</span></td><td><span>不透气（水）层</span></td><td><span>不透气（水）层</span></td><td><span>按勘察报告下卧层透水性判定：不透气（水）→ 单面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5；透气（水）→ 双面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（§4.3.3 第5款）</span></td></tr>
         <tr><td><span>水平渗透系数 <i>k<sub>h</sub></i></span></td><td><span>空</span></td><td><span>6×10⁻⁸ cm/s</span></td><td><span>应由水平渗透试验确定（§4.7.2），或现场抽水/注水试验</span></td></tr>
