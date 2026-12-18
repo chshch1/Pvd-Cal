@@ -666,6 +666,19 @@ function renderCore(){
     s:sBad?'bad':'ok', f:['s'],
     t:`涂抹比 <i>s</i>=${nf(i.s,2)} ${sBad?'<b>超出</b> §4.7.2 规定的 2.0~3.0':'在 2.0~3.0 范围内（§4.7.2）'}`
   });
+  /* 常规规律：水平向渗透性/固结系数不小于竖向，反之为疑似填反或单位不一致 */
+  if(i.cAuto && isFinite(i.kv) && i.kv>0 && i.kh>0 && i.kv>i.kh){
+    items.push({
+      s:'bad', f:['kv','kh'],
+      t:`竖向渗透系数 <i>k<sub>v</sub></i>=${sci(i.kv)} cm/s <b>大于</b>水平渗透系数 <i>k<sub>h</sub></i>=${sci(i.kh)} cm/s：天然沉积软土的水平向渗透性一般不小于竖向，出现该情况多为两者填反或单位不一致，请核对勘察成果`
+    });
+  }
+  if(i.Cv>0 && i.Ch>0 && i.Cv>i.Ch){
+    items.push({
+      s:'bad', f:['Cv','Ch'],
+      t:`竖向固结系数 <i>C<sub>v</sub></i>=${sci(i.Cv)} cm²/s <b>大于</b>水平固结系数 <i>C<sub>h</sub></i>=${sci(i.Ch)} cm²/s${i.cAuto?'（自动换算所得，源于 <i>k<sub>v</sub></i>&gt;<i>k<sub>h</sub></i>）':''}：水平向固结系数一般不小于竖向，出现该情况多为两者填反或单位不一致，请核对试验成果`
+    });
+  }
   const nIn=n>=15&&n<=22;
   items.push({
     s:nIn?'ok':'bad', f:['t','U'], soft:true,
@@ -713,7 +726,7 @@ function renderCore(){
   });
 
   /* 校核不通过 → 对应输入字段标红（bad 实红；warn 浅红，表示结果受影响） */
-  const FLDS=['L','boardType','b','delta','qw','kh','ks','Ch','Cv','Hp','H0','sub','St','s','t','U','alpha','area'];
+  const FLDS=['L','boardType','b','delta','qw','kh','kv','ks','Ch','Cv','Hp','H0','sub','St','s','t','U','alpha','area'];
   FLDS.forEach(k=>{const e=$(k);if(e){e.classList.remove('bad','bad-soft');e.removeAttribute('title');}});
   document.querySelectorAll('.chk').forEach(c=>c.classList.remove('bad'));
   const tipOf=x=>x.t.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').slice(0,110);
