@@ -563,13 +563,13 @@ function renderCore(){
   if(!(i.delta>0)&&!pend)bad.push('排水板厚度 <i>δ</i>');
   if(!(i.qw>0)&&!pend)bad.push('纵向通水量 <i>q<sub>w</sub></i>');
   if(!(i.t>0))bad.push('预压工期 <i>t</i>');
-  if(!(i.U>0&&i.U<1))bad.push('要求固结度 <i>Ū</i>（应在 0~100% 之间）');
+  if(!(i.U>0&&i.U<1))bad.push('要求固结度 <i>Ū</i>');
   if(bad.length){
     const hintC=i.cAuto
       ? '如已有水平固结系数 <i>C<sub>h</sub></i>、竖向固结系数 <i>C<sub>v</sub></i> 试验数据，可将“固结系数取值”改为“手工填写”，无需输入 <i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i> 等参数。'
-      : '如缺少 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i> 参数，可将“固结系数取值”改为“自动换算”（<i>C<sub>h</sub></i> 由 <i>k<sub>h</sub></i>、<i>C<sub>v</sub></i> 由 <i>k<sub>v</sub></i> 换算），并输入竖向渗透系数 <i>k<sub>v</sub></i>、初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i> 等参数。';
+      : '如缺少 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i> 参数，可将“固结系数取值”改为“自动换算”，并输入竖向渗透系数 <i>k<sub>v</sub></i>、初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i> 等参数。';
     $('out').innerHTML=`<div class="empty" style="padding-bottom:14px"><b>待输入计算参数</b>
-      <p>还需填写：<span class="miss">${bad.join('、')}</span></p>
+      <p>需填写：<span class="miss">${bad.join('、')}</span></p>
       <p class="tip" style="margin-top:2px;color:#2f6b84">${hintC}</p>
       <p class="tip">参数填齐后自动出结果，全部结果随输入即时重算。想先看演示，点右上角「算例」载入一组模拟参数。</p></div>
       <div class="card" style="margin-top:8px">
