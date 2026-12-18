@@ -889,7 +889,7 @@ function refsCard(){
     <div class="body">
       <table class="tbl" style="margin:2px 0 8px">
         <tr><th>参数</th><th>打开页面时</th><th>点「算例」时</th><th>取值依据</th></tr>
-        <tr><td><span>工程名称</span></td><td><span>空</span></td><td><span>空</span></td><td><span>占位提示“如××软基处理工程”；仅用于计算书首部与「保存」的默认文件名，不参与计算</span></td></tr>
+        <tr><td><span>工程名称</span></td><td><span>空</span></td><td><span>某真空预压工程</span></td><td><span>占位提示“如××软基处理工程”；仅用于计算书首部与「保存」的默认文件名，不参与计算</span></td></tr>
         <tr><td><span>型号与断面 <i>b</i>×<i>δ</i>、<i>q<sub>w</sub></i></span></td><td><span>待定（填 L 后判定）</span></td><td><span>B 型 100×4.0，25</span></td><td><span>按 <i>L</i>=20 m 判为 B 型（打设深度 ≤25 m），取该型下限：宽 100、厚 4.0、<i>q<sub>w</sub></i> 25（表 7.1.2-1）</span></td></tr>
         <tr><td><span>打设深度 <i>L</i></span></td><td><span>空</span></td><td><span>20 m</span></td><td><span>设计确定：宜穿透软土层、不应进入下卧透水（气）层，不宜大于 25 m（§4.3.3 第5款）</span></td></tr>
         <tr><td><span>软土层厚度 <i>H</i><sub>0</sub></span></td><td><span>空</span></td><td><span>14 m</span></td><td><span>勘察报告地层剖面</span></td></tr>
@@ -926,7 +926,7 @@ function refsCard(){
 /* =========================================================
    交互
    ========================================================= */
-const DEMO={b:'100',delta:'4.0',qw:'25',L:'20',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.0',Ch:'1.76e-3',Cv:'5.73e-4',
+const DEMO={proj:'某真空预压工程',b:'100',delta:'4.0',qw:'25',L:'20',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.0',Ch:'1.76e-3',Cv:'5.73e-4',
   H0:'14',t:'120',U:'90',alpha:'1.0',St:'3.5',area:'10000'};
 
 const BOARD={A:{t:3.5,q:15,lim:15},B:{t:4.0,q:25,lim:25},C:{t:4.5,q:40,lim:35}};
