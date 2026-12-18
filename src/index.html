@@ -907,7 +907,7 @@ function tsrcCard(){
           <tr><th>参数</th><th>取值来源</th></tr>
           <tr><td>加固面积 <i>A</i></td><td style="text-align:left">设计要求的加固区总面积；仅用于折算塑料排水板根数与总延米，不参与间距计算</td></tr>
           <tr><td>土层厚度 <i>H</i>′、<i>H</i><sub>0</sub></td><td style="text-align:left"><i>H</i>′ 为软土层顶面以上的已固结覆盖层厚度，留空按 0 计；上覆层厚或不宜穿透时，尚应按 §4.3.3 第1款做现场试插或引孔试验确定施工可行性。<i>H</i><sub>0</sub> 为拟处理软土层厚度（钻探＋静探综合判定），软土分层时应按排水路径最不利（或折算等效 <i>C<sub>h</sub></i>、<i>k<sub>h</sub></i>）计算</td></tr>
-          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">按 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层类型确定（<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>±0.5）。±0.5 m 为本工具约定，规范仅要求宜穿透软土层、不应进入下卧透水（气）层，末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m（§4.3.3 第5款）</td></tr>
+          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">按 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层确定（<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>±0.5）。±0.5 m 为本工具约定，规范仅要求宜穿透软土层、不应进入下卧透水（气）层，末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m（§4.3.3 第5款）</td></tr>
           <tr><td>下卧层／排水条件</td><td style="text-align:left">按勘察报告下卧层透水性判定：不透水（气）层 → 单面排水；透水（气）层 → 双面排水。排水条件随下卧层类型自动派生、不可手选：单面 <i>H</i>=<i>H</i><sub>0</sub>；双面 <i>H</i>=<i>H</i><sub>0</sub>/2（§4.7.1 只定义 <i>H</i> 为单面排水土层厚度或双面排水土层厚度的 1/2，单双面判别属工程判断，对应关系属本工具约定）</td></tr>
           <tr><td>渗透系数 ${auto?'<i>k<sub>h</sub></i>、<i>k<sub>v</sub></i>、<i>k<sub>s</sub></i>':'<i>k<sub>h</sub></i>、<i>k<sub>s</sub></i>'}</td><td style="text-align:left">${khSeg}${auto?kvSeg:''}${ksSeg}</td></tr>
 ${auto?rowE0:''}
