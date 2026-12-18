@@ -808,11 +808,13 @@ function renderCore(){
 function curveCard(i,p,dUse,tReq){
   const de=deOf(dUse,p.layout);
   const tgt=i.U*100, uNow=UOf(de,i.t*86400,p)*100;
+  /* 竖向固结度取级数首项时 t=0 不为 0（1−8/π²≈18.9%），绘图按 (u−u0)/(1−u0) 归一化，使曲线自 0 起 */
+  const u0=UOf(de,0,p)*100, nz=u=>((u-u0)/(100-u0))*100;
   const span=Math.max(i.t*1.6, isFinite(tReq)?tReq*1.25:i.t*1.6, 30);
   const step=span<=120?15:span<=240?30:span<=600?60:120;
   const tEnd=Math.min(1200, Math.ceil(span/step)*step);
   const N=96, pts=[];
-  for(let k=0;k<=N;k++){const t=tEnd*k/N; pts.push([t,UOf(de,t*86400,p)*100]);}
+  for(let k=0;k<=N;k++){const t=tEnd*k/N; pts.push([t,nz(UOf(de,t*86400,p)*100)]);}
   const W=640,H=252,L=46,R=16,T=16,B=32;
   const X=t=>L+(t/tEnd)*(W-L-R);
   const Y=u=>T+(1-u/100)*(H-T-B);
@@ -828,7 +830,7 @@ function curveCard(i,p,dUse,tReq){
   const xt=[]; for(let t=0;t<=tEnd+0.001;t+=tick){
     xt.push('<line x1="'+f1(X(t))+'" y1="'+(H-B)+'" x2="'+f1(X(t))+'" y2="'+(H-B+4)+'" stroke="#c2d0da" stroke-width="1"/>'+
             '<text x="'+f1(X(t))+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="10" fill="#8494a3">'+Math.round(t)+' d</text>');}
-  const yT=f1(Y(tgt));
+  const yT=f1(Y(nz(tgt)));
   const tOk=isFinite(tReq)&&tReq<=tEnd;
   const xOk=tOk?X(tReq):null, xNow=X(i.t);
   const near=tOk&&Math.abs(xOk-xNow)<62;
@@ -837,16 +839,16 @@ function curveCard(i,p,dUse,tReq){
     marks+='<line x1="'+f1(xOk)+'" y1="'+(T-2)+'" x2="'+f1(xOk)+'" y2="'+(H-B)+'" stroke="#98a8b5" stroke-width="1" stroke-dasharray="3 3"/>'+
            '<text x="'+f1(near?xOk-6:xOk)+'" y="'+(T+9)+'" text-anchor="'+(near?'end':'middle')+'" font-size="10.5" fill="#6b8296">约 '+nf(tReq,0)+' d 达标</text>';
   }
-  marks+='<line x1="'+f1(xNow)+'" y1="'+f1(Y(uNow))+'" x2="'+f1(xNow)+'" y2="'+(H-B)+'" stroke="#127f9f" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>'+
-         '<circle cx="'+f1(xNow)+'" cy="'+f1(Y(uNow))+'" r="4" fill="#127f9f" stroke="#fff" stroke-width="1.6"/>'+
-         '<text x="'+f1(xNow+8)+'" y="'+f1(Y(uNow)-9)+'" text-anchor="start" font-size="10.5" fill="#0e5f8a" font-weight="600">'+nf(i.t,0)+' d '+nf(uNow,1)+'%</text>';
+  marks+='<line x1="'+f1(xNow)+'" y1="'+f1(Y(nz(uNow)))+'" x2="'+f1(xNow)+'" y2="'+(H-B)+'" stroke="#127f9f" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>'+
+         '<circle cx="'+f1(xNow)+'" cy="'+f1(Y(nz(uNow)))+'" r="4" fill="#127f9f" stroke="#fff" stroke-width="1.6"/>'+
+         '<text x="'+f1(xNow+8)+'" y="'+f1(Y(nz(uNow))-9)+'" text-anchor="start" font-size="10.5" fill="#0e5f8a" font-weight="600">'+nf(i.t,0)+' d '+nf(uNow,1)+'%</text>';
   const note = isFinite(tReq)
     ? '按建议间距 '+nf(dUse/100,2)+' m：'+nf(i.t,0)+' d 时总固结度 <b>'+nf(uNow,1)+'%</b>，达到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'% 约需 <b>'+nf(tReq,0)+' d</b>。'
     : '按建议间距 '+nf(dUse/100,2)+' m：'+tEnd+' d 内仍达不到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'%（'+nf(i.t,0)+' d 时 '+nf(uNow,1)+'%），须延长工期或复核间距与土层参数。';
   return `
   <div class="card curveCard">
     <h2>固结度随时间的增长</h2>
-    <p class="note">${note}${i.radialOnly?'　直排式仅计径向固结。':''}</p>
+    <p class="note">${note}${i.radialOnly?'　直排式仅计径向固结。':''}${u0>0.5?`　纵轴扣除 <i>t</i>=0 处首项截断偏移 ${nf(u0,1)}%，曲线自 0 起；标注数值仍为公式原值。`:''}</p>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="总固结度随时间增长曲线">
       <defs><linearGradient id="uGrad" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#127f9f" stop-opacity=".22"/>
