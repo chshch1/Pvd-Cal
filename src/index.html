@@ -895,9 +895,9 @@ function sensTable(i,p,mark,dExact){
 /* 参数来源速查（空态与结果态共用） */
 function tsrcCard(){
   const auto=$('cMode').value==='auto';
-  const khSeg='<i>k<sub>h</sub></i> 应由水平渗透试验确定（§4.7.2 符号说明），成果亦见室内物理指标（§3.0.5 第1款），现场抽水／注水试验为工程补充手段，水平向与竖向应分别取值';
+  const khSeg='<i>k<sub>h</sub></i> 应由水平渗透试验确定（§4.7.2 符号说明），成果见室内物理指标（§3.0.5 第1款），现场抽水／注水试验为工程补充手段，水平向与竖向应分别取值';
   const kvSeg='；<i>k<sub>v</sub></i> 仅“固结系数取值”选“自动换算”时出现且必填，取竖向渗透试验（§3.0.5 第1款），只用于换算 <i>C<sub>v</sub></i>，不进入间距公式（§4.7.1、§4.7.2 均不含 <i>k<sub>v</sub></i>）';
-  const ksSeg='；<i>k<sub>s</sub></i> 按 §4.7.2 取 (1/5~1/3)<i>k<sub>h</sub></i>，下拉 1/3、1/4、1/5，默认 1/4';
+  const ksSeg='；<i>k<sub>s</sub></i> 按 §4.7.2 取 (1/5~1/3)<i>k<sub>h</sub></i>，默认 1/4';
   const rowC='<tr><td>固结系数 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i></td><td style="text-align:left">应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款、§4.7.1）；水平向宜用 CPTU 测定、竖向宜用室内固结试验（§3.0.4 第4款）；注意单位 cm²/s 与 m²/s。</td></tr>';
   const rowE0='<tr><td>孔隙比 <i>e</i><sub>0</sub> / 压缩系数 <i>a<sub>v</sub></i></td><td style="text-align:left">仅“自动换算”时出现且必填；取自常规固结试验 e-p 曲线（孔隙比见 §3.0.5 第1款、压缩系数见第2款），压缩系数单位 1/MPa；用于 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub></i><i>γ<sub>w</sub></i>) 换算</td></tr>';
   return `
@@ -907,7 +907,7 @@ function tsrcCard(){
           <tr><th>参数</th><th>取值来源</th></tr>
           <tr><td>加固面积 <i>A</i></td><td style="text-align:left">设计要求的加固区总面积；仅用于折算塑料排水板根数与总延米，不参与间距计算</td></tr>
           <tr><td>土层厚度 <i>H</i>′、<i>H</i><sub>0</sub></td><td style="text-align:left"><i>H</i>′ 为软土层顶面以上的已固结覆盖层厚度，留空按 0 计；上覆层厚或不宜穿透时，尚应按 §4.3.3 第1款做现场试插或引孔试验确定施工可行性。<i>H</i><sub>0</sub> 为拟处理软土层厚度（钻探＋静探综合判定），软土分层时应按排水路径最不利（或折算等效 <i>C<sub>h</sub></i>、<i>k<sub>h</sub></i>）计算</td></tr>
-          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">按 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层类型自动确定（<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>±0.5，±0.5 m 为本工具约定）。规范仅要求宜穿透软土层、不应进入下卧透水（气）层，末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m（§4.3.3 第5款）</td></tr>
+          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">按 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层类型确定（<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>±0.5）。±0.5 m 为本工具约定，规范仅要求宜穿透软土层、不应进入下卧透水（气）层，末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m（§4.3.3 第5款）</td></tr>
           <tr><td>下卧层／排水条件</td><td style="text-align:left">按勘察报告下卧层透水性判定：不透水（气）层 → 单面排水；透水（气）层 → 双面排水。排水条件随下卧层类型自动派生、不可手选：单面 <i>H</i>=<i>H</i><sub>0</sub>；双面 <i>H</i>=<i>H</i><sub>0</sub>/2（§4.7.1 只定义 <i>H</i> 为单面排水土层厚度或双面排水土层厚度的 1/2，单双面判别属工程判断，对应关系属本工具约定）</td></tr>
           <tr><td>渗透系数 ${auto?'<i>k<sub>h</sub></i>、<i>k<sub>v</sub></i>、<i>k<sub>s</sub></i>':'<i>k<sub>h</sub></i>、<i>k<sub>s</sub></i>'}</td><td style="text-align:left">${khSeg}${auto?kvSeg:''}${ksSeg}</td></tr>
 ${auto?rowE0:''}
@@ -918,8 +918,8 @@ ${auto?'':rowC}
           <tr><td>总固结度 <i>Ū<sub>rz</sub></i></td><td style="text-align:left">设计要求；规范以「实测沉降曲线推算的固结度不小于 85%」作为卸载判据（§5.8.2 第1款）</td></tr>
           <tr><td>布置形式（<i>α</i><sub>1</sub>）</td><td style="text-align:left">§4.3.3 第2款平面布置宜采用等边三角形或正方形；<i>α</i><sub>1</sub> 正三角形 1.05、正方形 1.128（式 4.3.3-1、4.3.3-2），用于井距 <i>d</i> 与等效直径 <i>d<sub>e</sub></i> 互换</td></tr>
           <tr><td>换算系数 <i>α</i></td><td style="text-align:left">式（4.3.3-3）中 <i>α</i> 取 0.75~1.0（§4.3.3 第3款式中说明），用于折算当量直径 <i>d<sub>w</sub></i>=2<i>α</i>(<i>b</i>+<i>δ</i>)/π；取 1.0 时 <i>d<sub>w</sub></i> 最大、间距偏大，属偏不安全方向</td></tr>
-          <tr><td>涂抹效应 <i>F<sub>s</sub></i>／井阻 <i>F<sub>r</sub></i></td><td style="text-align:left">§4.7.2：<i>S<sub>t</sub></i>&gt;2、间距 &lt;1.0 m 或 <i>L</i>&gt;20 m 任一成立即应计入（式 4.7.2-2）；勾掉则不累加，算得间距偏大、偏不安全</td></tr>
-          <tr><td>直排式</td><td style="text-align:left">§4.7.1：不设砂垫层、只经排水管与排水板直接排水时勾选，此时总固结度按 <i>Ū<sub>rz</sub></i>=<i>Ū<sub>r</sub></i> 取（竖向排水可不计）</td></tr>
+          <tr><td>涂抹效应 <i>F<sub>s</sub></i>／井阻 <i>F<sub>r</sub></i></td><td style="text-align:left">§4.7.2：<i>S<sub>t</sub></i>&gt;2、间距 &lt;1.0 m 或 <i>L</i>&gt;20 m 任一成立即应计入（式 4.7.2-2）</td></tr>
+          <tr><td>直排式</td><td style="text-align:left">§4.7.1：不设砂垫层、将排水管与排水板直接相连，此时总固结度按 <i>Ū<sub>rz</sub></i>=<i>Ū<sub>r</sub></i> 取</td></tr>
   </table>
   <p class="hint" style="padding-left:8px">表中未给出的数值（如某工程实测 <i>k<sub>s</sub></i>、反演 <i>C<sub>h</sub></i>）以勘察报告与试验报告为准，本工具不预设勘探成果。</p>
 </div>`; }
