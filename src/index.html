@@ -232,11 +232,11 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="grp">地基土参数</div>
     <div class="f"><label>上覆层厚度 <i>H</i>′<span class="qa"><button type="button" class="qbtn" data-pop="popHp" aria-label="上覆层厚度说明">?</button><div class="pop" id="popHp"><b>定义</b>：软土层顶面以上的覆盖层（已固结）厚度（即软土层埋深），自地面起算。<br><b>留空＝0</b>（软土层从地面起算），此时打设深度 <i>L</i>=<i>H</i><sub>0</sub>±0.5。<br><b>用途</b>：与软土层厚度 <i>H</i><sub>0</sub>、下卧层类型一起确定打设深度 <i>L</i>；不直接进入固结计算。</div></span></label><span class="one"><input type="number" id="Hp" value="" step="0.1" placeholder="留空按 0"><b>m</b></span></div>
     <div class="f"><label>软土层厚度 <i>H</i><sub>0</sub></label><span class="one"><input type="number" id="H0" value="" step="0.1" placeholder="如 14.5"><b>m</b></span></div>
-    <div class="f"><label>下卧层类型<span class="qa"><button type="button" class="qbtn" data-pop="popSub" aria-label="下卧层类型说明">?</button><div class="pop" id="popSub"><b>§4.3.3 第5款</b>：排水板宜穿透软土层，但不应进入下卧透气（水）层；末端距透气（水）层顶面不宜小于 0.5 m。<br><b>不透气（水）层</b>：底面不排水，按单面排水计 <i>H</i>=<i>H</i><sub>0</sub>；打设深度 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5（穿入下卧层 0.5 m 以形成封闭，此 +0.5 为本工具约定）。<br><b>透气（水）层</b>：底面可排水，按双面排水计 <i>H</i>=<i>H</i><sub>0</sub>/2；打设深度 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（末端留 0.5 m 不透入）。<br>类型须由勘察报告下卧层透水性判定。</div></span></label><span><select id="sub">
-      <option value="imp" selected>不透气（水）层</option>
-      <option value="per">透气（水）层</option>
+    <div class="f"><label>下卧层类型<span class="qa"><button type="button" class="qbtn" data-pop="popSub" aria-label="下卧层类型说明">?</button><div class="pop" id="popSub"><b>§4.3.3 第5款</b>：排水板宜穿透软土层，但不应进入下卧透水（气）层；末端距透水（气）层顶面不应小于 0.5 m。<br><b>不透水（气）层</b>：底面不排水，按单面排水计 <i>H</i>=<i>H</i><sub>0</sub>；打设深度 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5（穿入下卧层 0.5 m 以形成封闭，此 +0.5 为本工具约定）。<br><b>透水（气）层</b>：底面可排水，按双面排水计 <i>H</i>=<i>H</i><sub>0</sub>/2；打设深度 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（末端留 0.5 m 不透入）。<br>类型须由勘察报告下卧层透水性判定。</div></span></label><span><select id="sub">
+      <option value="imp" selected>不透水（气）层</option>
+      <option value="per">透水（气）层</option>
     </select></span></div>
-    <div class="f"><label>排水条件<span class="qa"><button type="button" class="qbtn" data-pop="popDrain" aria-label="排水条件说明">?</button><div class="pop" id="popDrain"><b>本栏由「下卧层类型」自动决定，不可手选</b>。<br><b>单面排水</b> <i>H</i>=<i>H</i><sub>0</sub>：下卧为不透气（水）层，顶面经砂垫层排水（直排式无砂垫层，由排水管与排水板直接连接排水），底面不排水。<br><b>双面排水</b> <i>H</i>=<i>H</i><sub>0</sub>/2：下卧为透气（水）层，底面亦可排水（§4.7.1 只给 <i>H</i> 的定义，单双面判别属工程判断，规范未明确）。误判双面会使竖向固结度被高估、间距偏大。</div></span></label><span><select id="drain" disabled><option value="single" selected>单面排水，H=H0</option><option value="double">双面排水，H=H0/2</option></select></span></div>
+    <div class="f"><label>排水条件<span class="qa"><button type="button" class="qbtn" data-pop="popDrain" aria-label="排水条件说明">?</button><div class="pop" id="popDrain"><b>本栏由「下卧层类型」自动决定，不可手选</b>。<br><b>单面排水</b> <i>H</i>=<i>H</i><sub>0</sub>：下卧为不透水（气）层，顶面经砂垫层排水（直排式无砂垫层，由排水管与排水板直接连接排水），底面不排水。<br><b>双面排水</b> <i>H</i>=<i>H</i><sub>0</sub>/2：下卧为透水（气）层，底面亦可排水（§4.7.1 只给出 <i>H</i> 的定义，单双面判别规范未明确，属工程判断）。误判双面会使竖向固结度被高估、间距偏大。</div></span></label><span><select id="drain" disabled><option value="single" selected>单面排水，H=H0</option><option value="double">双面排水，H=H0/2</option></select></span></div>
     <div class="f"><label>水平渗透系数 <i>k<sub>h</sub></i></label><span class="dual"><input type="number" id="kh" value="" step="1e-8" placeholder="勘察取值"><select id="khU"><option value="cm/s">cm/s</option><option value="m/s">m/s</option></select></span></div>
     <div class="f" id="fKv"><label>竖向渗透系数 <i>k<sub>v</sub></i></label><span class="dual"><input type="number" id="kv" value="" step="1e-8" placeholder="勘察取值"><select id="kvU"><option value="cm/s">cm/s</option><option value="m/s">m/s</option></select></span></div>
     <div class="f"><label>涂抹区渗透 <i>k<sub>s</sub></i></label><span class="one"><select id="ksf"><option value="3">1/3</option><option value="4" selected>1/4</option><option value="5">1/5</option></select><b class="kx">×<i>k<sub>h</sub></i></b></span></div>
@@ -250,7 +250,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="f"><label>涂抹比 <i>s</i><span class="qa"><button type="button" class="qbtn" data-pop="popS" aria-label="涂抹比说明">?</button><div class="pop" id="popS"><b>§4.7.2</b>：<i>s</i> 取 2.0~3.0，对中等灵敏度土取低值、高灵敏度土取高值。<br><b>本工具取值</b>：按 <i>S<sub>t</sub></i> 内插——<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（属工程内插，非规范原文）；<i>S<sub>t</sub></i> 未填时取区间中值 2.5，此时右侧按「手动」计（该值系工具默认，非规范定值）。<br>也可直接改写 <i>s</i>，改后同样标「手动」，填入或改动灵敏度即恢复「内插」。</div></span></label><span class="one"><input type="number" id="s" value="2.5" step="0.05"><b id="sMode">内插</b></span></div>
     <p class="hint" id="sHint"></p>
     <div class="grp">塑料排水板（按打设深度选型，§7.1.2）</div>
-<div class="f"><label>打设深度 <i>L</i><span class="qa"><button type="button" class="qbtn" data-pop="popL" aria-label="打设深度说明">?</button><div class="pop" id="popL"><b>自动确定</b>（不由手工输入）：§4.3.3 第5款规定排水板宜穿透软土层、不应进入下卧透气（水）层、末端距透气（水）层顶不应小于 0.5 m。<br>±0.5 m 的取值方向（不透气层穿入、透气层避让）为本工具的封闭／避让做法。<br>· 下卧为不透气（水）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> + 0.5 m<br>· 下卧为透气（水）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> − 0.5 m<br>改上覆层厚度、软土层厚度或下卧层类型时本值随之更新，型号与 <i>F<sub>r</sub></i> 同步重算。</div></span></label><span class="one"><input type="number" id="L" value="" readonly placeholder="由 H′+H₀±0.5 自动计算"><b>m</b></span></div>
+<div class="f"><label>打设深度 <i>L</i><span class="qa"><button type="button" class="qbtn" data-pop="popL" aria-label="打设深度说明">?</button><div class="pop" id="popL"><b>自动确定</b>（不由手工输入）：§4.3.3 第5款规定排水板宜穿透软土层、不应进入下卧透水（气）层、末端距透水（气）层顶不应小于 0.5 m。<br>±0.5 m 的取值方向（下卧不透水时穿入、下卧透水时避让）为本工具的封闭／避让做法。<br>· 下卧为不透水（气）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> + 0.5 m<br>· 下卧为透水（气）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> − 0.5 m<br>改上覆层厚度、软土层厚度或下卧层类型时本值随之更新，型号与 <i>F<sub>r</sub></i> 同步重算。</div></span></label><span class="one"><input type="number" id="L" value="" readonly placeholder="由 H′+H₀±0.5 自动计算"><b>m</b></span></div>
     <div class="f"><label>排水板型号<span class="qa"><button type="button" class="qbtn" data-pop="popBoard" aria-label="型号判定说明">?</button><div class="pop" id="popBoard"></div></span></label><span><select id="boardType">
       <option value="pending" selected>待定（随 H′、H0 自动判定）</option>
       <option value="A">A 型（L≤15 m）</option>
@@ -695,7 +695,7 @@ function renderCore(){
   });
   items.push({
     s:i.L/100<=25?'ok':'warn', f:['L'], soft:true,
-    t:`打设深度 ${nf(i.L/100,1)} m ${i.L/100<=25?'满足「不宜大于 25 m」（§4.3.3 第5款）；穿透软土层、不进入下卧透气（水）层两条须按地层剖面核对':'<b>超过</b> 25 m，真空度沿深度衰减显著（§4.3.3 第5款及条文说明）'}`
+    t:`打设深度 ${nf(i.L/100,1)} m ${i.L/100<=25?'满足「不宜大于 25 m」（§4.3.3 第5款）；穿透软土层、不进入下卧透水（气）层两条须按地层剖面核对':'<b>超过</b> 25 m，真空度沿深度衰减显著（§4.3.3 第5款及条文说明）'}`
   });
   if(Number.isFinite(i.Hp)&&i.Hp/100>=3){
     items.push({s:'gray',t:`上覆层厚 ${nf(i.Hp/100,1)} m：按 §4.3.3 第1款，加固土体上覆厚层或不宜穿透的回填土层时，应考虑竖向排水体施工的可行性，宜通过现场试插或引孔试验确定其适用性`});
@@ -718,10 +718,10 @@ function renderCore(){
     });
   }
   items.push(i.doubleDrain
-    ? {s:'warn',t:'竖向排水按双面排水（<i>H</i>=<i>H</i><sub>0</sub>/2）计：下卧层已判为透气（水）层，排水体应设在上覆软土层内、末端距透气（水）层顶不小于 0.5 m（§4.3.3 第5款）。若实际为不透气（水）层，应把「下卧层类型」改回不透气（水）层（「排水条件」不可手选），否则竖向固结度被高估、间距偏大'}
+    ? {s:'warn',t:'竖向排水按双面排水（<i>H</i>=<i>H</i><sub>0</sub>/2）计：下卧层已判为透水（气）层，排水体应设在上覆软土层内、末端距透水（气）层顶不应小于 0.5 m（§4.3.3 第5款）。若实际为不透水（气）层，应把「下卧层类型」改回不透水（气）层（「排水条件」不可手选），否则竖向固结度被高估、间距偏大'}
     : {s:'ok',t:i.radialOnly
         ? '竖向排水按单面排水（<i>H</i>=<i>H</i><sub>0</sub>）计；直排式不设砂垫层，顶面由排水管与排水板直接连接排水（§4.3.1、§4.7.1）'
-        : '竖向排水按单面排水（<i>H</i>=<i>H</i><sub>0</sub>）计，下卧层不透气（水），与真空预压顶面排水条件一致（§4.7.1）'});
+        : '竖向排水按单面排水（<i>H</i>=<i>H</i><sub>0</sub>）计，下卧层不透水（气），与真空预压顶面排水条件一致（§4.7.1）'});
   items.push({
     s:'gray',
     t:`设计取值建议：取 <b>${nf(dSug/100,2)} m</b>（${clamped?'受 §4.3.3 第3款下限 0.7 m 约束':'按 5 cm 向下取整'}），该间距下 ${nf(i.t,0)} d 的总固结度 ${nf(USug*100,1)}%、达到 ${nf(i.U*100,0)}% 需 ${Number.isFinite(tSug)?nf(tSug,0)+' d':'—'}${
@@ -836,8 +836,8 @@ function tsrcCard(){ return `
           <tr><td>加固面积 <i>A</i></td><td style="text-align:left">设计文件给定的加固区面积；仅用于折算排水板数量与总延米，不参与间距计算</td></tr>
           <tr><td>上覆层厚度 <i>H</i>′</td><td style="text-align:left">软土层顶面以上的覆盖层（已固结）厚度（软土层埋深），取勘察报告地层剖面；<b>留空按 0 计</b>。上覆层厚或不宜穿透时，尚应按 §4.3.3 第1款做现场试插或引孔试验确定施工可行性</td></tr>
           <tr><td>软土层厚度 <i>H</i><sub>0</sub></td><td style="text-align:left">勘察报告地层剖面（钻探＋十字板/静探综合判定）；即计算用排水厚度 <i>H</i> 的来源。软土分层时应按排水路径最不利（或折算等效 <i>C<sub>h</sub></i>、<i>k<sub>h</sub></i>）取单一层厚，本工具按单一层计算</td></tr>
-          <tr><td>下卧层类型</td><td style="text-align:left">按勘察报告下卧层透水性判定（规范原文作「透水（气）层」）：不透气（水）层 → 单面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5；透气（水）层 → 双面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5。±0.5 m 为本工具的封闭／避让做法；§4.3.3 第5款只规定「宜穿透软土层、不应进入下卧透气（水）层、末端距透气（水）层顶不应小于 0.5 m」</td></tr>
-          <tr><td>排水条件</td><td style="text-align:left">由「下卧层类型」自动决定，不可手选：不透气（水）层 → 单面 <i>H</i>=<i>H</i><sub>0</sub>；透气（水）层 → 双面 <i>H</i>=<i>H</i><sub>0</sub>/2。§4.7.1 只定义 <i>H</i> 为单面排水土层厚度或双面排水土层厚度的 1/2，单双面判别属工程判断，本工具的对应关系属约定</td></tr>
+          <tr><td>下卧层类型</td><td style="text-align:left">按勘察报告下卧层透水性判定：不透水（气）层 → 单面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5；透水（气）层 → 双面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5。±0.5 m 为本工具的封闭／避让做法；§4.3.3 第5款只规定「宜穿透软土层、不应进入下卧透水（气）层、末端距透水（气）层顶不应小于 0.5 m」</td></tr>
+          <tr><td>排水条件</td><td style="text-align:left">由「下卧层类型」自动决定，不可手选：不透水（气）层 → 单面 <i>H</i>=<i>H</i><sub>0</sub>；透水（气）层 → 双面 <i>H</i>=<i>H</i><sub>0</sub>/2。§4.7.1 只定义 <i>H</i> 为单面排水土层厚度或双面排水土层厚度的 1/2，单双面判别属工程判断，本工具的对应关系属约定</td></tr>
           <tr><td>水平渗透系数 <i>k<sub>h</sub></i></td><td style="text-align:left">应由水平渗透试验确定（§4.7.2 符号说明），成果亦见室内物理指标（§3.0.5 第1款）；现场抽水／注水试验为工程补充手段。水平向与竖向应分别取值</td></tr>
           <tr><td>竖向渗透系数 <i>k<sub>v</sub></i></td><td style="text-align:left">仅“固结系数取值”选“自动换算”时出现且必填；竖向渗透试验（§3.0.5 第1款，成果含水平向与垂直向渗透系数），只用于换算 <i>C<sub>v</sub></i>，不进入间距公式（§4.7.1、§4.7.2 均不含 <i>k<sub>v</sub></i>）</td></tr>
           <tr><td>涂抹区渗透 <i>k<sub>s</sub></i></td><td style="text-align:left">§4.7.2 规定 <i>k<sub>s</sub></i>=(1/5~1/3)<i>k<sub>h</sub></i>；下拉可 1/3、1/4、1/5，默认 1/4（落在区间内，供试算对比）</td></tr>
@@ -845,7 +845,7 @@ function tsrcCard(){ return `
           <tr><td>固结系数 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i></td><td style="text-align:left">应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款、§4.7.1）；水平向宜用 CPTU 测定、竖向宜用室内固结试验（§3.0.4 第4款）；注意单位 cm²/s 与 m²/s。<b>仅「手工填写」时显示这两栏</b>，选「自动换算」后两栏隐藏，换算值显示在「固结系数取值」下方</td></tr>
           <tr><td>灵敏度 <i>S<sub>t</sub></i></td><td style="text-align:left">勘察报告十字板剪切试验（§3.0.4 第5款）；用于判定是否计井阻与涂抹，并据以内插涂抹比 <i>s</i>（<i>S<sub>t</sub></i> 自身不直接进入公式）。留空按最不利计（计入井阻与涂抹），<i>s</i> 取中值 2.5</td></tr>
           <tr><td>涂抹比 <i>s</i></td><td style="text-align:left">§4.7.2 取 2.0~3.0；本工具按 <i>S<sub>t</sub></i> 内插（<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0，其间线性内插，属工程内插，非规范原文）</td></tr>
-          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">由 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层类型自动确定（<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>±0.5，±0.5 m 为本工具约定）。规范要求宜穿透软土层、不应进入下卧透气（水）层，末端距透气（水）层顶不应小于 0.5 m，且不宜大于 25 m（§4.3.3 第5款）。按 <i>L</i> 选型号见表 7.1.2-1</td></tr>
+          <tr><td>打设深度 <i>L</i></td><td style="text-align:left">由 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层类型自动确定（<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>±0.5，±0.5 m 为本工具约定）。规范要求宜穿透软土层、不应进入下卧透水（气）层，末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m（§4.3.3 第5款）。按 <i>L</i> 选型号见表 7.1.2-1</td></tr>
           <tr><td>排水板型号与断面 <i>b</i>×<i>δ</i>、<i>q<sub>w</sub></i></td><td style="text-align:left">按打设深度 <i>L</i> 由表 7.1.2-1 选型（A 型 ≤15 m、B 型 ≤25 m、C 型 ≤35 m）并自动带出该型下限；也可手动指定或自定义，<b>手动选定后不再随 <i>L</i> 改写</b>，改款后须自行复核深度是否仍满足</td></tr>
           <tr><td>预压工期 <i>t</i></td><td style="text-align:left">设计要求；规范要求满载抽真空时间不宜少于 90 d（§5.8.2 第4款）；浅层加固为 45 d、沉降速率判据放宽至 3.0 mm/d（§5.8.1）</td></tr>
           <tr><td>要求总固结度 <i>Ū<sub>rz</sub></i></td><td style="text-align:left">设计要求；规范以「实测沉降曲线推算的固结度不小于 85%」作为卸载判据（§5.8.2 第1款）</td></tr>
@@ -950,8 +950,8 @@ function refsCard(){
         <tr><td><span>加固面积 <i>A</i></span></td><td><span>10 000 m²</span></td><td><span>10 000 m²</span></td><td><span>工具自设，仅折算工程数量，不参与间距计算</span></td></tr>
         <tr><td><span>上覆层厚度 <i>H</i>′</span></td><td><span>空</span></td><td><span>5.5 m</span></td><td><span>软土层顶面以上的覆盖层（已固结）厚度（软土层埋深），取勘察报告地层剖面；<b>留空按 0 计</b></span></td></tr>
         <tr><td><span>软土层厚度 <i>H</i><sub>0</sub></span></td><td><span>空</span></td><td><span>14 m</span></td><td><span>勘察报告地层剖面；单面排水时即计算用排水厚度 <i>H</i>=<i>H</i><sub>0</sub>，双面时 <i>H</i>=<i>H</i><sub>0</sub>/2</span></td></tr>
-        <tr><td><span>下卧层类型</span></td><td><span>不透气（水）层</span></td><td><span>不透气（水）层</span></td><td><span>按勘察报告下卧层透水性判定：不透气（水）→ 单面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5；透气（水）→ 双面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（§4.3.3 第5款；规范原文作「透水（气）层」）</span></td></tr>
-        <tr><td><span>排水条件</span></td><td><span>自动（随下卧层类型）</span></td><td><span>单面排水</span></td><td><span>由「下卧层类型」自动决定，不可手选：不透气（水）层 → 单面 <i>H</i>=<i>H</i><sub>0</sub>；透气（水）层 → 双面 <i>H</i>=<i>H</i><sub>0</sub>/2。§4.7.1 只定义 <i>H</i>=单面排水土层厚度或双面排水土层厚度的 1/2，单双面判别属工程判断，上述对应关系为本工具约定</span></td></tr>
+        <tr><td><span>下卧层类型</span></td><td><span>不透水（气）层</span></td><td><span>不透水（气）层</span></td><td><span>按勘察报告下卧层透水性判定：不透水（气）层 → 单面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5；透水（气）层 → 双面排水、<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>−0.5（§4.3.3 第5款）</span></td></tr>
+        <tr><td><span>排水条件</span></td><td><span>自动（随下卧层类型）</span></td><td><span>单面排水</span></td><td><span>由「下卧层类型」自动决定，不可手选：不透水（气）层 → 单面 <i>H</i>=<i>H</i><sub>0</sub>；透水（气）层 → 双面 <i>H</i>=<i>H</i><sub>0</sub>/2。§4.7.1 只定义 <i>H</i>=单面排水土层厚度或双面排水土层厚度的 1/2，单双面判别属工程判断，上述对应关系为本工具约定</span></td></tr>
         <tr><td><span>水平渗透系数 <i>k<sub>h</sub></i></span></td><td><span>空</span></td><td><span>6×10⁻⁸ cm/s</span></td><td><span>应由水平渗透试验确定（§4.7.2），或现场抽水/注水试验</span></td></tr>
         <tr><td><span>竖向渗透系数 <i>k<sub>v</sub></i></span></td><td><span>隐藏</span></td><td><span>隐藏</span></td><td><span>仅“自动换算”时出现且必填；竖向渗透试验（§3.0.5 第1款），只用于换算 <i>C<sub>v</sub></i>，不进间距公式（§4.7.1、§4.7.2 均不含 <i>k<sub>v</sub></i>）</span></td></tr>
         <tr><td><span>初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i></span></td><td><span>隐藏</span></td><td><span>隐藏</span></td><td><span>仅“自动换算”时出现且必填；常规固结试验 e-p 曲线（孔隙比见 §3.0.5 第1款、压缩系数见第2款），用于 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub>γ<sub>w</sub></i>) 换算，属通用土力学关系，非本规范条文</span></td></tr>
@@ -961,7 +961,7 @@ function refsCard(){
         <tr><td><span>灵敏度 <i>S<sub>t</sub></i></span></td><td><span>空</span></td><td><span>3.5（模拟勘察值）</span></td><td><span>十字板剪切试验（§3.0.4 第5款），规范不给定值；判定是否计井阻涂抹并内插 <i>s</i>，自身不直接进公式</span></td></tr>
         <tr><td><span>涂抹比 <i>s</i></span></td><td><span>2.50（手动）</span></td><td><span>2.25（内插）</span></td><td><span>§4.7.2 区间 2.0~3.0；<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（工程内插，非规范原文）</span></td></tr>
         <tr><td><span>涂抹区渗透 <i>k<sub>s</sub></i></span></td><td><span><i>k<sub>h</sub></i>/4</span></td><td><span><i>k<sub>h</sub></i>/4</span></td><td><span>§4.7.2 规定 <i>k<sub>s</sub></i>=(1/5~1/3)<i>k<sub>h</sub></i>；下拉可 1/3、1/4、1/5，默认取 1/4（落在区间内，供试算对比）</span></td></tr>
-        <tr><td><span>打设深度 <i>L</i></span></td><td><span>自动（随 H′、H₀、下卧层类型）</span></td><td><span>20 m</span></td><td><span>自动确定：<i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5（不透气（水）层）或 <i>H</i>′+<i>H</i><sub>0</sub>−0.5（透气（水）层），<b>±0.5 m 为本工具的封闭／避让做法</b>；§4.3.3 第5款只规定宜穿透软土层、不应进入下卧透气（水）层、末端距透气（水）层顶≥0.5 m、不宜大于 25 m</span></td></tr>
+        <tr><td><span>打设深度 <i>L</i></span></td><td><span>自动（随 H′、H₀、下卧层类型）</span></td><td><span>20 m</span></td><td><span>自动确定：下卧不透水时 <i>L</i>=<i>H</i>′+<i>H</i><sub>0</sub>+0.5，下卧透水时 <i>H</i>′+<i>H</i><sub>0</sub>−0.5，<b>±0.5 m 为本工具的封闭／避让做法</b>；§4.3.3 第5款只规定宜穿透软土层、不应进入下卧透水（气）层、末端距透水（气）层顶≥0.5 m、不宜大于 25 m</span></td></tr>
         <tr><td><span>型号与断面 <i>b</i>×<i>δ</i>、<i>q<sub>w</sub></i></span></td><td><span>待定（随 H′、H0 自动判定）</span></td><td><span>B 型 100×4.0，25</span></td><td><span>按 <i>L</i>=20 m 判为 B 型（打设深度 ≤25 m），取该型下限：宽 100、厚 4.0、<i>q<sub>w</sub></i> 25（表 7.1.2-1）</span></td></tr>
         <tr><td><span>预压工期 <i>t</i></span></td><td><span>空</span></td><td><span>120 d</span></td><td><span>设计要求；满载抽真空不宜少于 90 d（§5.8.2 第4款）；浅层加固 45 d、沉降速率判据 3.0 mm/d（§5.8.1）</span></td></tr>
         <tr><td><span>要求总固结度 <i>Ū<sub>rz</sub></i></span></td><td><span>空</span></td><td><span>90%</span></td><td><span>设计要求；规范卸载判据为推算固结度不小于 85%（§5.8.2 第1款），算例从严取 90%</span></td></tr>
@@ -1127,7 +1127,7 @@ function buildSheet(){
   L.push('1.2 土层与固结参数');
   L.push(kv('上覆层厚度 H′',Number.isFinite(i.Hp)?nf(i.Hp/100,2)+' m':'未填（按 0 计）'));
   L.push(kv('软土层厚度 H_0',nf(i.H0/100,2)+' m'));
-  L.push(kv('下卧层类型',(i.doubleDrain?'透气（水）层':'不透气（水）层')+'　（按勘察报告下卧层透水性判定；规范原文作「透水（气）层」）'));
+  L.push(kv('下卧层类型',(i.doubleDrain?'透水（气）层':'不透水（气）层')+'　（按勘察报告下卧层透水性判定）'));
   L.push(kv('计算用排水厚度 H',(i.doubleDrain?'双面排水，H = H_0/2':'单面排水，H = H_0')+' = '+nf(p.H/100,2)+' m'));
   L.push(kv('水平渗透系数 k_h',sci(i.kh)+' cm/s'));
   L.push(kv('涂抹区渗透 k_s','k_h/'+nf(1/(i.ks/i.kh),2).replace(/0+$/,'').replace(/\.$/,'')+' = '+sci(i.ks)+' cm/s　（§4.7.2 取 (1/5~1/3)k_h）'));
@@ -1140,7 +1140,7 @@ function buildSheet(){
   L.push(kv('C_v',sci(i.Cv)+' cm²/s'));
   L.push(kv('灵敏度 S_t',stTxt+'　（十字板剪切试验，§3.0.4 第5款）'));
   L.push('1.3 设计条件');
-  L.push(kv('打设深度 L',nf(i.L/100,2)+' m　（按 H′+H_0'+(i.doubleDrain?'−0.5':'+0.5')+' 自动确定'+(Number.isFinite(i.Hp)?'':'，H′ 未填按 0 计')+'；±0.5 m 为本工具约定，规范要求宜穿透软土层、不应进入下卧透气（水）层、末端距顶不小于 0.5 m，且不宜大于 25 m，§4.3.3 第5款）'));
+  L.push(kv('打设深度 L',nf(i.L/100,2)+' m　（按 H′+H_0'+(i.doubleDrain?'−0.5':'+0.5')+' 自动确定'+(Number.isFinite(i.Hp)?'':'，H′ 未填按 0 计')+'；±0.5 m 为本工具约定，规范要求宜穿透软土层、不应进入下卧透水（气）层、末端距透水（气）层顶不应小于 0.5 m，且不宜大于 25 m，§4.3.3 第5款）'));
   L.push(kv('预压工期 t',nf(i.t,0)+' d'));
   L.push(kv('要求总固结度 Ū_rz',nf(i.U*100,0)+' %'));
   L.push(kv('平面布置',(i.layout==='tri'?'正三角形':'正方形')+'，换算系数 α₁ = '+A1[i.layout]));
@@ -1226,9 +1226,9 @@ function buildSheet(){
   chk.push([(!needFR2)||(i.useWell&&i.useSmear),needFR2
     ? '按 §4.7.2 应计入井阻与涂抹（'+[stKnown2?('S_t = '+nf(i.St,1)+(i.St>2?' > 2':'')):'S_t 未填（按最不利）',(d/100<1.0?'间距 < 1.0 m':'') ,(i.L/100>20?'深度 > 20 m':'')].filter(Boolean).join('、')+'），当前'+(i.useWell&&i.useSmear?'已计入':'未全部计入，结果偏不安全')
     : '未触发 §4.7.2 的强制条件'+(i.useWell&&i.useSmear?'；当前仍计入井阻与涂抹，结果偏保守':'')]);
-  chk.push([true,'排水条件按'+(i.doubleDrain?'双面':'单面')+'排水计（H = H0'+(i.doubleDrain?'/2':'')+'，§4.7.1）'+(i.doubleDrain?'，须有下卧透气（水）层的勘察依据':'')]);
+  chk.push([true,'排水条件按'+(i.doubleDrain?'双面':'单面')+'排水计（H = H0'+(i.doubleDrain?'/2':'')+'，§4.7.1）'+(i.doubleDrain?'，须有下卧透水（气）层的勘察依据':'')]);
   chk.forEach(c=>L.push('  '+(c[0]?'[ 符合 ] ':'[ 注意 ] ')+c[1]));
-  L.push('  [ 须核 ] 竖向排水体穿透软土层、不进入下卧透气（水）层，末端距透气（水）层顶不小于 0.5 m（§4.3.3 第5款）');
+  L.push('  [ 须核 ] 竖向排水体穿透软土层、不进入下卧透水（气）层，末端距透水（气）层顶不应小于 0.5 m（§4.3.3 第5款）');
   L.push('');
 
   L.push('六、不同间距的固结效果对照（'+nf(i.t,0)+' d）');
