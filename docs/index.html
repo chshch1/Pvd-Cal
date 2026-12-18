@@ -154,7 +154,7 @@ details summary::-webkit-details-marker{display:none}
 details summary::before{content:"▸";display:inline-block;margin-right:6px;transition:.15s}
 details[open] summary::before{transform:rotate(90deg)}
 details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
-.figs{display:flex;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+.figs{display:flex;justify-content:center;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
 .fig{flex:0 1 176px;max-width:196px;background:#fafcfe;border:1px solid var(--line);border-radius:10px;padding:8px 8px 6px;text-align:center}
 .fig svg{display:block;width:100%;height:auto}
 .fig span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
@@ -985,22 +985,7 @@ function refsCard(){
     </div>
   </details>
 
-  <details>
-    <summary>排水板型号与检验指标（§7.1.2 表 7.1.2-1）</summary>
-    <div class="body">
-      <table class="tbl" style="margin:4px 0 8px">
-        <tr><th>项目</th><th>A 型</th><th>B 型</th><th>C 型</th></tr>
-        <tr><td><span>打设深度 (m)</span></td><td><span>≤15</span></td><td><span>≤25</span></td><td><span>≤35</span></td></tr>
-        <tr><td><span>宽度 (mm)</span></td><td colspan="3"><span>100±2（不含特殊型号窄板）</span></td></tr>
-        <tr><td><span>厚度 (mm)</span></td><td><span>≥3.5</span></td><td><span>≥4.0</span></td><td><span>≥4.5</span></td></tr>
-        <tr><td><span>纵向通水量 (cm³/s)</span></td><td><span>≥15</span></td><td><span>≥25</span></td><td><span>≥40</span></td></tr>
-        <tr><td><span>抗拉强度 (kN/10cm)</span></td><td><span>≥1.0</span></td><td><span>≥1.3</span></td><td><span>≥1.5</span></td></tr>
-      </table>
-      <p>纵向通水量为侧压力 350 kPa 下的指标；滤膜渗透系数应 ≥5×10⁻⁴ cm/s（浸泡 24 h），等效孔径（O95）应 &lt;0.075 mm；滤膜抗拉强度干态 ≥15/25/30 N/cm、湿态 ≥10/20/25 N/cm。</p>
-      <p>选型原则：<b>按打设深度选型</b>，再由型号确定宽度、厚度与通水量的下限；本工具按型号下限取值参与计算——厚度取下限使 <i>d<sub>w</sub></i> 偏小、通水量取下限使 <i>F<sub>r</sub></i> 偏大，两者都使算出的间距偏保守。</p>
-      <p class="muted">注意：§4.3.3 第5款另有“竖向排水体深度不宜大于 25 m”的工艺建议，与 C 型的 ≤35 m 并不冲突——前者是真空度衰减经验，后者是材料能力上限，取用时宜同时满足。</p>
-    </div>
-  </details>
+
 
   
 
