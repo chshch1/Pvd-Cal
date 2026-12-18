@@ -227,18 +227,6 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="f"><label>工程名称</label><input type="text" id="proj" spellcheck="false" value="" placeholder="如××软基处理工程" autocomplete="off" title="印入计算书首部，并作为参数文件的默认文件名" style="width:100%"></div>
     <div class="f"><label>加固面积 <i>A</i></label><span class="one"><input type="number" id="area" value="10000" step="500"><b>m²</b></span></div>
 
-    <div class="grp">塑料排水板（按打设深度选型，§7.1.2）</div>
-<div class="f"><label>打设深度 <i>L</i></label><span class="one"><input type="number" id="L" value="" step="0.5" placeholder="如 19.5"><b>m</b></span></div>
-    <div class="f"><label>排水板型号<span class="qa"><button type="button" class="qbtn" data-pop="popBoard" aria-label="型号判定说明">?</button><div class="pop" id="popBoard"></div></span></label><span><select id="boardType">
-      <option value="pending" selected>待定（填 L 后判定）</option>
-      <option value="A">A 型（L≤15 m）</option>
-      <option value="B">B 型（L≤25 m）</option>
-      <option value="C">C 型（L≤35 m）</option>
-      <option value="custom">自定义（非标）</option>
-    </select></span></div>
-    <div class="f"><label>宽度 <i>b</i></label><span class="one"><input type="number" id="b" value="100" step="1" disabled><b>mm</b></span></div>
-    <div class="f"><label>厚度 <i>δ</i></label><span class="one"><input type="number" id="delta" value="4.0" step="0.1" disabled><b>mm</b></span></div>
-    <div class="f"><label>纵向通水量 <i>q<sub>w</sub></i></label><span class="one"><input type="number" id="qw" value="25" step="1" disabled><b>cm³/s</b></span></div>
     
     <div class="grp">地基土</div>
     <div class="f"><label>水平渗透系数 <i>k<sub>h</sub></i></label><span class="dual"><input type="number" id="kh" value="" step="1e-8" placeholder="勘察取值"><select id="khU"><option value="cm/s">cm/s</option><option value="m/s">m/s</option></select></span></div>
@@ -254,6 +242,19 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="f"><label>灵敏度 <i>S<sub>t</sub></i><span class="qa"><button type="button" class="qbtn" data-pop="popSt" aria-label="灵敏度说明">?</button><div class="pop" id="popSt"><b>取值依据</b>：原状土与重塑土的强度、灵敏度应采用十字板剪切试验确定（§3.0.4 第5款），规范不给定值，本工具不预设。<br><b>用途</b>：判定是否须计入井阻与涂抹（<i>S<sub>t</sub></i>&gt;2 时应计入），并据以内插涂抹比 <i>s</i>——故经 <i>s</i> 间接影响间距；<i>S<sub>t</sub></i> 自身不直接进入公式。<br>留空时按最不利情形计（即计入井阻与涂抹），但涂抹比 <i>s</i> 仍取区间中值 2.5，非最不利值。</div></span></label><span class="one"><input type="number" id="St" value="" step="0.1" placeholder="勘察取值"><b>—</b></span></div>
     <div class="f"><label>涂抹比 <i>s</i><span class="qa"><button type="button" class="qbtn" data-pop="popS" aria-label="涂抹比说明">?</button><div class="pop" id="popS"><b>§4.7.2</b>：<i>s</i> 取 2.0~3.0，对中等灵敏度土取低值、高灵敏度土取高值。<br><b>本工具取值</b>：按 <i>S<sub>t</sub></i> 内插——<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（属工程内插，非规范原文）；<i>S<sub>t</sub></i> 未填时取区间中值 2.5，此时右侧按「手动」计（该值系工具默认，非规范定值）。<br>也可直接改写 <i>s</i>，改后同样标「手动」，填入或改动灵敏度即恢复「内插」。</div></span></label><span class="one"><input type="number" id="s" value="2.5" step="0.05"><b id="sMode">内插</b></span></div>
     <p class="hint" id="sHint"></p>
+    <div class="grp">塑料排水板（按打设深度选型，§7.1.2）</div>
+<div class="f"><label>打设深度 <i>L</i></label><span class="one"><input type="number" id="L" value="" step="0.5" placeholder="如 19.5"><b>m</b></span></div>
+    <div class="f"><label>排水板型号<span class="qa"><button type="button" class="qbtn" data-pop="popBoard" aria-label="型号判定说明">?</button><div class="pop" id="popBoard"></div></span></label><span><select id="boardType">
+      <option value="pending" selected>待定（填 L 后判定）</option>
+      <option value="A">A 型（L≤15 m）</option>
+      <option value="B">B 型（L≤25 m）</option>
+      <option value="C">C 型（L≤35 m）</option>
+      <option value="custom">自定义（非标）</option>
+    </select></span></div>
+    <div class="f"><label>宽度 <i>b</i></label><span class="one"><input type="number" id="b" value="100" step="1" disabled><b>mm</b></span></div>
+    <div class="f"><label>厚度 <i>δ</i></label><span class="one"><input type="number" id="delta" value="4.0" step="0.1" disabled><b>mm</b></span></div>
+    <div class="f"><label>纵向通水量 <i>q<sub>w</sub></i></label><span class="one"><input type="number" id="qw" value="25" step="1" disabled><b>cm³/s</b></span></div>
+
 
     <div class="grp">设计条件</div>
     <div class="f"><label>预压工期 <i>t</i></label><span class="one"><input type="number" id="t" value="" step="5" placeholder="设计工期"><b>d</b></span></div>
