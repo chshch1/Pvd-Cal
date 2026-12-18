@@ -800,7 +800,7 @@ function renderCore(){
     </p>
   </div>`;
 
-  $('out').innerHTML = hero + checks + curveCard(i,p,dSug,tSug) + detail + sensTable(i,p,dSug,d) + compare;
+  $('out').innerHTML = hero + checks + detail + sensTable(i,p,dSug,d) + curveCard(i,p,dSug,tSug) + compare;
 }
 
 /* 间距对照表 */
@@ -847,7 +847,7 @@ function curveCard(i,p,dUse,tReq){
     : '按建议间距 '+nf(dUse/100,2)+' m：'+tEnd+' d 内仍达不到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'%（'+nf(i.t,0)+' d 时 '+nf(uNow,1)+'%），须延长工期或复核间距与土层参数。';
   return `
   <div class="card curveCard">
-    <h2>固结度随时间的增长</h2>
+    <h2>固结度随时间的增长曲线</h2>
     <p class="note">${note}${i.radialOnly?'　直排式仅计径向固结。':''}${u0>0.5?`　纵轴扣除 <i>t</i>=0 处首项截断偏移 ${nf(u0,1)}%，曲线自 0 起；标注数值仍为公式原值。`:''}</p>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="总固结度随时间增长曲线">
       <defs><linearGradient id="uGrad" x1="0" y1="0" x2="0" y2="1">
