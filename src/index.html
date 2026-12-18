@@ -250,7 +250,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="f"><label>涂抹比 <i>s</i><span class="qa"><button type="button" class="qbtn" data-pop="popS" aria-label="涂抹比说明">?</button><div class="pop" id="popS"><b>§4.7.2</b>：<i>s</i> 取 2.0~3.0，对中等灵敏度土取低值、高灵敏度土取高值。<br><b>本工具取值</b>：按 <i>S<sub>t</sub></i> 内插——<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（属工程内插，非规范原文）；<i>S<sub>t</sub></i> 未填时取区间中值 2.5，此时右侧按「手动」计（该值系工具默认，非规范定值）。<br>也可直接改写 <i>s</i>，改后同样标「手动」，填入或改动灵敏度即恢复「内插」。</div></span></label><span class="one"><input type="number" id="s" value="2.5" step="0.05"><b id="sMode">内插</b></span></div>
     <p class="hint" id="sHint"></p>
     <div class="grp">塑料排水板（按打设深度选型，§7.1.2）</div>
-<div class="f"><label>打设深度 <i>L</i><span class="qa"><button type="button" class="qbtn" data-pop="popL" aria-label="打设深度说明">?</button><div class="pop" id="popL"><b>自动确定</b>（不由手工输入）：按 §4.3.3 第5款，排水板宜穿透软土层、不应进入下卧透水（气）层。<br>· 下卧为不透气（水）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> + 0.5 m<br>· 下卧为透气（水）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> − 0.5 m<br>改上覆层厚度、软土层厚度或下卧层类型时本值随之更新，型号与 <i>F<sub>r</sub></i> 同步重算。</div></span></label><span class="one"><input type="number" id="L" value="" readonly placeholder="由 H′+H₀±0.5 自动"><b>m</b></span></div>
+<div class="f"><label>打设深度 <i>L</i><span class="qa"><button type="button" class="qbtn" data-pop="popL" aria-label="打设深度说明">?</button><div class="pop" id="popL"><b>自动确定</b>（不由手工输入）：按 §4.3.3 第5款，排水板宜穿透软土层、不应进入下卧透水（气）层。<br>· 下卧为不透气（水）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> + 0.5 m<br>· 下卧为透气（水）层：<i>L</i> = <i>H</i>′ + <i>H</i><sub>0</sub> − 0.5 m<br>改上覆层厚度、软土层厚度或下卧层类型时本值随之更新，型号与 <i>F<sub>r</sub></i> 同步重算。</div></span></label><span class="one"><input type="number" id="L" value="" readonly placeholder="由 H′+H₀±0.5 自动计算"><b>m</b></span></div>
     <div class="f"><label>排水板型号<span class="qa"><button type="button" class="qbtn" data-pop="popBoard" aria-label="型号判定说明">?</button><div class="pop" id="popBoard"></div></span></label><span><select id="boardType">
       <option value="pending" selected>待定（填 L 后判定）</option>
       <option value="A">A 型（L≤15 m）</option>
@@ -476,7 +476,7 @@ function syncConsol(){
   ec.value=isFinite(Ch)?Ch.toExponential(2):'';
   ev.value=isFinite(Cv)?Cv.toExponential(2):'';
   if(sum) sum.innerHTML=(isFinite(Ch)||isFinite(Cv))
-    ? `换算结果：<i>C<sub>h</sub></i> = ${isFinite(Ch)?sci(Ch):'—'}、<i>C<sub>v</sub></i> = ${isFinite(Cv)?sci(Cv):'—'} cm²/s（由 <i>k<sub>h</sub></i>、<i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i> 自动换算，两栏已隐藏）`
+    ? `换算结果：<i>C<sub>h</sub></i> = ${isFinite(Ch)?sci(Ch):'—'}、<i>C<sub>v</sub></i> = ${isFinite(Cv)?sci(Cv):'—'} cm²/s`
     : '待换算：请填入 <i>k<sub>h</sub></i>、<i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i>';
   h.innerHTML=(isFinite(Ch)||isFinite(Cv))
     ? `按 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub></i>·<i>γ<sub>w</sub></i>)、<i>γ<sub>w</sub></i>=9.81 kN/m³ 算得 <i>C<sub>h</sub></i>=${isFinite(Ch)?sci(Ch):'—'}、<i>C<sub>v</sub></i>=${isFinite(Cv)?sci(Cv):'—'} cm²/s（灰底为算得值，不可直接改）。换算式为通用土力学关系，非规范条文；规范首选负压作用下固结试验值，无试验条件时才按正压值 1.5~2.0 倍取用（§4.3.3 第3款）`
