@@ -897,8 +897,8 @@ function refsCard(){
         <tr><td><span>竖向渗透系数 <i>k<sub>v</sub></i></span></td><td><span>隐藏</span></td><td><span>隐藏</span></td><td><span>仅“自动换算”时出现且必填；竖向渗透试验（§3.0.5 第1款），只用于换算 <i>C<sub>v</sub></i>，不进间距公式（§4.7.1、§4.7.2 均不含 <i>k<sub>v</sub></i>）</span></td></tr>
         <tr><td><span>初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i></span></td><td><span>隐藏</span></td><td><span>隐藏</span></td><td><span>仅“自动换算”时出现且必填；常规固结试验 e-p 曲线（§3.0.5 第2款），用于 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub>γ<sub>w</sub></i>) 换算，属通用土力学关系，非本规范条文</span></td></tr>
         <tr><td><span>固结系数取值方式</span></td><td><span>手工填写</span></td><td><span>手工填写</span></td><td><span>手工：直接取负压作用下固结试验值（§4.3.3 第3款、§4.7.1；无试验条件取正压值 1.5~2.0 倍）；自动：按 <i>C</i>=<i>k</i>(1+<i>e</i><sub>0</sub>)/(<i>a<sub>v</sub>γ<sub>w</sub></i>) 由 <i>k</i> 换算，需另填 <i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i></span></td></tr>
-        <tr><td><span>水平固结系数 <i>C<sub>h</sub></i></span></td><td><span>空（手工填）</span></td><td><span>1.73×10⁻³ cm²/s</span></td><td><span>水平向宜用 CPTU 测定（§3.0.4 第4款）；应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款）</span></td></tr>
-        <tr><td><span>竖向固结系数 <i>C<sub>v</sub></i></span></td><td><span>空（手工填）</span></td><td><span>5.78×10⁻⁴ cm²/s</span></td><td><span>宜用室内固结试验（§3.0.4 第4款）；取值口径同 <i>C<sub>h</sub></i>（负压试验值，或正压值的 1.5~2.0 倍）</span></td></tr>
+        <tr><td><span>水平固结系数 <i>C<sub>h</sub></i></span></td><td><span>空（手工填）</span></td><td><span>1.76×10⁻³ cm²/s</span></td><td><span>水平向宜用 CPTU 测定（§3.0.4 第4款）；应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款）</span></td></tr>
+        <tr><td><span>竖向固结系数 <i>C<sub>v</sub></i></span></td><td><span>空（手工填）</span></td><td><span>5.73×10⁻⁴ cm²/s</span></td><td><span>宜用室内固结试验（§3.0.4 第4款）；取值口径同 <i>C<sub>h</sub></i>（负压试验值，或正压值的 1.5~2.0 倍）</span></td></tr>
         <tr><td><span>预压工期 <i>t</i></span></td><td><span>空</span></td><td><span>120 d</span></td><td><span>设计要求</span></td></tr>
         <tr><td><span>要求总固结度 <i>Ū<sub>rz</sub></i></span></td><td><span>空</span></td><td><span>85%</span></td><td><span>设计要求；规范卸载判据为推算固结度不小于 85%（§5.8.2 第1款），算例取该值</span></td></tr>
         <tr><td><span>灵敏度 <i>S<sub>t</sub></i></span></td><td><span>空</span></td><td><span>3.5（模拟勘察值）</span></td><td><span>十字板剪切试验（§3.0.4 第5款），规范不给定值；判定是否计井阻涂抹并内插 <i>s</i>，自身不直接进公式</span></td></tr>
@@ -926,7 +926,7 @@ function refsCard(){
 /* =========================================================
    交互
    ========================================================= */
-const DEMO={b:'100',delta:'4.0',qw:'25',L:'20',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.0',Ch:'1.73e-3',Cv:'5.78e-4',
+const DEMO={b:'100',delta:'4.0',qw:'25',L:'20',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.0',Ch:'1.76e-3',Cv:'5.73e-4',
   H0:'14',t:'120',U:'85',alpha:'1.0',St:'3.5',area:'10000'};
 
 const BOARD={A:{t:3.5,q:15,lim:15},B:{t:4.0,q:25,lim:25},C:{t:4.5,q:40,lim:35}};
