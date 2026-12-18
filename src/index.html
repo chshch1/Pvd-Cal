@@ -549,7 +549,6 @@ function renderCore(){
   const pend=$('boardType').value==='pending';
   if(!(i.delta>0)&&!pend)bad.push('排水板厚度 <i>δ</i>');
   if(!(i.qw>0)&&!pend)bad.push('纵向通水量 <i>q<sub>w</sub></i>');
-  if(!(i.L>0))bad.push('打设深度 <i>L</i>');
   if(!(i.kh>0))bad.push('水平渗透系数 <i>k<sub>h</sub></i>');
   if(!(i.s>=1))bad.push('涂抹比 <i>s</i>');
   if(i.cAuto){
@@ -570,6 +569,7 @@ function renderCore(){
       : '如缺少 <i>C<sub>h</sub></i>、<i>C<sub>v</sub></i> 参数，可将“固结系数取值”改为“自动换算”（<i>C<sub>h</sub></i> 由 <i>k<sub>h</sub></i>、<i>C<sub>v</sub></i> 由 <i>k<sub>v</sub></i> 换算），并输入竖向渗透系数 <i>k<sub>v</sub></i>、初始孔隙比 <i>e</i><sub>0</sub>、压缩系数 <i>a<sub>v</sub></i> 等参数。';
     $('out').innerHTML=`<div class="empty" style="padding-bottom:14px"><b>待输入计算参数</b>
       <p>还需填写：<span class="miss">${bad.join('、')}</span></p>
+      <p class="tip" style="margin-top:2px">打设深度 <i>L</i> 无需填写，由 <i>H</i>′、<i>H</i><sub>0</sub> 与下卧层类型自动计算（<i>L</i> = <i>H</i>′+<i>H</i><sub>0</sub>±0.5，见左栏）。</p>
       <p class="tip" style="margin-top:2px;color:#2f6b84">${hintC}</p>
       <p class="tip">参数填齐后自动出结果，全部结果随输入即时重算。想先看演示，点右上角「算例」载入一组模拟参数。</p></div>
       <div class="card" style="margin-top:8px">
@@ -976,7 +976,7 @@ function applyStrata(){
   $('drain').value = per ? 'double' : 'single';
   const ok=Number.isFinite(h0)&&h0>0&&hP>=0;
   $('L').value = ok ? (hP+h0+(per?-0.5:0.5)).toFixed(2) : '';
-  if(ok) applyLtoType();
+  if(ok) applyLtoType(); else render();
 }
 
 function applyLtoType(){
@@ -1418,6 +1418,7 @@ document.querySelectorAll('header .right button, .modal .mf button, button.qbtn'
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'||e.keyCode===27) hideAbout(); });
 applyStToS();
 applyStrata();
+render();
 </script>
 </body>
 </html>
