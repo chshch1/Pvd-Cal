@@ -900,7 +900,7 @@ function refsCard(){
         <tr><td><span>水平固结系数 <i>C<sub>h</sub></i></span></td><td><span>空（手工填）</span></td><td><span>1.76×10⁻³ cm²/s</span></td><td><span>水平向宜用 CPTU 测定（§3.0.4 第4款）；应取负压作用下固结试验值，无试验条件时取正压值的 1.5~2.0 倍（§4.3.3 第3款）</span></td></tr>
         <tr><td><span>竖向固结系数 <i>C<sub>v</sub></i></span></td><td><span>空（手工填）</span></td><td><span>5.73×10⁻⁴ cm²/s</span></td><td><span>宜用室内固结试验（§3.0.4 第4款）；取值口径同 <i>C<sub>h</sub></i>（负压试验值，或正压值的 1.5~2.0 倍）</span></td></tr>
         <tr><td><span>预压工期 <i>t</i></span></td><td><span>空</span></td><td><span>120 d</span></td><td><span>设计要求</span></td></tr>
-        <tr><td><span>要求总固结度 <i>Ū<sub>rz</sub></i></span></td><td><span>空</span></td><td><span>85%</span></td><td><span>设计要求；规范卸载判据为推算固结度不小于 85%（§5.8.2 第1款），算例取该值</span></td></tr>
+        <tr><td><span>要求总固结度 <i>Ū<sub>rz</sub></i></span></td><td><span>空</span></td><td><span>90%</span></td><td><span>设计要求；规范卸载判据为推算固结度不小于 85%（§5.8.2 第1款），算例从严取 90%</span></td></tr>
         <tr><td><span>灵敏度 <i>S<sub>t</sub></i></span></td><td><span>空</span></td><td><span>3.5（模拟勘察值）</span></td><td><span>十字板剪切试验（§3.0.4 第5款），规范不给定值；判定是否计井阻涂抹并内插 <i>s</i>，自身不直接进公式</span></td></tr>
         <tr><td><span>涂抹比 <i>s</i></span></td><td><span>2.50（手动）</span></td><td><span>2.25（内插）</span></td><td><span>§4.7.2 区间 2.0~3.0；<i>S<sub>t</sub></i>≤2 取 2.0、≥8 取 3.0、其间线性内插（工程内插，非规范原文）</span></td></tr>
         <tr><td><span>涂抹区渗透 <i>k<sub>s</sub></i></span></td><td><span><i>k<sub>h</sub></i>/4</span></td><td><span><i>k<sub>h</sub></i>/4</span></td><td><span>§4.7.2 规定 <i>k<sub>s</sub></i>=(1/5~1/3)<i>k<sub>h</sub></i>；下拉可 1/3、1/4、1/5，默认取 1/4（落在区间内，供试算对比）</span></td></tr>
@@ -927,7 +927,7 @@ function refsCard(){
    交互
    ========================================================= */
 const DEMO={b:'100',delta:'4.0',qw:'25',L:'20',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.0',Ch:'1.76e-3',Cv:'5.73e-4',
-  H0:'14',t:'120',U:'85',alpha:'1.0',St:'3.5',area:'10000'};
+  H0:'14',t:'120',U:'90',alpha:'1.0',St:'3.5',area:'10000'};
 
 const BOARD={A:{t:3.5,q:15,lim:15},B:{t:4.0,q:25,lim:25},C:{t:4.5,q:40,lim:35}};
 let btManual=false;
