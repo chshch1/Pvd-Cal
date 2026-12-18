@@ -569,8 +569,8 @@ function renderCore(){
   if(!(i.qw>0)&&!pend)bad.push('纵向通水量 <i>q<sub>w</sub></i>');
   if(!(i.t>0))bad.push('预压工期 <i>t</i>');
   if(!(i.U>0&&i.U<1)){
-    if($('U').value.trim()!=='')rng.push('要求总固结度 <i>Ū<sub>rz</sub></i>（应在 0~100% 之间）');
-    else bad.push('要求总固结度 <i>Ū<sub>rz</sub></i>');
+    if($('U').value.trim()!=='')rng.push('总固结度 <i>Ū<sub>rz</sub></i>（应在 0~100% 之间）');
+    else bad.push('总固结度 <i>Ū<sub>rz</sub></i>');
   }
   if(bad.length||rng.length){
     const hintC=i.cAuto
