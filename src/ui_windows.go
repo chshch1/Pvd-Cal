@@ -80,7 +80,8 @@ func runUI(url string, noopen bool) {
 		}
 		path, err := pickSavePath(name)
 		if err != nil {
-			return "ERR " + err.Error()
+			// 无 PowerShell 或脚本被组策略拦下：直接存到桌面，保证参数不丢
+			path = defaultSavePath(name)
 		}
 		if path == "" {
 			return "CANCEL"
@@ -187,17 +188,26 @@ $dlg.AddExtension = $true
 $dlg.OverwritePrompt = $true
 try { $dlg.InitialDirectory = [Environment]::GetFolderPath('Desktop') } catch {}
 if ($name -ne '') { $dlg.FileName = $name }
+$owner = New-Object System.Windows.Forms.Form
+$owner.TopMost = $true
+$owner.ShowInTaskbar = $false
+$owner.FormBorderStyle = 'None'
+$owner.Opacity = 0
+$owner.StartPosition = 'CenterScreen'
+$owner.Size = New-Object System.Drawing.Size(1, 1)
+$owner.Show()
 $enc = New-Object System.Text.UTF8Encoding($false)
-if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+if ($dlg.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) {
   [System.IO.File]::WriteAllText($env:VPS_OUT, $dlg.FileName, $enc)
 } else {
   [System.IO.File]::WriteAllText($env:VPS_OUT, 'CANCEL', $enc)
 }
+$owner.Close()
 `
 
 // pickSavePath 弹出另存为对话框；返回空字符串表示用户取消。
 func pickSavePath(name string) (string, error) {
-	dir, err := os.MkdirTemp("", "vpspacing")
+	dir, err := os.MkdirTemp("", "pvdcal")
 	if err != nil {
 		return "", err
 	}
@@ -229,4 +239,19 @@ func pickSavePath(name string) (string, error) {
 		return "", nil
 	}
 	return p, nil
+}
+
+// defaultSavePath 无 PowerShell（或组策略禁用脚本）时兜底：直接落到桌面，再退回临时目录。
+func defaultSavePath(name string) string {
+	if h, err := os.UserHomeDir(); err == nil {
+		if d := filepath.Join(h, "Desktop"); dirExists(d) {
+			return filepath.Join(d, name)
+		}
+	}
+	return filepath.Join(os.TempDir(), name)
+}
+
+func dirExists(p string) bool {
+	st, err := os.Stat(p)
+	return err == nil && st.IsDir()
 }

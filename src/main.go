@@ -12,6 +12,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"os/exec"
 	"runtime"
@@ -48,6 +49,23 @@ func authed(r *http.Request) bool {
 		return true
 	}
 	return r.Header.Get("X-Token") == authTok
+}
+
+// sameOrigin 只接受本机回环来源：拦住浏览器里其他站点脚本的跨站调用。
+// 同源导航（直接打开页面）不带 Origin 头，视为通过。
+func sameOrigin(r *http.Request) bool {
+	o := r.Header.Get("Origin")
+	if o == "" {
+		return true
+	}
+	u, err := url.Parse(o)
+	if err != nil {
+		return false
+	}
+	if u.Scheme != "http" {
+		return false
+	}
+	return u.Hostname() == "127.0.0.1" || u.Hostname() == "localhost" || u.Hostname() == "[::1]"
 }
 
 func main() {
@@ -101,7 +119,7 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		_, _ = io.WriteString(w, "ok")
 	case "/bye":
-		if !authed(r) {
+		if !authed(r) || !sameOrigin(r) {
 			http.Error(w, "forbidden", http.StatusForbidden)
 			return
 		}
@@ -126,7 +144,7 @@ func handle(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		if !authed(r) {
+		if !authed(r) || !sameOrigin(r) {
 			http.Error(w, "forbidden", http.StatusForbidden)
 			return
 		}
