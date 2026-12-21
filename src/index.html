@@ -288,7 +288,7 @@ details .body{padding-top:8px;font-size:12.5px;color:#3d4d5c}
     <div class="mb">
       <div class="kv">
         <b>程序名称</b><span>真空预压塑料排水板间距计算</span>
-        <b>版本日期</b><span>v0.1.0（2026.12.18）</span>
+        <b>版本日期</b><span>v0.1.0（2026.12.21）</span>
         <b>适用范围</b><span>真空预压（含直排式）加固软土，塑料排水板正方形 / 正三角形布置的间距估算与复核</span>
         <b>计算依据</b><span>HG/T 20578—2026 §4.3.3、§4.7.1、§4.7.2、§7.1.2（表 7.1.2-1）、§3.0.4、§3.0.5、§4.1.6、§5.8.1、§5.8.2</span>
         <b>软件作者</b><span>CCGEC · chshch</span>
@@ -378,6 +378,8 @@ function bisect(f,lo,hi,iterMax){
   return mid;
 }
 function solveDe(p,U){
+  /* 参数不足以建立模型（空值→NaN）时单独标记，避免误报为「无解」 */
+  if(!(p.dw>0)||!(p.H>0)||!(p.Ch>0)||(!p.radialOnly&&!(p.Cv>0)))return{ok:false,reason:'invalid'};
   const t=p.t*86400;
   let Uz=null,UrNeed;
   if(p.radialOnly){UrNeed=U;}
@@ -558,12 +560,25 @@ addEventListener('load',()=>{
   setTimeout(fitSchedule,120); setTimeout(fitSchedule,600);
 });
 
-function render(){ const r=renderCore(); fitView(); return r; }
+function render(){
+  /* 全量重写 #out 会重置折叠块的展开状态，先记住再还原 */
+  const openKeys=[...document.querySelectorAll('#out details')].filter(d=>d.open)
+    .map(d=>{const s=d.querySelector('summary');return s?s.textContent.trim():''}).filter(Boolean);
+  const r=renderCore();
+  if(openKeys.length){
+    document.querySelectorAll('#out details').forEach(d=>{
+      const s=d.querySelector('summary');
+      if(s&&openKeys.includes(s.textContent.trim()))d.open=true;
+    });
+  }
+  fitView(); return r;
+}
 function renderCore(){
   syncConsol();
   const i=readInputs();
   const bad=[], rng=[];
   /* 顺序与左栏一致：地基土参数 → 塑料排水板 → 设计条件 */
+  if(!(i.area>0))bad.push('加固面积 <i>A</i>');
   if(Number.isFinite(i.Hp)&&i.Hp<0)rng.push('上覆层厚度 <i>H</i>′（应 ≥0）');
   if(!(i.H0>0))bad.push('软土层厚度 <i>H</i><sub>0</sub>');
   if(Number.isFinite(i.L)&&i.L<=0)rng.push('打设深度 <i>L</i>（<i>H</i>′+<i>H</i><sub>0</sub>±0.5 须大于 0，请核对 <i>H</i><sub>0</sub> 与下卧层类型）');
@@ -574,7 +589,7 @@ function renderCore(){
     if(!(i.av>0))bad.push('压缩系数 <i>a<sub>v</sub></i>');
   }else{
     if(!(i.Ch>0))bad.push('水平固结系数 <i>C<sub>h</sub></i>');
-    if(!(i.Cv>0))bad.push('竖向固结系数 <i>C<sub>v</sub></i>');
+    if(!(i.Cv>0)&&!i.radialOnly)bad.push('竖向固结系数 <i>C<sub>v</sub></i>');
   }
   if(!(i.s>=1)){
     if($('s').value.trim()!=='')rng.push('涂抹比 <i>s</i>（应 ≥1）');
@@ -589,6 +604,7 @@ function renderCore(){
     if($('U').value.trim()!=='')rng.push('总固结度 <i>Ū<sub>rz</sub></i>（应在 0~100% 之间）');
     else bad.push('总固结度 <i>Ū<sub>rz</sub></i>');
   }
+  if(!(i.alpha>0))bad.push('换算系数 <i>α</i>');
   if(bad.length||rng.length){
     const hintC=i.cAuto
       ? '如已有水平固结系数 <i>C<sub>h</sub></i>、竖向固结系数 <i>C<sub>v</sub></i> 试验数据，可将“固结系数取值”改为“手工填写”，无需输入 <i>k<sub>v</sub></i>、<i>e</i><sub>0</sub>、<i>a<sub>v</sub></i> 等参数。'
@@ -618,6 +634,8 @@ function renderCore(){
   if(!sol.ok){
     const msg = sol.reason==='vertical'
       ? '按现行参数，仅竖向排水固结 '+nf(sol.Uz*100,1)+'% 的固结度就已达到要求的 '+nf(i.U*100,1)+'%，间距不再由固结度控制。'
+      : sol.reason==='invalid'
+      ? '有参数未填或不是有效数值（换算系数 <i>α</i>、排水板断面参数、固结系数等），无法建立计算模型，请检查左栏标红项。'
       : '目标固结度与当前条件不匹配，无法反算间距，请核对固结度、工期与土层参数。';
     $('out').innerHTML='<div class="card"><h2>计算结果</h2><div class="note">'+msg+
       '<br>此时宜按 §4.3.3 第3款的区间取下限控制：规范区间 0.7~1.3 m，高灵敏度黏性土宜取小值（工程上常控制 0.7~1.0 m，属经验做法）。</div></div>'+
@@ -632,10 +650,8 @@ function renderCore(){
   let dSug=Math.floor(d/5)*5;
   if(dSug<70)dSug=70;
   const deSug=deOf(dSug,p.layout);
-  const nSug=deSug/p.dw;
   const USug=UOf(deSug,p.t*86400,p);
   const tSug=timeForTarget(dSug,p,i.U);
-  const dpct=Math.abs(d*10); // cm→mm
   const clamped=d<70;
   const aPer=i.layout==='tri'?Math.sqrt(3)/2*Math.pow(dSug/100,2):Math.pow(dSug/100,2);
   const cnt=Math.round(i.area/aPer);
@@ -661,7 +677,7 @@ function renderCore(){
   /* ---------- 校核 ---------- */
   const items=[];
   const inRange=d>=70&&d<=130;
-  const alphaBad=!(i.alpha>=0.75&&i.alpha<=1.0), smBad=!(i.s>=2.0&&i.s<=3.0);
+  const alphaBad=!(i.alpha>=0.75&&i.alpha<=1.0);
   const ah=$('aHint');
   ah.className=alphaBad?'hint bad':'hint';
   ah.style.display=alphaBad?'':'none';
@@ -832,7 +848,8 @@ function curveCard(i,p,dUse,tReq){
   const tgt=i.U*100, uNow=UOf(de,i.t*86400,p)*100;
   const span=Math.max(i.t*1.6, isFinite(tReq)?tReq*1.25:i.t*1.6, 30);
   const step=span<=120?15:span<=240?30:span<=600?60:120;
-  const tEnd=Math.min(1200, Math.ceil(span/step)*step);
+  let tEnd=Math.min(2400, Math.ceil(span/step)*step);
+  if(tEnd<i.t*1.05)tEnd=Math.ceil(i.t*1.05/step)*step;
   const N=96, pts=[];
   for(let k=0;k<=N;k++){const t=tEnd*k/N; pts.push([t,UOf(de,t*86400,p)*100]);}
   const W=640,H=252,L=46,R=16,T=16,B=32;
@@ -908,7 +925,7 @@ function sensTable(i,p,mark,dExact){
       <td><span>${Number.isFinite(tt)?nf(tt,0)+' d':'>60 a'}</span></td>
       <td><span>${flag}</span></td></tr>`;
   }
-  html+='</table><p class="txt muted" style="margin-top:8px">工期与间距近似成平方关系：间距缩小 20%，固结时间约缩短 36%。各点按 5 cm 网格独立计算：反算值 '+nf(dExact/100,3)+' m 恰好达标；按 0.1 m 分档取 '+nf(Math.ceil(dExact/5)*5/100,2)+' m 时固结度略低于目标值，故按 5 cm 档向下取整取 '+nf(mark/100,2)+' m 档。表中“—”以外的间距均落在 §4.3.3 第3款的 0.7~1.3 m 区间内，但只有固结度达到要求的才可用。</p></details>';
+  html+='</table><p class="txt muted" style="margin-top:8px">工期与间距近似成平方关系：间距缩小 20%，固结时间约缩短 36%。各点按 10 cm 步进取值：反算值 '+nf(dExact/100,3)+' m 恰好达标；按 5 cm 分档取 '+nf(Math.ceil(dExact/5)*5/100,2)+' m 时固结度略低于目标值，故按 5 cm 档向下取整取 '+nf(mark/100,2)+' m 档。表中“—”以外的间距均落在 §4.3.3 第3款的 0.7~1.3 m 区间内，但只有固结度达到要求的才可用。</p></details>';
   return html;
 }
 
@@ -1026,7 +1043,7 @@ function refsCard(){
 /* =========================================================
    交互
    ========================================================= */
-const DEMO={proj:'某真空预压工程',b:'100',delta:'4.0',qw:'25',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.0',Ch:'1.76e-3',Cv:'5.73e-4',
+const DEMO={proj:'某真空预压工程',b:'100',delta:'4.0',qw:'25',kh:'6e-8',kv:'2e-8',e0:'1.41',av:'0.85',s:'2.25',Ch:'1.76e-3',Cv:'5.73e-4',
   Hp:'5.5',H0:'14',sub:'imp',t:'120',U:'90',alpha:'0.85',St:'3.5',area:'10000'};
 
 const BOARD={A:{t:3.5,q:15,lim:15},B:{t:4.0,q:25,lim:25},C:{t:4.5,q:40,lim:35}};
@@ -1127,7 +1144,7 @@ function buildSheet(){
     }else{
       head.push('未得到有效解。','','原因：目标固结度与当前工期、土层参数不匹配，请核对固结度、工期与固结系数。');
     }
-    return head.join('\n').replace(/<[^>]*>/g,'');
+    return head.join('\n').replace(/<\/?(?:i|b|sub|sup|br|em|strong|span)[^>]*>/g,'');
   }
 
   const d=dOf(sol.de,p.layout);
@@ -1289,7 +1306,7 @@ function buildSheet(){
     const s5=(dcm>=70&&dcm<=130?'区间内':'区间外')+(dcm===dSug?'（建议取值）':'');
     L.push('  '+cell(s1,10)+cell(s2,10)+cell(s3,14)+cell(s4,16)+s5);
   });
-  L.push('  注：反算值 '+nf(d/100,3)+' m 恰好达到目标固结度；按 0.1 m 分档取 '+nf(Math.ceil(d/5)*5/100,2)+' m 时固结度略低于目标值，故按 5 cm 档向下取整取 '+nf(dSug/100,2)+' m。');
+  L.push('  注：反算值 '+nf(d/100,3)+' m 恰好达到目标固结度；按 5 cm 分档取 '+nf(Math.ceil(d/5)*5/100,2)+' m 时固结度略低于目标值，故按 5 cm 档向下取整取 '+nf(dSug/100,2)+' m。');
   L.push('');
 
   L.push('七、方案对比');
@@ -1310,7 +1327,7 @@ function buildSheet(){
   L.push('');
   L.push(HR);
   L.push('（计算书结束）');
-  return L.join('\n').replace(/<[^>]*>/g,'');
+  return L.join('\n').replace(/<\/?(?:i|b|sub|sup|br|em|strong|span)[^>]*>/g,'');
 }
 function stamp(){
   const d=new Date(), p=n=>String(n).padStart(2,'0');
