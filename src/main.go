@@ -65,7 +65,8 @@ func sameOrigin(r *http.Request) bool {
 	if u.Scheme != "http" {
 		return false
 	}
-	return u.Hostname() == "127.0.0.1" || u.Hostname() == "localhost" || u.Hostname() == "[::1]"
+	h := u.Hostname() // 注意：IPv6 字面量不带方括号
+	return h == "127.0.0.1" || h == "localhost" || h == "::1"
 }
 
 func main() {
@@ -138,29 +139,6 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		_, _ = w.Write(page())
-	case "/docx":
-		// 导出 Word：POST 计算书正文（纯文本），返回生成文件的绝对路径
-		if r.Method != http.MethodPost {
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-			return
-		}
-		if !authed(r) || !sameOrigin(r) {
-			http.Error(w, "forbidden", http.StatusForbidden)
-			return
-		}
-		body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
-			return
-		}
-		path, err := exportDocx(string(body))
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		if err != nil {
-			w.WriteHeader(http.StatusInternalServerError)
-			_, _ = io.WriteString(w, "ERR "+err.Error())
-			return
-		}
-		_, _ = io.WriteString(w, "OK "+path)
 	case "/favicon.ico":
 		w.WriteHeader(http.StatusNoContent)
 	default:

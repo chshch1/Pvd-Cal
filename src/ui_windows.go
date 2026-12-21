@@ -79,15 +79,20 @@ func runUI(url string, noopen bool) {
 			name = "真空预压间距参数_" + time.Now().Format("20060102_150405") + ".json"
 		}
 		path, err := pickSavePath(name)
+		auto := false
 		if err != nil {
 			// 无 PowerShell 或脚本被组策略拦下：直接存到桌面，保证参数不丢
 			path = defaultSavePath(name)
+			auto = true
 		}
 		if path == "" {
 			return "CANCEL"
 		}
 		if err := os.WriteFile(path, []byte(text), 0644); err != nil {
 			return "ERR " + err.Error()
+		}
+		if auto {
+			return "AUTO " + path
 		}
 		return "OK " + path
 	})

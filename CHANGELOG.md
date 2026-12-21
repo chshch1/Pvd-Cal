@@ -1,5 +1,13 @@
 # 更新日志 · Changelog
 
+## 2026-12-21 · 审计收口：IPv6 判断、UzOf 入测、遗留清理
+
+- `sameOrigin` 的 IPv6 判断修正：`url.Hostname()` 返回不带方括号的 `::1`，原写法恒为 false
+- `UzOf` 纳入自动化回归：新增 `uzof_test.js` 从 `index.html` 抽取真实实现，断言 `t=0 → 0`、10 个 Tv 点与精确级数差 <0.1pp（Tv≥0.2 段按首项式留 0.2pp 容差）、大 Tv 段与规范首项式一致、全程单调；由 `uzof_test.go` 在 `go test` 中调用（无 node 自动跳过）
+- 直排式计算书 `C_v` 由 `— cm²/s` 改为「不适用（直排式仅计径向固结）」
+- 删除无调用方的 `/docx` HTTP 端点（前端走 `goDoc` 本地绑定，`/bye` 之外的接口一律不再暴露）
+- 兜底保存返回 `AUTO <路径>`，前端 toast 明确提示「未找到系统另存为对话框，已自动保存至…」
+
 ## 2026-12-21 · 依赖与本机安全收口
 
 - `go.mod` 模块名 `vpspacing` → `pvdcal`，与仓库名 Pvd-Cal 对齐（临时目录前缀同步）
