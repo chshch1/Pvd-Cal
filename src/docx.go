@@ -1,8 +1,9 @@
 // 计算书 → Word(.docx) 导出
 // 纯标准库实现：把 buildSheet() 生成的纯文本计算书按规范体例重排为 docx：
-//   · 变量斜体（Times New Roman 斜体）、上下标还原（k_h → k 下标 h）
-//   · 公式独立成行、居中排版、右侧标注条文式号（如 4.7.1-4）
-//   · 参数条目用制表位对齐，对照表用三线表
+//
+//	· 变量斜体（Times New Roman 斜体）、上下标还原（k_h → k 下标 h）
+//	· 公式独立成行、居中排版、右侧标注条文式号（如 4.7.1-4）
+//	· 参数条目用制表位对齐，对照表用三线表
 package main
 
 import (
@@ -28,7 +29,7 @@ type runOpt struct {
 // ---------- 符号表：复合记号 → 主体 + 下标 ----------
 
 type sym struct {
-	raw string
+	raw  string
 	base string
 	sub  string
 }
@@ -45,6 +46,8 @@ var symTable = []sym{
 	{"a_v", "a", "v"}, {"γ_w", "γ", "w"},
 	{"e_0", "e", "0"}, {"e0", "e", "0"},
 	{"H0", "H", "0"},
+	{"H_0", "H", "0"}, {"H_1", "H", "1"}, {"H_2", "H", "2"}, {"H′", "H′", ""},
+	{"H1", "H", "1"}, {"H2", "H", "2"},
 	{"α₁", "α", "1"},
 }
 
@@ -99,6 +102,10 @@ func inline(s string) []tok {
 				}
 				// "120 d" 中的 d 是单位（天）
 				if p == ' ' && i > 1 && unicode.IsDigit(r[i-2]) {
+					prevOK = false
+				}
+				// 单位与标准号里的字母不是变量：cm/s、cm²/s、cm³/s、m/s、HG/T
+				if p == '/' {
 					prevOK = false
 				}
 			}
@@ -193,14 +200,14 @@ type tabDef struct {
 }
 
 type paraOpt struct {
-	style     string // Normal / Heading1 / Heading2
-	align     string // center / right / ""
-	firstLine int    // twips
-	leftInd   int
-	hanging   int
-	tabs      []tabDef
-	base      runOpt
-	keepNext  bool
+	style       string // Normal / Heading1 / Heading2
+	align       string // center / right / ""
+	firstLine   int    // twips
+	leftInd     int
+	hanging     int
+	tabs        []tabDef
+	base        runOpt
+	keepNext    bool
 	spaceBefore int
 	spaceAfter  int
 }
@@ -251,7 +258,7 @@ func formulaPara(num, body string) string {
 	runs := `<w:r><w:tab/></w:r>` + runsXML(body, runOpt{}) +
 		`<w:r><w:tab/></w:r>` + runsXML("（"+num+"）", runOpt{sz: 21})
 	return para(paraOpt{
-		tabs:       []tabDef{{4300, "center"}, {9000, "right"}},
+		tabs:        []tabDef{{4300, "center"}, {9000, "right"}},
 		spaceBefore: 30,
 		spaceAfter:  30,
 	}, runs)
@@ -371,12 +378,12 @@ func displayWidth(s string) int {
 }
 
 var (
-	reSep      = regexp.MustCompile(`^[─=－—]{8,}$`)
-	reChapter  = regexp.MustCompile(`^[一二三四五六七八九十]+、`)
-	reSection  = regexp.MustCompile(`^\d{1,2}\.\d{1,2}[ \t]+\p{Han}`)
-	reFormula  = regexp.MustCompile(`^（(\d+(?:\.\d+)+-\d+)）\s*(.+)$`)
-	reCols     = regexp.MustCompile(`[ \t]{2,}`)
-	reIndent   = regexp.MustCompile(`^[ \t]+`)
+	reSep     = regexp.MustCompile(`^[─=－—]{8,}$`)
+	reChapter = regexp.MustCompile(`^[一二三四五六七八九十]+、`)
+	reSection = regexp.MustCompile(`^\d{1,2}\.\d{1,2}[ \t]+\p{Han}`)
+	reFormula = regexp.MustCompile(`^（(\d+(?:\.\d+)+-\d+)）\s*(.+)$`)
+	reCols    = regexp.MustCompile(`[ \t]{2,}`)
+	reIndent  = regexp.MustCompile(`^[ \t]+`)
 )
 
 // buildDocx 把计算书纯文本转成 docx 字节
@@ -572,7 +579,7 @@ func exportDocx(text string) (string, error) {
 	if err := os.WriteFile(dst, data, 0644); err != nil {
 		alt := filepath.Join(os.TempDir(), name)
 		if err2 := os.WriteFile(alt, data, 0644); err2 != nil {
-			return "", err
+			return "", err2
 		}
 		return alt, nil
 	}

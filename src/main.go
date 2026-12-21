@@ -4,7 +4,9 @@
 package main
 
 import (
+	"crypto/rand"
 	"embed"
+	"encoding/hex"
 	"flag"
 	"fmt"
 	"io"
@@ -28,7 +30,25 @@ var assetsFS embed.FS
 
 var lastHit int64 // 最近一次请求时间（UnixNano）
 
+// authTok 每次启动随机生成，仅注入本程序返回的页面；
+// 用于拦住本机其他进程/浏览器脚本对 /bye、/docx 的调用。
+var authTok = func() string {
+	b := make([]byte, 16)
+	if _, err := rand.Read(b); err != nil {
+		return fmt.Sprint(time.Now().UnixNano())
+	}
+	return hex.EncodeToString(b)
+}()
+
 func touch() { atomic.StoreInt64(&lastHit, time.Now().UnixNano()) }
+
+// authed 校验一次性令牌：?t=<tok> 或请求头 X-Token。
+func authed(r *http.Request) bool {
+	if r.URL.Query().Get("t") == authTok {
+		return true
+	}
+	return r.Header.Get("X-Token") == authTok
+}
 
 func main() {
 	noopen := flag.Bool("noopen", false, "启动后不自动打开浏览器")
@@ -52,10 +72,10 @@ func main() {
 
 	touch()
 	go func() {
-		// 兜底：长时间完全无请求则退出，避免残留进程
+		// 兜底：页面已无心跳（异常退出）时才清理进程
 		for {
 			time.Sleep(2 * time.Minute)
-			if time.Since(time.Unix(0, atomic.LoadInt64(&lastHit))) > 2*time.Hour {
+			if time.Since(time.Unix(0, atomic.LoadInt64(&lastHit))) > 24*time.Hour {
 				os.Exit(0)
 			}
 		}
@@ -81,10 +101,14 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		_, _ = io.WriteString(w, "ok")
 	case "/bye":
+		if !authed(r) {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
 		w.WriteHeader(http.StatusNoContent)
-		// 页面关闭：留 8 秒宽限，期间若有新请求（刷新、多标签切换）则取消退出
+		// 页面关闭：留 60 秒宽限；期间只要还有心跳或其他标签页请求就取消退出
 		go func(base int64) {
-			for i := 0; i < 16; i++ {
+			for i := 0; i < 120; i++ {
 				time.Sleep(500 * time.Millisecond)
 				if atomic.LoadInt64(&lastHit) > base {
 					return
@@ -100,6 +124,10 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		// 导出 Word：POST 计算书正文（纯文本），返回生成文件的绝对路径
 		if r.Method != http.MethodPost {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		if !authed(r) {
+			http.Error(w, "forbidden", http.StatusForbidden)
 			return
 		}
 		body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
@@ -131,8 +159,10 @@ func page() []byte {
 	h := string(indexHTML)
 	hook := `<script>
 (function(){
-  var sent=false;
-  function bye(){ if(sent)return; sent=true; try{ navigator.sendBeacon? navigator.sendBeacon('/bye','1') : fetch('/bye',{method:'POST',keepalive:true}); }catch(e){} }
+  var TK="` + authTok + `", sent=false;
+  // 心跳：页面静止时也让宿主知道窗口还开着，避免被超时清理
+  setInterval(function(){ try{ fetch('/health?t='+TK,{cache:'no-store'}).catch(function(){}); }catch(e){} },30000);
+  function bye(){ if(sent)return; sent=true; try{ navigator.sendBeacon? navigator.sendBeacon('/bye?t='+TK,'1') : fetch('/bye?t='+TK,{method:'POST',keepalive:true}); }catch(e){} }
   window.addEventListener('pagehide', bye);
   window.addEventListener('beforeunload', bye);
 })();

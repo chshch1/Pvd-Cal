@@ -462,7 +462,8 @@ function readInputs(){
 const nf=(x,n)=>Number.isFinite(x)?x.toFixed(n===undefined?2:n):'—';
 const uTxt=u=>{const v=u*100;return nf(v, Math.abs(v-Math.round(v))<1e-9?0:1);};
 const sci=x=>{
-  if(!Number.isFinite(x)||x===0)return '0';
+  if(!Number.isFinite(x))return '—';
+  if(x===0)return '0';
   const e=Math.floor(Math.log10(Math.abs(x)));
   if(e>-3&&e<=3){return x.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');}
   return (x/Math.pow(10,e)).toFixed(2)+'×10'+sup(e);
@@ -584,7 +585,7 @@ function renderCore(){
   if(Number.isFinite(i.L)&&i.L<=0)rng.push('打设深度 <i>L</i>（<i>H</i>′+<i>H</i><sub>0</sub>±0.5 须大于 0，请核对 <i>H</i><sub>0</sub> 与下卧层类型）');
   if(!(i.kh>0))bad.push('水平渗透系数 <i>k<sub>h</sub></i>');
   if(i.cAuto){
-    if(!(i.kv>0))bad.push('竖向渗透系数 <i>k<sub>v</sub></i>');
+    if(!i.radialOnly&&!(i.kv>0))bad.push('竖向渗透系数 <i>k<sub>v</sub></i>');
     if(!(i.e0>0))bad.push('初始孔隙比 <i>e</i><sub>0</sub>');
     if(!(i.av>0))bad.push('压缩系数 <i>a<sub>v</sub></i>');
   }else{
@@ -1228,7 +1229,7 @@ function buildSheet(){
   L.push('三、计算过程');
   L.push('3.1 竖向固结度（式 4.7.1-4、4.7.1-2）');
   const TvV=p.Cv*i.t*86400/(p.H*p.H);
-  L.push(kv('T_v','C_v t / H² = '+sci(i.Cv)+' × '+(nf(i.t,0)+'×86400')+' / '+nf(p.H,0)+'² = '+nf(TvV,5),'    '));
+  L.push(kv('T_v',i.radialOnly?'直排式仅计径向固结，T_v 不适用':('C_v t / H² = '+sci(i.Cv)+' × '+(nf(i.t,0)+'×86400')+' / '+nf(p.H,0)+'² = '+nf(TvV,5)),'    '));
   L.push(kv('Ū_z',i.radialOnly?'直排式，仅计径向固结，不计算竖向固结度':(
     TvV<=0.05 ? '2√(T_v/π) = 2√('+nf(TvV,5)+'/π) = '+nf(sol.Uz*100,2)+' %　（T_v≤0.05，取半无限体小时间解）'
     : TvV>=0.2 ? '1 − (8/π²)·exp(−π²×'+nf(TvV,5)+'/4) = '+nf(sol.Uz*100,2)+' %'

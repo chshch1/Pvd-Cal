@@ -125,6 +125,9 @@ go build -o pvdcalc .
 
 # 只起本地服务，便于调试页面
 ./pvdcalc -noopen -port 8080
+
+# 回归测试（计算书行内排版：单位/标准号不斜体、H_0 下标）
+go test ./...
 ```
 
 构建产物重命名为 `PvdCal_v0.1.0_release.exe` 后挂到 Release，双击即用，无需安装；命名规则见下节。
