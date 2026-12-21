@@ -340,7 +340,24 @@ function Fof(de,p){
   if(p.useWell)F+=p.Fr;
   return F;
 }
-const UzOf=(t,p)=>{const Tv=p.Cv*t/(p.H*p.H);return 1-(8/(PI*PI))*Math.exp(-(PI*PI/4)*Tv);};
+/* 竖向固结度（Terzaghi 一维固结精确级数解）
+   规范式 4.7.1-2 取级数首项 1−(8/π²)e^(−π²Tv/4)，仅在 Tv ≳ 0.05（Ūz 过半）时精度足够；
+   Tv 很小时首项式给出 1−8/π²≈18.9% 的假底值，会把 Ūz 大幅高估、使反算间距偏大（不安全）。
+   Tv≤0.05 用半无限体小时间解 2√(Tv/π)（与级数差 <0.01 pp）；Tv≥0.2 用首项式（差 <0.01 pp）；
+   其间取级数前 200 项。 */
+function UzOf(t,p){
+  const Tv=p.Cv*t/(p.H*p.H);
+  if(!(Tv>0))return 0;
+  if(Tv<=0.05)return 2*Math.sqrt(Tv/PI);
+  if(Tv>=0.2)return 1-(8/(PI*PI))*Math.exp(-(PI*PI/4)*Tv);
+  let s=0;
+  for(let m=0;m<200;m++){
+    const k=2*m+1, e=Math.exp(-k*k*PI*PI*Tv/4)/(k*k);
+    s+=e;
+    if(e<1e-17)break;
+  }
+  return 1-(8/(PI*PI))*s;
+}
 const UrOf=(de,t,p)=>1-Math.exp(-8*p.Ch*t/(Fof(de,p)*de*de));
 function UOf(de,t,p){
   const Ur=UrOf(de,t,p);
@@ -762,6 +779,10 @@ function renderCore(){
   /* ---------- 中间过程 ---------- */
   const Hused=p.H;
   const Tv=p.Cv*i.t*86400/(Hused*Hused);
+  /* 竖向固结度所用计算式随 Tv 分段（小 Tv 时首项式不成立） */
+  const uzFml = Tv<=0.05 ? '2√(<i>T<sub>v</sub></i>/π)（小时间解）'
+    : (Tv>=0.2 ? '1−(8/π²)·exp(−π²<i>T<sub>v</sub></i>/4)'
+    : '1−(8/π²)·Σ<sub>k=1,3,5…</sub>e<sup>−k²π²<i>T<sub>v</sub></i>/4</sup>/k²（级数）');
   detail=`
   <details class="card refcard">
     <summary class="refsum"><span>中间过程 <span class="no">§4.7.1 / §4.7.2</span></span></summary>
@@ -770,7 +791,7 @@ function renderCore(){
       <tr><td><span>排水板当量直径 <i>d<sub>w</sub></i></span></td><td><span>2<i>α</i>(<i>b</i>+<i>δ</i>)/π</span></td><td><span>${nf(p.dw,2)} cm</span></td></tr>
       <tr><td><span>计算用土层厚度 <i>H</i></span></td><td><span>${i.doubleDrain?'<i>H</i><sub>0</sub>/2':'<i>H</i><sub>0</sub>'}</span></td><td><span>${nf(Hused,0)} cm</span></td></tr>
       <tr><td><span>竖向时间因数 <i>T<sub>v</sub></i></span></td><td><span><i>C<sub>v</sub></i>t/H²</span></td><td><span>${nf(Tv,4)}</span></td></tr>
-      <tr><td><span>竖向固结度 <i>Ū<sub>z</sub></i></span></td><td><span>1−(8/π²)·exp(−π²<i>T<sub>v</sub></i>/4)</span></td><td><span>${p.radialOnly?'不计':nf(sol.Uz*100,2)+'%'}</span></td></tr>
+      <tr><td><span>竖向固结度 <i>Ū<sub>z</sub></i></span></td><td><span>${p.radialOnly?'—':uzFml}</span></td><td><span>${p.radialOnly?'不计':nf(sol.Uz*100,2)+'%'}</span></td></tr>
       <tr><td><span>需由径向完成的固结度 <i>Ū<sub>r</sub></i></span></td><td><span>1−(1−<i>Ū<sub>rz</sub></i>)/(1−<i>Ū<sub>z</sub></i>)</span></td><td><span>${nf(sol.UrNeed*100,2)}%</span></td></tr>
       <tr><td><span><i>F</i>·<i>d<sub>e</sub></i>²</span></td><td><span>8<i>C<sub>h</sub></i>t / ln[1/(1−<i>Ū<sub>r</sub></i>)]</span></td><td><span>${nf(sol.K,0)} cm²</span></td></tr>
       <tr><td><span>井径比因子 <i>F<sub>n</sub></i></span></td><td><span>ln <i>n</i>−3/4</span></td><td><span>${nf(FnOf(sol.de/p.dw),4)}</span></td></tr>
@@ -780,6 +801,7 @@ function renderCore(){
       <tr><td><span>径向排水等效直径 <i>d<sub>e</sub></i></span></td><td><span>解 <i>F</i>·<i>d<sub>e</sub></i>² = 8<i>C<sub>h</sub></i>t/ln[1/(1−<i>Ū<sub>r</sub></i>)]</span></td><td><span>${nf(sol.de,1)} cm</span></td></tr>
       <tr><td><span>中心间距 <i>d</i></span></td><td><span><i>d<sub>e</sub></i>/<i>α</i><sub>1</sub>（<i>α</i><sub>1</sub>=${A1[i.layout]}）</span></td><td><span>${nf(d,1)} cm</span></td></tr>
     </table>
+    <p class="txt muted" style="margin-top:9px">规范式（4.7.1-2）为级数首项，仅在 <i>T<sub>v</sub></i>≳0.05（<i>Ū<sub>z</sub></i> 过半）时适用；<i>T<sub>v</sub></i> 小时它恒≥1−8/π²≈18.9%，会把竖向固结度高估、使反算间距偏大。本工具 <i>T<sub>v</sub></i>≤0.05 改用半无限体小时间解、<i>T<sub>v</sub></i>≥0.2 用首项式、其间取级数。</p>
   </details>
   `;
 
@@ -808,13 +830,11 @@ function renderCore(){
 function curveCard(i,p,dUse,tReq){
   const de=deOf(dUse,p.layout);
   const tgt=i.U*100, uNow=UOf(de,i.t*86400,p)*100;
-  /* 竖向固结度取级数首项时 t=0 不为 0（1−8/π²≈18.9%），绘图按 (u−u0)/(1−u0) 归一化，使曲线自 0 起 */
-  const u0=UOf(de,0,p)*100, nz=u=>((u-u0)/(100-u0))*100;
   const span=Math.max(i.t*1.6, isFinite(tReq)?tReq*1.25:i.t*1.6, 30);
   const step=span<=120?15:span<=240?30:span<=600?60:120;
   const tEnd=Math.min(1200, Math.ceil(span/step)*step);
   const N=96, pts=[];
-  for(let k=0;k<=N;k++){const t=tEnd*k/N; pts.push([t,nz(UOf(de,t*86400,p)*100)]);}
+  for(let k=0;k<=N;k++){const t=tEnd*k/N; pts.push([t,UOf(de,t*86400,p)*100]);}
   const W=640,H=252,L=46,R=16,T=16,B=32;
   const X=t=>L+(t/tEnd)*(W-L-R);
   const Y=u=>T+(1-u/100)*(H-T-B);
@@ -830,7 +850,7 @@ function curveCard(i,p,dUse,tReq){
   const xt=[]; for(let t=0;t<=tEnd+0.001;t+=tick){
     xt.push('<line x1="'+f1(X(t))+'" y1="'+(H-B)+'" x2="'+f1(X(t))+'" y2="'+(H-B+4)+'" stroke="#c2d0da" stroke-width="1"/>'+
             '<text x="'+f1(X(t))+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="10" fill="#8494a3">'+Math.round(t)+' d</text>');}
-  const yT=f1(Y(nz(tgt)));
+  const yT=f1(Y(tgt));
   const tOk=isFinite(tReq)&&tReq<=tEnd;
   const xOk=tOk?X(tReq):null, xNow=X(i.t);
   const near=tOk&&Math.abs(xOk-xNow)<62;
@@ -839,16 +859,16 @@ function curveCard(i,p,dUse,tReq){
     marks+='<line x1="'+f1(xOk)+'" y1="'+(T-2)+'" x2="'+f1(xOk)+'" y2="'+(H-B)+'" stroke="#98a8b5" stroke-width="1" stroke-dasharray="3 3"/>'+
            '<text x="'+f1(near?xOk-6:xOk)+'" y="'+(T+9)+'" text-anchor="'+(near?'end':'middle')+'" font-size="10.5" fill="#6b8296">约 '+nf(tReq,0)+' d 达标</text>';
   }
-  marks+='<line x1="'+f1(xNow)+'" y1="'+f1(Y(nz(uNow)))+'" x2="'+f1(xNow)+'" y2="'+(H-B)+'" stroke="#127f9f" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>'+
-         '<circle cx="'+f1(xNow)+'" cy="'+f1(Y(nz(uNow)))+'" r="4" fill="#127f9f" stroke="#fff" stroke-width="1.6"/>'+
-         '<text x="'+f1(xNow+8)+'" y="'+f1(Y(nz(uNow))-9)+'" text-anchor="start" font-size="10.5" fill="#0e5f8a" font-weight="600">'+nf(i.t,0)+' d '+nf(uNow,1)+'%</text>';
+  marks+='<line x1="'+f1(xNow)+'" y1="'+f1(Y(uNow))+'" x2="'+f1(xNow)+'" y2="'+(H-B)+'" stroke="#127f9f" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>'+
+         '<circle cx="'+f1(xNow)+'" cy="'+f1(Y(uNow))+'" r="4" fill="#127f9f" stroke="#fff" stroke-width="1.6"/>'+
+         '<text x="'+f1(xNow+8)+'" y="'+f1(Y(uNow)-9)+'" text-anchor="start" font-size="10.5" fill="#0e5f8a" font-weight="600">'+nf(i.t,0)+' d '+nf(uNow,1)+'%</text>';
   const note = isFinite(tReq)
     ? '按建议间距 '+nf(dUse/100,2)+' m：'+nf(i.t,0)+' d 时总固结度 <b>'+nf(uNow,1)+'%</b>，达到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'% 约需 <b>'+nf(tReq,0)+' d</b>。'
     : '按建议间距 '+nf(dUse/100,2)+' m：'+tEnd+' d 内仍达不到 '+nf(tgt, Number.isInteger(tgt)?0:1)+'%（'+nf(i.t,0)+' d 时 '+nf(uNow,1)+'%），须延长工期或复核间距与土层参数。';
   return `
   <div class="card curveCard">
     <h2>固结度随时间的增长曲线</h2>
-    <p class="note">${note}${i.radialOnly?'　直排式仅计径向固结。':''}${u0>0.5?`　纵轴扣除 <i>t</i>=0 处首项截断偏移 ${nf(u0,1)}%，曲线自 0 起；标注数值仍为公式原值。`:''}</p>
+    <p class="note">${note}${i.radialOnly?'　直排式仅计径向固结。':''}</p>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="总固结度随时间增长曲线">
       <defs><linearGradient id="uGrad" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#127f9f" stop-opacity=".22"/>
@@ -972,6 +992,7 @@ function refsCard(){
     <div class="body">
       <div class="fml"><span class="id">（4.7.1-1）</span><i>Ū<sub>rz</sub></i> = 1 − (1−<i>Ū<sub>z</sub></i>)(1−<i>Ū<sub>r</sub></i>)</div>
       <div class="fml"><span class="id">（4.7.1-2）</span><i>Ū<sub>z</sub></i> = 1 − <span class="frac"><span class="n">8</span><span class="d">π²</span></span>·exp(−<span class="frac"><span class="n">π²</span><span class="d">4</span></span><i>T<sub>v</sub></i>)，<i>T<sub>v</sub></i> = <i>C<sub>v</sub></i>t/H²</div>
+      <p class="txt muted" style="margin:2px 0 8px">式（4.7.1-2）为精确级数的首项，仅在 <i>T<sub>v</sub></i>≳0.05（<i>Ū<sub>z</sub></i> 过半）时精度足够；<i>T<sub>v</sub></i> 小时其值恒≥1−8/π²≈18.9%，本工具按 <i>T<sub>v</sub></i> 分段取小时间解或级数解，见「中间过程」表注。</p>
       <div class="fml"><span class="id">（4.7.1-3）</span><i>Ū<sub>r</sub></i> = 1 − exp(−8<i>T<sub>h</sub></i>/<i>F<sub>n</sub></i>)，<i>T<sub>h</sub></i> = <i>C<sub>h</sub></i>t/<i>d<sub>e</sub></i>²，<i>F<sub>n</sub></i> = ln <i>n</i> − 3/4</div>
       <p>直排式真空预压仅有径向排水，总固结度按 <i>Ū<sub>rz</sub></i>=<i>Ū<sub>r</sub></i> 取用。</p>
     </div>
@@ -1176,7 +1197,7 @@ function buildSheet(){
   L.push('  （4.3.3-3）  d_w = 2α(b + δ) / π');
   L.push('  （4.3.3-4）  d = exp[ 6.5 C_h t /(d_e² ln(0.81/(1−Ū_rz))) + ln d_w ] × 1/α₁　（简化式）');
   L.push('  （4.7.1-1）  Ū_rz = 1 − (1−Ū_z)(1−Ū_r)');
-  L.push('  （4.7.1-2）  Ū_z = 1 − (8/π²)·exp(−π²T_v/4)');
+  L.push('  （4.7.1-2）  Ū_z = 1 − (8/π²)·exp(−π²T_v/4)　（级数首项，T_v≳0.05 时适用）');
   L.push('  （4.7.1-3）  Ū_r = 1 − exp(−8T_h/F_n)');
   L.push('  （4.7.1-4）  T_v = C_v t / H²');
   L.push('  （4.7.1-5）  T_h = C_h t / d_e²');
@@ -1189,8 +1210,13 @@ function buildSheet(){
 
   L.push('三、计算过程');
   L.push('3.1 竖向固结度（式 4.7.1-4、4.7.1-2）');
-  L.push(kv('T_v','C_v t / H² = '+sci(i.Cv)+' × '+(nf(i.t,0)+'×86400')+' / '+nf(p.H,0)+'² = '+nf(p.Cv*i.t*86400/(p.H*p.H),5),'    '));
-  L.push(kv('Ū_z',i.radialOnly?'直排式，仅计径向固结，不计算竖向固结度':('1 − (8/π²)·exp(−π²×'+nf(p.Cv*i.t*86400/(p.H*p.H),5)+'/4) = '+nf(sol.Uz*100,2)+' %'),'    '));
+  const TvV=p.Cv*i.t*86400/(p.H*p.H);
+  L.push(kv('T_v','C_v t / H² = '+sci(i.Cv)+' × '+(nf(i.t,0)+'×86400')+' / '+nf(p.H,0)+'² = '+nf(TvV,5),'    '));
+  L.push(kv('Ū_z',i.radialOnly?'直排式，仅计径向固结，不计算竖向固结度':(
+    TvV<=0.05 ? '2√(T_v/π) = 2√('+nf(TvV,5)+'/π) = '+nf(sol.Uz*100,2)+' %　（T_v≤0.05，取半无限体小时间解）'
+    : TvV>=0.2 ? '1 − (8/π²)·exp(−π²×'+nf(TvV,5)+'/4) = '+nf(sol.Uz*100,2)+' %'
+    : '级数解 Σ(8/π²)·e^(−k²π²T_v/4)/k²（T_v='+nf(TvV,5)+'）= '+nf(sol.Uz*100,2)+' %'),'    '));
+  L.push(kv('说明','式 4.7.1-2 系级数首项，仅 T_v≳0.05（Ū_z 过半）时精度足够；T_v 小时其值恒≥18.9%，会高估 Ū_z、使所需径向固结度偏低、反算间距偏大，故按 T_v 分段取值。','    '));
   L.push('3.2 所需径向固结度（式 4.7.1-1 反解）');
   if(i.radialOnly){
     L.push(kv('Ū_r','= Ū_rz = '+nf(sol.UrNeed*100,2)+' %（直排式）','    '));
