@@ -128,7 +128,9 @@ go build -o pvdcalc .
 
 # 回归测试
 # 1) 计算书行内排版：单位/标准号不斜体、H_0 下标
-# 2) 竖向固结度 UzOf：t=0 归零、与精确级数差 <0.1pp、Tv≥0.2 与首项式一致、单调（需 node，缺失自动跳过）
+# 2) 竖向固结度 UzOf：t=0 归零、与精确级数差 <0.1pp、Tv≥0.2 与首项式一致、单调
+# 3) 计算内核 solveDe / UOf / timeForTarget / consolOf：反解自洽与单调、invalid/vertical 分支、两套 UOf 口径
+#    （2、3 需 node，缺失则自动跳过）
 go test ./...
 ```
 
@@ -152,7 +154,7 @@ go test ./...
 | Release 标题 | `板距计算V` + 版本号（大写 V，紧随不留空格） | `板距计算V0.1.0` |
 | Release 资产 | `PvdCal_v` + 版本号 + `_release.exe` | `PvdCal_v0.1.0_release.exe` |
 | exe 文件属性 | 版本号补足四段 | `0.1.0.0` |
-| 关于弹窗 | `v` + 版本号（发布日期） | `v0.1.0（2026.12.16）` |
+| 关于弹窗 | `v` + 版本号（发布日期） | `v0.1.0（2026.12.21）` |
 | 源码包 | 不进 Release，用 GitHub 自动生成的 Source code | — |
 
 - 资产名固定为 `PvdCal_v{版本}_release.exe`，**不附加** `win64`、`portable`、`with-source` 等后缀；一个 Release 只挂这一个 exe。

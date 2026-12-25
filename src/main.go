@@ -117,6 +117,10 @@ func handle(w http.ResponseWriter, r *http.Request) {
 
 	switch r.URL.Path {
 	case "/health":
+		if !authed(r) {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		_, _ = io.WriteString(w, "ok")
 	case "/bye":

@@ -68,4 +68,4 @@ if (fail.length) {
   console.error('FAIL\n  ' + fail.join('\n  '));
   process.exit(1);
 }
-console.log('ok  UzOf: t=0→0，10 点与级数差<0.1pp，大 Tv 段与首项式一致，单调');
+console.log('ok  UzOf: t=0→0；Tv<0.2 十点与级数差<0.1pp，Tv≥0.2 按首项式（对级数容差 0.2pp，Tv=0.2 处固有误差约 0.11pp）；大 Tv 段与首项式完全一致；全程单调');

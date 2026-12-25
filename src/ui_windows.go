@@ -141,9 +141,11 @@ func hasWebView2() bool {
 		}
 		key.Close()
 	}
-	dirs := []string{
-		filepath.Join(os.Getenv("ProgramFiles(x86)"), `Microsoft\EdgeWebView\Application`),
-		filepath.Join(os.Getenv("ProgramFiles"), `Microsoft\EdgeWebView\Application`),
+	dirs := []string{}
+	for _, env := range []string{"ProgramFiles(x86)", "ProgramFiles", "ProgramW6432"} {
+		if root := os.Getenv(env); root != "" {
+			dirs = append(dirs, filepath.Join(root, `Microsoft\EdgeWebView\Application`))
+		}
 	}
 	for _, d := range dirs {
 		if st, err := os.Stat(d); err == nil && st.IsDir() {
